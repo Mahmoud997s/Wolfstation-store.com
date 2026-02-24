@@ -1,0 +1,682 @@
+/* المتغيرات الأساسية للموقع (لا يمكن حذفها أو كسرها) */
+:root {
+    --main_bgColor: #ffffff;
+    --btnColor: #ff0000b5;
+    --textColor: #000;
+    --Secondary-color: #a81c1c;
+    --bgColor: #000;
+    --pragrafColor: #aaaaaa;
+    --body_bgColor: #fff;
+    --box_bgColor: #f1f1f1;
+    --main_borderColor: 1px solid #f6b17a;
+}
+
+/* الفوتر الأساسي - Glassmorphism Style الآمن */
+.footer {
+    background: rgba(10, 10, 10, 0.85);
+    backdrop-filter: blur(25px);
+    -webkit-backdrop-filter: blur(25px);
+    color: #fff;
+    padding: 80px 0 0;
+    position: relative;
+    overflow: hidden;
+    font-family: inherit; /* العودة للخط الأساسي للموقع تفادياً للتعارض */
+    border-top: 1px solid rgba(212, 175, 55, 0.2);
+}
+
+/* عمود البراند واللوجو - طلبات المهندس (تكبير وتوسيط) */
+.footer-logo-wrapper {
+    margin-bottom: 5px !important;
+}
+
+.footer-logo-wrapper a {
+    gap: 5px !important; /* تقليل المسافة بين اللوجو والاسم في الوضع العمودي */
+    justify-content: center;
+}
+
+.footer-logo {
+    max-height: 95px; /* تصغير اللوجو درجة بناءً على طلبك */
+    width: auto;
+    filter: drop-shadow(0 0 12px rgba(212, 175, 55, 0.4));
+    transition: transform 0.5s ease;
+}
+
+.footer-brand-img {
+    max-height: 80px; /* تكبير اسم الموقع درجتين ليكون أوضح ومتناسق مع اللوجو */
+    width: auto;
+    filter: drop-shadow(0 0 8px rgba(212, 175, 55, 0.3));
+    transition: transform 0.5s ease;
+}
+
+.footer-logo-wrapper:hover .footer-logo,
+.footer-logo-wrapper:hover .footer-brand-img {
+    transform: scale(1.05);
+}
+
+.footer-desc {
+    color: rgba(255, 255, 255, 0.95);
+    line-height: 1.8;
+    font-size: 19px;
+    margin-top: 5px; /* مسافة بسيطة بين الاسم والوصف */
+    /* التوسيط موجود في ملف الـ Blade بالكلاس text-center */
+}
+
+/* ستايل العناوين */
+.footer-title {
+    font-size: 20px;
+    font-weight: 700;
+    color: #fff;
+    position: relative;
+    padding-bottom: 15px;
+}
+
+.footer-title::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    width: 40px;
+    height: 3px;
+    background: #d4af37;
+    border-radius: 2px;
+}
+
+/* الروابط الراقية */
+.footer-links li a {
+    color: rgba(255, 255, 255, 0.6);
+    text-decoration: none;
+    transition: all 0.3s ease;
+    display: inline-block;
+    position: relative;
+    padding-right: 15px;
+}
+
+.footer-links li a::before {
+    content: "•";
+    position: absolute;
+    right: 0;
+    color: #d4af37;
+    opacity: 0;
+    transition: all 0.3s ease;
+}
+
+.footer-links li a:hover {
+    color: #d4af37;
+    transform: translateX(-5px);
+}
+
+.footer-links li a:hover::before {
+    opacity: 1;
+}
+
+/* قسم معلومات الاتصال */
+.contact-details li {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 20px;
+    color: rgba(255, 255, 255, 0.7);
+}
+
+.contact-details li a {
+    color: inherit;
+    text-decoration: none;
+    transition: color 0.3s;
+}
+
+.contact-details li a:hover {
+    color: #d4af37;
+}
+
+.icon-gold {
+    font-size: 18px;
+    color: #d4af37;
+    width: 25px;
+    text-align: center;
+}
+
+/* أيقونات السوشيال ميديا */
+.sochial-icon-btn {
+    width: 40px;
+    height: 40px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 50%;
+    color: #fff;
+    text-decoration: none;
+    transition: all 0.4s ease;
+    font-size: 1.1rem;
+}
+
+.sochial-icon-btn:hover {
+    background: #d4af37;
+    color: #000;
+    transform: translateY(-5px);
+    box-shadow: 0 5px 15px rgba(212, 175, 55, 0.4);
+}
+
+/* طرق الدفع - تم التعديل لتكون واضحة بخلفية بيضاء صريحة */
+.payment-icon {
+    height: 26px; /* تصغير أيقونات الدفع بناءً على الملاحظة الأخيرة */
+    background: #ffffff; /* خلفية بيضاء بشياكة لإبراز ألوان اللوجوهات */
+    padding: 3px 6px; /* تقليل الحواف لتناسب الحجم الجديد */
+    border-radius: 4px; /* تنعيم أقل عشان الحجم صغر */
+    border: 1px solid rgba(212, 175, 55, 0.4); /* إطار ذهبي هاديء */
+    transition: all 0.3s ease;
+    box-shadow: 0 3px 6px rgba(0, 0, 0, 0.4); /* بروز خفيف متناسب مع الحجم */
+}
+
+.payment-icon:hover {
+    transform: translateY(-3px) scale(1.05);
+    border-color: #d4af37;
+    box-shadow: 0 6px 12px rgba(212, 175, 55, 0.3);
+}
+
+/* الجزء السفلي (Copyright) */
+.footer-bottom {
+    background: rgba(0, 0, 0, 0.3);
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+    padding-bottom: 30px;
+}
+
+.copyright-text {
+    font-size: 14px;
+    color: rgba(255, 255, 255, 0.5);
+    letter-spacing: 0.5px;
+}
+
+.gold-text {
+    color: #d4af37;
+    font-weight: 600;
+}
+
+/* زر الواتساب العائم البريميوم (Glassmorphism + Gold) */
+.WahtsApp {
+    position: fixed;
+    bottom: 30px;
+    left: 30px;
+    z-index: 999999;
+    /* Stress Animation (Internal Glow) */
+    animation: premium-pulse 3s infinite ease-in-out;
+}
+
+.WahtsApp a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 65px;
+    height: 65px;
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    color: #fff;
+    border-radius: 50%;
+    text-decoration: none;
+    font-size: 32px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+    transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    position: relative;
+    overflow: visible; /* عشان اللمعة تظهر بره */
+}
+
+/* التخلص من الهوفر الأخضر وتعويضه بالدهبي - Forced Gold Theme */
+.WahtsApp a:hover {
+    background: #d4af37 !important;
+    border-color: #d4af37 !important;
+    color: #000 !important;
+    transform: scale(1.15) rotate(5deg) !important;
+    box-shadow: 0 0 25px rgba(212, 175, 55, 0.7) !important;
+}
+
+/* Stress Animation (Glowing Rings) */
+.WahtsApp::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    border: 2px solid #d4af37;
+    animation: stress-ring 1.5s infinite;
+    opacity: 0;
+    pointer-events: none;
+}
+
+@keyframes stress-ring {
+    0% {
+        width: 100%;
+        height: 100%;
+        opacity: 0.8;
+    }
+    100% {
+        width: 160%;
+        height: 160%;
+        opacity: 0;
+    }
+}
+
+@keyframes premium-pulse {
+    0%, 100% {
+        transform: scale(1);
+        filter: drop-shadow(0 0 5px rgba(212, 175, 55, 0.1));
+    }
+    50% {
+        transform: scale(1.05);
+        filter: drop-shadow(0 0 15px rgba(212, 175, 55, 0.4));
+    }
+}
+
+/* تأثيرات التلميح (Tooltip) */
+.pop_up {
+    position: relative;
+    display: inline-block;
+}
+
+.pop_up[data-tooltip]::after {
+    content: attr(data-tooltip);
+    position: absolute;
+    bottom: 125%;
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: rgba(0, 0, 0, 0.8);
+    color: white;
+    padding: 5px 10px;
+    border-radius: 4px;
+    font-size: 12px;
+    white-space: nowrap;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s ease;
+    z-index: 1000;
+}
+
+.pop_up[data-tooltip]::before {
+    content: "";
+    position: absolute;
+    bottom: 120%;
+    left: 50%;
+    transform: translateX(-50%);
+    border-width: 5px;
+    border-style: solid;
+    border-color: rgba(0, 0, 0, 0.8) transparent transparent transparent;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s ease;
+}
+
+.pop_up[data-tooltip]:hover::after,
+.pop_up[data-tooltip]:hover::before {
+    opacity: 1;
+    visibility: visible;
+    bottom: 140%;
+}
+
+/* الأنيميشن المضمنة من Animate.css */
+.animated {
+    animation-duration: 1s;
+    animation-fill-mode: both;
+}
+
+@keyframes bounceInUp {
+    0% {
+        opacity: 0;
+        transform: translateY(2000px);
+    }
+    60% {
+        opacity: 1;
+        transform: translateY(-30px);
+    }
+    80% {
+        transform: translateY(10px);
+    }
+    100% {
+        transform: translateY(0);
+    }
+}
+
+.bounceInUp {
+    animation-name: bounceInUp;
+}
+
+@keyframes bounceInDown {
+    0% {
+        opacity: 0;
+        transform: translateY(-2000px);
+    }
+    60% {
+        opacity: 1;
+        transform: translateY(30px);
+    }
+    80% {
+        transform: translateY(-10px);
+    }
+    100% {
+        transform: translateY(0);
+    }
+}
+
+.bounceInDown {
+    animation-name: bounceInDown;
+}
+
+@keyframes fadeIn {
+    0% {
+        opacity: 0;
+    }
+    100% {
+        opacity: 1;
+    }
+}
+
+.fadeIn {
+    animation-name: fadeIn;
+}
+
+@keyframes fadeInUp {
+    0% {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.fadeInUp {
+    animation-name: fadeInUp;
+}
+
+@keyframes fadeInDown {
+    0% {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.fadeInDown {
+    animation-name: fadeInDown;
+}
+
+@keyframes bounce {
+    0%,
+    20%,
+    50%,
+    80%,
+    100% {
+        transform: translateY(0);
+    }
+    40% {
+        transform: translateY(-30px);
+    }
+    60% {
+        transform: translateY(-15px);
+    }
+}
+
+.bounce {
+    animation-name: bounce;
+}
+
+@keyframes pulse {
+    0% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.1);
+    }
+    100% {
+        transform: scale(1);
+    }
+}
+
+.pulse {
+    animation-name: pulse;
+}
+
+/* استجابة للشاشات الصغيرة */
+@media (max-width: 991px) {
+    .footer .footer_box {
+        margin-bottom: 40px;
+    }
+
+    .footer .payment li {
+        flex: 0 0 calc(50% - 10px);
+        max-width: calc(50% - 10px);
+    }
+
+    .last_foot ul {
+        flex-direction: column;
+        text-align: center;
+        gap: 10px;
+    }
+}
+
+@media (max-width: 767px) {
+    .footer {
+        padding: 50px 0 20px;
+    }
+
+    .footer .footer_box h3 {
+        font-size: 20px;
+    }
+
+    .footer .payment li {
+        flex: 0 0 100%;
+        max-width: 100%;
+    }
+
+    .social-links-wrapper {
+        justify-content: center;
+    }
+
+    .WahtsApp {
+        bottom: 10px;
+        left: 10px;
+    }
+
+    .WahtsApp a {
+        width: 50px;
+        height: 50px;
+        font-size: 25px;
+    }
+}
+
+/* تأثيرات إضافية لتحسين المظهر */
+.footer::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 5px;
+    background: linear-gradient(90deg, var(--btnColor), var(--Secondary-color)); /* هذه المتغيرات كانت مفقودة */
+}
+
+.footer .row > div {
+    animation: fadeInUp 0.6s ease forwards;
+    opacity: 0;
+}
+
+.footer .row > div:nth-child(1) {
+    animation-delay: 0.1s;
+}
+.footer .row > div:nth-child(2) {
+    animation-delay: 0.2s;
+}
+.footer .row > div:nth-child(3) {
+    animation-delay: 0.3s;
+}
+.footer .row > div:nth-child(4) {
+    animation-delay: 0.4s;
+}
+
+/* تأثيرات عند التمرير */
+.scroll_transition {
+    transform: translateY(100px);
+    display: block;
+}
+
+.show_scroll {
+    transition: all 0.5s ease-in-out;
+    transform: translateY(0);
+    box-shadow: #8f8f8f 1px 1px 2px 1px;
+}
+
+/* =========================================
+   [تعليق عربي] إصلاحات الـ Responsive الشاملة للفوتر (Mobile Footer Fixes)
+   ========================================= */
+@media (max-width: 430px) {
+    /* [تعليق عربي] تقليل الهوامش العلوية والسفلية للفوتر لتوفير المساحة */
+    .footer {
+        padding: 30px 0 15px !important;
+    }
+
+    /* [تعليق عربي] تقليل المسافات بين أعمدة الفوتر الثلاثة */
+    .footer .footer_box {
+        margin-bottom: 25px !important;
+    }
+
+    /* [تعليق عربي] تكبير اللوجو الأساسي ليكون الأبرز بصرياً (Visual Hierarchy) */
+    .footer-logo {
+        max-height: 110px !important;
+    }
+    /* [تعليق عربي] تكبير لوجو الاسم ليكون مقروءاً، ولكن أصغر من اللوجو الأساسي */
+    .footer-brand-img {
+        max-height: 75px !important;
+    }
+
+    /* [تعليق عربي] تصغير حجم النص الوصفي وتقليل وزنه البصري ليكون هادئ ومتناسق، مع حصر عرضه وتوسيطه */
+    .footer-desc {
+        font-size: 13.5px !important;
+        line-height: 1.6 !important;
+        max-width: 280px !important;
+        margin: 10px auto 15px !important;
+    }
+
+    /* [تعليق عربي] الحل الجذري لمشكلة وسائل الدفع: 
+       إلغاء قاعدة flex: 0 0 100% التي كانت تجبر الأيقونات على النزول في سطور مستقلة، 
+       والسماح لها بالتجاور بحجمها الطبيعي داخل container */
+    .footer .payment li {
+        flex: 0 0 auto !important;
+        max-width: none !important;
+    }
+
+    /* [تعليق عربي] تصغير بسيط لأيقونات الدفع لضمان تناسقها في سطر واحد أو سطرين مرتبين */
+    .payment-icon {
+        height: 22px !important;
+        padding: 2px 5px !important;
+    }
+
+    /* [تعليق عربي] تصغير عناوين الأقسام وتقليل المسافة تحتها */
+    .footer-title {
+        font-size: 18px !important;
+        padding-bottom: 10px !important;
+        margin-bottom: 15px !important;
+    }
+
+    /* [تعليق عربي] تصغير المسافات بين الروابط ومعلومات الاتصال */
+    .footer-links li {
+        margin-bottom: 8px !important;
+    }
+    .contact-details li {
+        margin-bottom: 12px !important;
+        font-size: 14px !important;
+    }
+    .icon-gold {
+        font-size: 16px !important;
+    }
+
+    /* [تعليق عربي] تصغير وتقريب أيقونات السوشيال ميديا وتوسيطها */
+    .social-links-wrapper {
+        gap: 8px !important;
+        justify-content: center !important;
+        margin-top: 10px !important;
+    }
+    .sochial-icon-btn {
+        width: 36px !important;
+        height: 36px !important;
+        font-size: 1rem !important;
+    }
+
+    /* [تعليق عربي] تقليل مساحات قسم حقوق النشر السفلي */
+    .footer-bottom {
+        padding-top: 20px !important;
+        margin-top: 25px !important;
+    }
+    .copyright-text {
+        font-size: 13px !important;
+    }
+}
+
+@media (max-width: 390px) {
+    /* [تعليق عربي] تعديلات إضافية دقيقة للشاشات الأصغر (iPhone 12/13/14) */
+    .footer {
+        padding: 25px 0 10px !important;
+    }
+    .footer .footer_box {
+        margin-bottom: 20px !important;
+    }
+    .footer-logo {
+        max-height: 95px !important;
+    }
+    .footer-brand-img {
+        max-height: 65px !important;
+    }
+    .footer-desc {
+        font-size: 12.5px !important;
+    }
+    .payment-icon {
+        height: 20px !important;
+    }
+    .sochial-icon-btn {
+        width: 32px !important;
+        height: 32px !important;
+        font-size: 0.9rem !important;
+    }
+    .WahtsApp a {
+        width: 45px !important;
+        height: 45px !important;
+        font-size: 22px !important;
+    }
+}
+
+/* =========================================
+   [تعليق عربي] تنسيقات الفوتر الخاصة بالديسكتوب فقط (Desktop-Only Refinements)
+   Desktop-Only Footer Space Adjustments 
+   ========================================= */
+@media (min-width: 992px) {
+    /* [تعليق عربي] تقليل المسافة بين اللوجوهات (اللوجو الاساسي واسم البراند) لتبدو ككتلة بصرية واحدة وتوحيد المسافات */
+    .footer-logo-wrapper {
+        margin-bottom: 5px !important;
+    }
+    .footer-logo-wrapper a {
+        gap: 2px !important;
+    }
+    
+    /* [تعليق عربي] تصغير حجم النص الوصفي وتقييد عرضه وتوسيطه وعدم تركه يتمدد بشكل طولي */
+    .footer-desc {
+        font-size: 14px !important;
+        max-width: 340px;
+        margin: 0 auto;
+        line-height: 1.6;
+    }
+    
+    /* [تعليق عربي] مسافات متناسقة لأيقونات السوشيال ووسائل الدفع المنتقلة لمنتصف الفوتر السفلي */
+    .social-links-wrapper-desktop {
+        margin-bottom: 20px !important;
+    }
+    .payment-wrapper-desktop {
+        margin-bottom: 10px !important;
+    }
+}

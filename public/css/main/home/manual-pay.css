@@ -1,0 +1,100 @@
+/* تعليق عربي: تنسيق صفحة manual_pay فقط بدون تغيير الألوان أو هيكلة الـ HTML، وتحويل الفورم لعمودين على الديسكتوب لتقليل الارتفاع والـ scroll */
+
+/* الكرت: أعرض + padding أقل + نصوص مضبوطة */
+.manual-pay-page .manual-pay-card{
+  width: min(920px, calc(100vw - 28px)) !important;
+  margin: 22px auto !important;
+  padding: 16px 18px !important;
+  max-width: 920px !important;
+}
+
+.manual-pay-page .manual-pay-card h1,
+.manual-pay-page .manual-pay-card h2,
+.manual-pay-page .manual-pay-card h3,
+.manual-pay-page .manual-pay-card h4,
+.manual-pay-page .manual-pay-card h5{
+  margin: 0 0 10px !important;
+  line-height: 1.2 !important;
+}
+
+/* تقليل المسافات الرأسية (Bootstrap groups) */
+.manual-pay-page .manual-pay-card .mb-3,
+.manual-pay-page .manual-pay-card .mb-4{
+  margin-bottom: 10px !important;
+}
+
+/* مدخلات موحدة ومهندمة */
+.manual-pay-page .manual-pay-card input.form-control,
+.manual-pay-page .manual-pay-card select.form-select,
+.manual-pay-page .manual-pay-card textarea.form-control,
+.manual-pay-page .manual-pay-card input,
+.manual-pay-page .manual-pay-card select,
+.manual-pay-page .manual-pay-card textarea {
+  height: 44px !important;
+  padding: 10px 12px !important;
+  font-size: 14px !important;
+  margin-bottom: 10px !important;
+}
+
+.manual-pay-page .manual-pay-card textarea.form-control,
+.manual-pay-page .manual-pay-card textarea {
+  height: 88px !important;
+  resize: none !important;
+}
+
+/* ملخص الطلب: تصغير الصور وتوحيد المحاذاة */
+.manual-pay-page .manual-pay-card img.product-img,
+.manual-pay-page .manual-pay-card .product-table img {
+  width: 34px !important;
+  height: 34px !important;
+  object-fit: cover !important;
+  border-radius: 6px !important;
+}
+
+/* زر الإرسال: حجم ثابت ومحاذاة سليمة */
+.manual-pay-page .manual-pay-card button[type="submit"],
+.manual-pay-page .manual-pay-card input[type="submit"] {
+  height: 44px !important;
+  padding: 0 18px !important;
+  font-weight: 600 !important;
+  white-space: nowrap !important;
+}
+
+/* Actions: checkbox + زر الإرسال على صف واحد */
+.manual-pay-page .manual-pay-actions{
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 12px !important;
+  margin-top: 10px !important;
+  grid-column: 1 / -1 !important;
+}
+
+.manual-pay-page .manual-pay-actions .form-check{
+  margin: 0 !important;
+}
+
+/* ديسكتوب: فورم عمودين لتقليل الارتفاع (بدون تغيير HTML) */
+@media (min-width: 992px){
+  .manual-pay-page .manual-pay-form{
+    display: grid !important;
+    grid-template-columns: 1fr 1fr !important;
+    gap: 10px 16px !important;
+    align-items: start !important;
+  }
+
+  /* أي عناوين/فواصل/ملخص/أكشنز تمتد على العرض كله */
+  .manual-pay-page .manual-pay-form hr,
+  .manual-pay-page .manual-pay-form .section-separator,
+  .manual-pay-page .manual-pay-form .manual-pay-actions,
+  .manual-pay-page .manual-pay-form h1,
+  .manual-pay-page .manual-pay-form h2,
+  .manual-pay-page .manual-pay-form h3 {
+    grid-column: 1 / -1 !important;
+  }
+
+  /* textarea عادة تحتاج عرض كامل */
+  .manual-pay-page .manual-pay-form textarea{
+    grid-column: 1 / -1 !important;
+  }
+}

@@ -1,0 +1,94 @@
+/* public/css/main/shared/intro_card.css */
+
+.route_card {
+    background: #0d0d0d;
+    border: 1px solid rgba(212, 175, 55, 0.15);
+    box-shadow: 0 15px 50px rgba(0, 0, 0, 0.6);
+    position: relative;
+    overflow: hidden;
+}
+
+.route_card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 4px;
+    height: 100%;
+    background: linear-gradient(to bottom, #d4af37, #aa8318);
+}
+
+.intro-icon-box {
+    width: 80px;
+    height: 80px;
+    background: linear-gradient(135deg, #1a1a1a 0%, #000 100%);
+    border: 1px solid rgba(212, 175, 55, 0.4);
+    color: #d4af37;
+    font-size: 2.2rem;
+    box-shadow: 0 8px 25px rgba(212, 175, 55, 0.15);
+    transition: all 0.4s ease;
+    flex-shrink: 0;
+    margin-left: 3rem; /* مسافة إضافية للفخامة */
+}
+
+.route_card:hover .intro-icon-box {
+    transform: scale(1.05) rotate(-5deg);
+    border-color: #d4af37;
+    box-shadow: 0 8px 30px rgba(212, 175, 55, 0.3);
+}
+
+.route_card h1 {
+    color: #fff !important;
+    font-size: 1.85rem;
+    letter-spacing: -0.5px;
+    margin-bottom: 4px !important;
+    line-height: 1.2;
+}
+
+.intro-text-content {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.intro-text {
+    color: rgba(255, 255, 255, 0.75) !important;
+    font-size: 14px;
+    line-height: 1.4;
+    margin-bottom: 8px !important;
+}
+
+.breadcrumb-luxury {
+    font-size: 14px;
+}
+
+.breadcrumb-luxury a {
+    color: rgba(255, 255, 255, 0.6);
+    text-decoration: none;
+    transition: color 0.3s;
+}
+
+.breadcrumb-luxury a:hover {
+    color: #d4af37;
+}
+
+.breadcrumb-luxury .separator {
+    color: rgba(212, 175, 55, 0.4);
+    padding: 0 5px;
+}
+
+.breadcrumb-luxury .current {
+    color: #d4af37;
+    font-weight: 500;
+}
+
+@media (max-width: 768px) {
+    .intro-icon-box {
+        width: 60px;
+        height: 60px;
+        font-size: 1.6rem;
+    }
+    .route_card h1 {
+        font-size: 1.5rem;
+    }
+}

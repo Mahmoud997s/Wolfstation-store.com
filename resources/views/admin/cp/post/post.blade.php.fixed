@@ -1,0 +1,174 @@
+?@extends('layouts.admin')
+@section('title')
+    ÿßŸ?Ÿ?Ÿ?ÿ™ÿ¨ÿßÿ™
+@endsection
+
+@section('app')
+    <div class="card mb-4">
+        <div class="card-header">
+
+            <div class="sss">
+                <button> <a style="color: aliceblue;" href="{{ route('posts.create') }}">ÿßÿ∂ÿßŸÅŸ?</a> </button>
+                <button id="clear"> ÿ≠ÿ∞ŸÅ ÿßŸ?Ÿ?Ÿ? </button>
+            </div>
+
+            <div class="rrr">
+                Ÿ?ÿßÿ¶Ÿ?Ÿ? ÿßŸ?Ÿ?Ÿ?ÿ™ÿ¨ÿßÿ™
+                <i class="fas fa-table me-1"></i>
+
+            </div>
+
+
+        </div>
+
+        <div class="card-body">
+            <table id="datatablesSimple">
+                <thead>
+                    <tr>
+                        <th>ÿßÿÆÿ™ÿ±</th>
+                        <th>id</th>
+                        <th>ÿßŸ?Ÿ?ÿ≥Ÿ?</th>
+                        <th>ÿßŸ?Ÿ?ÿ≥Ÿ? ÿßŸ?ŸÅÿ±ÿπŸ?</th>
+                        <th>ÿßŸ?Ÿ?ÿßÿ±Ÿ?ÿ©</th>
+                        <th>ÿßŸ?Ÿ?Ÿ?ÿ™ÿ¨ÿßÿ™</th>
+                        <th>ÿßŸ?Ÿ?Ÿ?ÿ™ÿ¨ÿßÿ™</th>
+                        <th>Ÿ?ÿπÿßŸ?Ÿ?Ÿ? </th>
+                        <th>ÿ™ÿπÿØŸ?Ÿ?</th>
+                        <th>Ÿ?ÿ≥ÿ≠</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    @foreach ($posts as $post)
+                                    <tr>
+                                        <td>
+                                            <div class="form-check">
+                                                <input onclick="clearAll()" class="form-check-input" type="checkbox" value=""
+                                                    id="flexCheckDefault">
+                                            </div>
+                                        </td>
+                                        <td>{{ $post->post_id }}</td>
+                                        <td>
+                                            @foreach ($cats as $cat)
+                                                <?php        if ($post->cat_id == $cat->cat_id) { ?>
+                                                {{ $cat->name }}
+                                                <?php        } ?>
+                                            @endforeach
+                                        </td>
+                                        <td>
+                                            <?php    if ($post->bab_id == null) {
+                            echo 'Ÿ?ÿß Ÿ?Ÿ?ÿ¨ÿØ';
+                        } ?>
+                                            @foreach ($babs as $bab)
+                                                <?php        if ($post->bab_id == $bab->bab_id) { ?>
+                                                {{ $bab->name }}
+                                                <?php        } ?>
+                                            @endforeach
+                                        </td>
+                                        <td>
+                                            <?php    if ($post->brand_id == null) {
+                            echo 'Ÿ?ÿß Ÿ?Ÿ?ÿ¨ÿØ';
+                        } ?>
+                                            @foreach ($brands as $brand)
+                                                <?php        if ($post->brand_id == $brand->brand_id) { ?>
+                                                {{ $brand->name }}
+                                                <?php        } ?>
+                                            @endforeach
+                                        </td>
+                                        <td><a href="{{ route('addnewimg', $post->post_id) }}">ÿßÿ∂ÿßŸÅŸ? ÿµŸ?ÿ±</a></td>
+                                        <td><a href="{{ route('postcons.show', $post->post_id) }}">{{ $post->name }}</a></td>
+                                        <td><button onclick="Preview{{ $post->post_id }}()" style="background-color: green;"><i
+                                                    style="color: aliceblue;" class="fa-solid fa-magnifying-glass"></i></button></td>
+                                        <td><button style="background-color: rgb(192, 192, 10);">
+                                                <a style="color: aliceblue;" href="{{ route('posts.edit', $post->post_id) }}"><i
+                                                        class="fa-solid fa-pen-nib"></i> </a> </button></td>
+                                        <td> <button class="" data-bs-target="#exampleModalToggle_search{{ $post->post_id }}"
+                                                data-bs-toggle="modal">
+                                                <i style="color: aliceblue;" class="fa-solid fa-trash-can"></i>
+                                            </button>
+                                        </td>
+
+                                        <div class="Preview" id="Preview{{ $post->post_id }}">
+                                            <div class="content">
+                                                <button class="close" onclick="Close_Preview{{ $post->post_id }}()"><i
+                                                        class="fa-regular fa-circle-xmark"></i></button>
+                                                <div class="form_add">
+                                                    <div class="d-inline" id="shoo{{ $post->post_id }}">
+                                                        @if (!$post->is_active)
+                                                            Ÿ?ÿ¥ÿ± <label class="switch">
+                                                                <input type="checkbox" onchange="shoo{{ $post->post_id }}()">
+                                                                <span class="slider round"></span>
+                                                            </label>
+                                                        @else
+                                                            ÿßŸ?ÿ∫ÿßÿ° ÿßŸ?Ÿ?ÿ¥ÿ± <label class="switch">
+                                                                <input type="checkbox" checked onchange="noshoo{{ $post->post_id }}()">
+                                                                <span class="slider round"></span>
+                                                            </label>
+                                                        @endif
+                                                    </div>
+                                                    <script>
+                                                        function shoo{{ $post->post_id }}() {
+                                                            const xhttp = new XMLHttpRequest();
+                                                            xhttp.onload = function () {
+                                                                document.getElementById("shoo{{ $post->post_id }}").innerHTML = this.responseText;
+                                                            }
+                                                            xhttp.open("GET", "{{ route('posts.visible', $post->post_id) }}");
+                                                            xhttp.send();
+                                                        }
+                                                    </script>
+                                                    <script>
+                                                        function noshoo{{ $post->post_id }}() {
+                                                            const xhttp = new XMLHttpRequest();
+                                                            xhttp.onload = function () {
+                                                                document.getElementById("shoo{{ $post->post_id }}").innerHTML = this.responseText;
+                                                            }
+                                                            xhttp.open("GET", "{{ route('posts.hidden', $post->post_id) }}");
+                                                            xhttp.send();
+                                                        }
+                                                    </script>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </tr>
+                                    <script>
+                                        function Preview{{ $post->post_id }}() {
+                                            let Preview{{ $post->post_id }} = document.getElementById("Preview{{ $post->post_id }}");
+                                            Preview{{ $post->post_id }}.classList.add("Show_Preview")
+                                        }
+
+                                        function Close_Preview{{ $post->post_id }}() {
+                                            let Preview{{ $post->post_id }} = document.getElementById("Preview{{ $post->post_id }}");
+                                            Preview{{ $post->post_id }}.classList.remove("Show_Preview")
+                                        }
+                                    </script>
+                                    <div class="modal search_bar fade" id="exampleModalToggle_search{{ $post->post_id }}" aria-hidden="true"
+                                        aria-labelledby="exampleModalToggleLabel" tabindex="-1">
+                                        <div class="modal-dialog pt-5 pb-5">
+
+                                            <div class="modal-content aaassaaswed modal-dialog-centered">
+                                                <div class="alert alert-danger" role="alert">
+                                                    Ÿ?Ÿ? ÿßŸ?ÿ™ Ÿ?ÿ™ÿßŸ?ÿØ Ÿ?Ÿ? ÿ≠ÿ∞ŸÅ {{ $post->name }}
+                                                </div>
+
+                                                <form action="{{ route('posts.destroy', $post->post_id) }}" method="post">
+                                                    @method('DELETE')
+                                                    @csrf
+                                                    <button type="submit" class="btn btn-danger" href="">Ÿ?ÿπŸ?</button>
+                                                </form>
+
+                                            </div>
+                                        </div>
+                                    </div>
+                    @endforeach
+
+
+                </tbody>
+
+            </table>
+        </div>
+    </div>
+
+
+    </div>
+@endsection

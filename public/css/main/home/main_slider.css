@@ -1,0 +1,102 @@
+/* Hero Slider Specific Styles */
+.hero-slider-section {
+    width: 100%;
+    height: calc(100vh - 100px);
+    position: relative;
+}
+
+.hero-slider-section .swiper {
+    width: 100%;
+    height: 100%;
+}
+
+.hero-slider-section .swiper-slide {
+    height: 100%;
+    background-color: #0d0d0d; /* Dark background for contain mode */
+}
+
+.hero-slider-section .swiper-slide a {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+.hero-slider-section .swiper-slide img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain; /* Show full image without cropping */
+    object-position: center;
+}
+
+.fix ~ .hero-slider-section {
+    height: calc(100vh - 70px);
+}
+
+/* =========================================
+   [تعليق عربي] تقليل الارتفاع الضخم لسلايدر الديسكتوب
+   Desktop-only Hero Slider Height Fix
+   ========================================= */
+@media (min-width: 992px) {
+    /* [تعليق عربي] الارتفاع الأساسي كان calc(100vh - 100px) اللي بيغطي الشاشة كلها.
+       تم تقصيره لـ 80vh ليكون السلايدر قوي لكن بيسمح بظهور بداية القسم اللي تحته. */
+    .hero-slider-section {
+        height: 75vh !important;
+        min-height: 500px;
+    }
+    .fix ~ .hero-slider-section {
+        height: 75vh !important;
+    }
+}
+
+/* Responsive Design */
+@media (max-width: 991.98px) {
+    .hero-slider-section {
+        height: calc(100vh - 70px);
+    }
+
+    .fix ~ .hero-slider-section {
+        height: calc(100vh - 70px);
+    }
+}
+
+@media (max-width: 767.98px) {
+    .hero-slider-section {
+        height: calc(100vh - 60px);
+    }
+
+    .fix ~ .hero-slider-section {
+        height: calc(100vh - 70px);
+    }
+}
+
+@media (max-width: 575.98px) {
+    .hero-slider-section {
+        height: calc(100vh - 50px);
+    }
+}
+
+/* =========================================
+   [تعليق عربي] إصلاح الفراغ الكبير تحت السلايدر (Mobile Slider Gap Fix)
+   ========================================= */
+@media (max-width: 430px) {
+    /* [تعليق عربي] السبب في الفراغ: الاعتماد على 100vh كارتفاع للحاوية مع صور عرضية (Banners) 
+       تحتوي على خاصية Object-fit: contain يترك مساحة سوداء ضخمة فوق وتحت الصورة.
+       الحل: تقليل ارتفاع الحاوية جذرياً ليكون متناسباً مع أبعاد عرض البانرات على الموبايل 
+       بدون المساس بشكل الديسكتوب. */
+    .hero-slider-section {
+        height: 220px !important;
+    }
+    .fix ~ .hero-slider-section {
+        height: 220px !important;
+    }
+}
+
+@media (max-width: 390px) {
+    /* [تعليق عربي] تصغير الارتفاع قليلاً للشاشات الأصغر للحفاظ على اختفاء الفراغات بالكامل */
+    .hero-slider-section {
+        height: 200px !important;
+    }
+    .fix ~ .hero-slider-section {
+        height: 200px !important;
+    }
+}

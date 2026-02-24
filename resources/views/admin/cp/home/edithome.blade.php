@@ -1,0 +1,88 @@
+?@extends('admin.cp.head')
+@section('title')
+    ÿßŸ?ÿµŸÅÿ≠ÿ© ÿßŸ?ÿ±ÿ¶Ÿ?ÿ≥Ÿ?ÿ©
+@endsection
+@section('head')
+
+@endsection
+@section('app')
+
+
+
+    @foreach ($homes as $home)
+            <?php if($home->img!=null){?>
+        <img style="height:100px;width:100px;border-radius:50%;" src="{{url('imgs/homes/',$home->img)}}" />
+            <?php
+        }else {?>
+        <img style="width:100px;border-radius:50%;" src="{{url('imgs/homes/avatar1.png')}}" />
+            <?php
+        }
+            ?></br></br>
+        <form class="form-signin" action="{{route('homes.update_image',$home->home_id)}}" method="POST" enctype="multipart/form-data">
+            @csrf
+            <div class="form-group">
+                <input type="file" name="imges" class="form-control-file" ></br>
+                <button type="submit" class="btn btn-lg btn-primary btn-block">ÿ™ÿπÿØŸ?Ÿ? ÿßŸ?ÿµŸ?ÿ±ÿ©</button>
+            </div>
+        </form>
+        </br>
+    @endforeach
+
+
+    @foreach ($homes  as $home )
+    <form class="form-signin" action="{{route('homes.update',$home->home_id)}}" method="post">
+        @csrf
+        @method('PUT')
+    @if ($errors->any())
+            <div class="alert alert-danger">
+                <ul>
+                    @foreach ($errors->all() as $error)
+                        <li>{{ $error }}</li>
+                    @endforeach
+                </ul>
+            </div>
+        @endif
+        <label class="formGroupExampleInput">ÿßŸ?Ÿ?ÿ∫ÿ©</label>
+        <select class="custom-select" name="language_id" id="inputGroupSelect01">
+            @foreach ($languages as $language)
+                <option value="{{$language->language_id}}">{{$language->name}}</option>
+            @endforeach
+        </select></br></br>
+
+        <label class="formGroupExampleInput">ÿßŸ?ÿ∏Ÿ?Ÿ?ÿ± ÿπŸ?Ÿ? ÿ¨Ÿ?ÿ¨Ÿ?</label>
+        <input type="text"  class="form-control" name="title" placeholder="ÿßŸ?ÿπŸ?Ÿ?ÿßŸ? ŸÅŸ? ÿ¨Ÿ?ÿ¨Ÿ?" value="{{$home->title}}">
+        <textarea class="form-control" name="describe" rows="3" placeholder="ÿßŸ?Ÿ?ÿµŸÅ ÿßŸ?ÿÆÿßÿµ ÿ®ÿ¨Ÿ?ÿ¨Ÿ? (meta tag)">{{$home->describe}}</textarea>
+        </textarea>
+        <textarea class="form-control" name="kyword" rows="3" placeholder="ÿßŸ?Ÿ?Ÿ?Ÿ?ÿßÿ™ ÿßŸ?ÿØÿßŸ?Ÿ? ÿßŸ?ÿÆÿßÿµ ÿ®ÿ¨Ÿ?ÿ¨Ÿ? (kyword)">{{$home->kyword}}</textarea></br>
+
+        <label class="formGroupExampleInput">ÿßŸ?ÿ™Ÿ?ÿßÿµŸ?</label>
+        <input type="text"  class="form-control" name="phone" placeholder="ÿ±Ÿ?Ÿ? ÿßŸ?Ÿ?ÿßÿ™ŸÅ" value="{{$home->phone}}">
+        <input type="text"  class="form-control" name="email" placeholder="ÿßŸ?ÿßŸ?Ÿ?Ÿ?Ÿ?" value="{{$home->email}}">
+        <input type="text"  class="form-control" name="adress" placeholder="ÿßŸ?ÿπŸ?Ÿ?ÿßŸ?" value="{{$home->adress}}"></br>
+
+        <label class="formGroupExampleInput">Ÿ?Ÿ?ÿßŸ?ÿπ ÿßŸ?ÿ™Ÿ?ÿßÿµŸ? ÿßŸ?ÿßÿ¨ÿ™Ÿ?ÿßÿπŸ?</label>
+        <input type="text"  class="form-control" name="facebook" placeholder="facebook" value="{{$home->facebook}}">
+        <input type="text"  class="form-control" name="instagram" placeholder="instagram" value="{{$home->instagram}}">
+        <input type="text"  class="form-control" name="twitter" placeholder="twitter" value="{{$home->twitter}}">
+        <input type="text"  class="form-control" name="linkedin" placeholder="linkedin" value="{{$home->linkedin}}">
+        <input type="text"  class="form-control" name="pinterest" placeholder="pinterest" value="{{$home->pinterest}}">
+        <input type="text"  class="form-control" name="youtube" placeholder="youtube" value="{{$home->youtube}}">
+        <input type="text"  class="form-control" name="googleplay" placeholder="googleplay" value="{{$home->googleplay}}"></br>
+
+        <button type="submit" class="btn btn-lg btn-primary btn-block">ÿ™ÿπÿØŸ?Ÿ? ÿßŸ?Ÿ?Ÿ?Ÿ?ÿπ</button></br></br>
+
+    </form>
+    @endforeach
+
+
+
+    <script>
+        ClassicEditor
+            .create(document.querySelector('#editor'))
+            .catch(error => {
+                console.error(error);
+            });
+    </script>
+@endsection
+
+

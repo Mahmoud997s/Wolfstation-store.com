@@ -1,0 +1,784 @@
+/* ========================================================
+   admin-phase-x.css
+   PHASE X — Premium UI Redesign System (Luxe Dine Inspired)
+   Dark Gold Admin Dashboard — Professional UX
+   All selectors scoped to .admin-dashboard
+   ======================================================== */
+
+/* -------------------------------------------------------
+   X.1 Page Header — Icon + Title + Subtitle + Actions
+   ------------------------------------------------------- */
+.admin-dashboard .px-page-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem;
+    padding: 0.25rem 0 1.35rem 0;
+    margin-bottom: 1.35rem;
+    border-bottom: 1px solid rgba(212, 175, 55, 0.14);
+}
+
+.admin-dashboard .px-page-header__info {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+}
+
+.admin-dashboard .px-page-header__icon {
+    width: 48px;
+    height: 48px;
+    background: linear-gradient(135deg, rgba(212,175,55,0.18), rgba(212,175,55,0.04));
+    border: 1px solid rgba(212, 175, 55, 0.32);
+    border-radius: 13px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--admin-gold);
+    font-size: 1.1rem;
+    flex-shrink: 0;
+    box-shadow: 0 4px 14px rgba(212, 175, 55, 0.1);
+}
+
+.admin-dashboard .px-page-header__title {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--admin-text);
+    margin: 0;
+    line-height: 1.3;
+}
+
+.admin-dashboard .px-page-header__subtitle {
+    font-size: 0.78rem;
+    color: var(--admin-text-hint);
+    margin: 3px 0 0;
+}
+
+.admin-dashboard .px-page-header__actions {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    flex-wrap: wrap;
+}
+
+/* -------------------------------------------------------
+   X.2 Premium Action Buttons
+   ------------------------------------------------------- */
+.admin-dashboard .btn-px-primary {
+    background: linear-gradient(135deg, var(--admin-gold), #b8960c);
+    color: #0b0b0d;
+    border: none;
+    border-radius: 9px;
+    padding: 9px 18px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    cursor: pointer;
+    transition: all var(--transition-fast);
+    text-decoration: none;
+    white-space: nowrap;
+    letter-spacing: 0.1px;
+}
+
+.admin-dashboard .btn-px-primary:hover {
+    background: linear-gradient(135deg, #e8c94a, var(--admin-gold));
+    color: #0b0b0d;
+    transform: translateY(-1px);
+    box-shadow: 0 6px 16px rgba(212, 175, 55, 0.38);
+    text-decoration: none;
+}
+
+.admin-dashboard .btn-px-primary:active {
+    transform: translateY(0);
+    box-shadow: none;
+}
+
+.admin-dashboard .btn-px-danger {
+    background: rgba(239, 68, 68, 0.09);
+    color: #fca5a5;
+    border: 1px solid rgba(239, 68, 68, 0.26);
+    border-radius: 9px;
+    padding: 9px 16px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    cursor: pointer;
+    transition: all var(--transition-fast);
+    white-space: nowrap;
+}
+
+.admin-dashboard .btn-px-danger:hover:not(:disabled) {
+    background: rgba(239, 68, 68, 0.18);
+    border-color: rgba(239, 68, 68, 0.5);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(239, 68, 68, 0.14);
+}
+
+.admin-dashboard .btn-px-danger:disabled {
+    opacity: 0.37;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+}
+
+/* -------------------------------------------------------
+   X.3 Data Panel — The main content card (Glassmorphism Pass)
+   ------------------------------------------------------- */
+.admin-dashboard .px-data-panel {
+    background: rgba(21, 21, 21, 0.75);
+    backdrop-filter: blur(12px) !important;
+    -webkit-backdrop-filter: blur(12px) !important;
+    border: 1px solid rgba(212, 175, 55, 0.15);
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.37);
+}
+
+/* -------------------------------------------------------
+   X.4 Data Toolbar — Search + Entries
+   ------------------------------------------------------- */
+.admin-dashboard .px-data-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1rem 1.25rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+    gap: 1rem;
+    flex-wrap: wrap;
+    background: rgba(255, 255, 255, 0.01);
+}
+
+/* Search */
+.admin-dashboard .px-search-wrap {
+    position: relative;
+    flex: 0 1 300px;
+    min-width: 150px;
+}
+
+.admin-dashboard .px-search-icon {
+    position: absolute;
+    right: 13px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--admin-gold);
+    opacity: 0.7; /* Improved Readability */
+    font-size: 0.9rem;
+    pointer-events: none;
+}
+
+.admin-dashboard .px-search-input {
+    width: 100%;
+    background: rgba(255, 255, 255, 0.05); /* Slightly lighter for readability */
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 10px; /* Synchronized geometry */
+    color: #ffffff;
+    padding: 8px 45px 8px 15px; /* Fixed: Increased padding-right to 45px for icon overlap */
+    font-size: 0.9rem;
+    height: 40px; /* Normalized Height */
+    transition: all var(--transition-fast);
+    direction: rtl;
+}
+
+.admin-dashboard .px-search-input::placeholder {
+    color: rgba(255, 255, 255, 0.4); /* Improved Readability */
+    font-size: 0.85rem;
+}
+
+.admin-dashboard .px-search-input:focus {
+    outline: none;
+    border-color: rgba(212, 175, 55, 0.45);
+    background: rgba(255, 255, 255, 0.08);
+    box-shadow: 0 0 15px rgba(212, 175, 55, 0.1);
+}
+
+/* Entries selector */
+.admin-dashboard .px-entries-wrap {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: rgba(255, 255, 255, 0.7); /* Improved Readability */
+    font-size: 0.85rem;
+    white-space: nowrap;
+}
+
+.admin-dashboard .px-entries-select {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+    color: #ffffff;
+    padding: 8px 15px;
+    font-size: 0.9rem;
+    height: 40px; /* Normalized Height */
+    cursor: pointer;
+    transition: border-color var(--transition-fast);
+}
+
+.admin-dashboard .px-entries-select:focus {
+    outline: none;
+    border-color: rgba(212, 175, 55, 0.35);
+}
+
+.admin-dashboard .px-entries-select option {
+    background: var(--admin-surface-elevated);
+    color: var(--admin-text);
+}
+
+/* -------------------------------------------------------
+   X.5 Premium Table
+   ------------------------------------------------------- */
+.admin-dashboard .px-table-scroll {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+.admin-dashboard .px-table-scroll::-webkit-scrollbar {
+    height: 4px;
+}
+
+.admin-dashboard .px-table-scroll::-webkit-scrollbar-thumb {
+    background: rgba(212, 175, 55, 0.25);
+    border-radius: 4px;
+}
+
+.admin-dashboard .px-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 0;
+    table-layout: auto;
+    min-width: 600px;
+}
+
+.admin-dashboard .px-table thead tr {
+    border-bottom: 1px solid rgba(212, 175, 55, 0.17);
+}
+
+.admin-dashboard .px-table thead th {
+    background: rgba(212, 175, 55, 0.05);
+    color: var(--admin-gold);
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    padding: 15px;
+    text-align: center;
+    border: none;
+    border-bottom: 2px solid rgba(212, 175, 55, 0.3) !important; /* Unified Gold Theme */
+    white-space: nowrap;
+    user-select: none;
+}
+
+.admin-dashboard .px-table thead th.sortable {
+    cursor: pointer;
+}
+
+.admin-dashboard .px-table thead th.sortable:hover {
+    color: #f0c040;
+}
+
+.admin-dashboard .px-table tbody tr {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.028);
+    transition: background var(--transition-fast);
+}
+
+.admin-dashboard .px-table tbody tr:last-child {
+    border-bottom: none;
+}
+
+.admin-dashboard .px-table tbody tr:hover {
+    background: rgba(212, 175, 55, 0.032);
+}
+
+.admin-dashboard .px-table tbody td {
+    padding: 15px;
+    color: rgba(255, 255, 255, 0.85) !important; /* Improved Readability */
+    font-size: 0.875rem;
+    border: none;
+    border-bottom: 1px solid rgba(212, 175, 55, 0.15) !important; /* Unified Gold Theme */
+    text-align: center;
+    vertical-align: middle;
+}
+
+/* -------------------------------------------------------
+   X.6 Status Badges (keep .status-badge for JS hooks)
+   ------------------------------------------------------- */
+.admin-dashboard .px-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 0.74rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all var(--transition-fast);
+    border: 1px solid transparent;
+    letter-spacing: 0.15px;
+}
+
+.admin-dashboard .px-badge::before {
+    content: '';
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+.admin-dashboard .px-badge-active {
+    background: rgba(16, 185, 129, 0.12);
+    color: #6ee7b7;
+    border-color: rgba(16, 185, 129, 0.26);
+}
+
+.admin-dashboard .px-badge-active::before {
+    background: #10b981;
+    box-shadow: 0 0 5px rgba(16, 185, 129, 0.5);
+}
+
+.admin-dashboard .px-badge-inactive {
+    background: rgba(255, 255, 255, 0.04);
+    color: var(--admin-text-hint);
+    border-color: rgba(255, 255, 255, 0.07);
+}
+
+.admin-dashboard .px-badge-inactive::before {
+    background: var(--admin-text-hint);
+    opacity: 0.3;
+}
+
+/* -------------------------------------------------------
+   X.7 Row Action Buttons
+   ------------------------------------------------------- */
+.admin-dashboard .px-row-actions {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+}
+
+.admin-dashboard .px-btn-icon {
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.8rem;
+    transition: all var(--transition-fast);
+    cursor: pointer;
+    border: 1px solid transparent;
+    text-decoration: none;
+    flex-shrink: 0;
+}
+
+.admin-dashboard .px-btn-icon--edit {
+    background: rgba(245, 158, 11, 0.09);
+    border-color: rgba(245, 158, 11, 0.22);
+    color: #fde68a;
+}
+
+.admin-dashboard .px-btn-icon--edit:hover {
+    background: rgba(245, 158, 11, 0.2);
+    border-color: rgba(245, 158, 11, 0.48);
+    color: #fde68a;
+    transform: translateY(-1px);
+    box-shadow: 0 3px 10px rgba(245, 158, 11, 0.18);
+    text-decoration: none;
+}
+
+.admin-dashboard .px-btn-icon--delete {
+    background: rgba(239, 68, 68, 0.07);
+    border-color: rgba(239, 68, 68, 0.2);
+    color: #fca5a5;
+}
+
+.admin-dashboard .px-btn-icon--delete:hover {
+    background: rgba(239, 68, 68, 0.18);
+    border-color: rgba(239, 68, 68, 0.45);
+    color: #fca5a5;
+    transform: translateY(-1px);
+    box-shadow: 0 3px 10px rgba(239, 68, 68, 0.13);
+}
+
+/* -------------------------------------------------------
+   X.8 Data Footer — Info + Pagination + Per-page
+   ------------------------------------------------------- */
+.admin-dashboard .px-data-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.9rem 1.25rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.04);
+    gap: 1rem;
+    flex-wrap: wrap;
+    background: rgba(255, 255, 255, 0.01);
+}
+
+.admin-dashboard .px-data-footer .px-data-info {
+    color: rgba(255, 255, 255, 0.7); /* Improved Readability */
+    font-size: 0.85rem;
+    white-space: nowrap;
+}
+
+.admin-dashboard .px-data-footer .px-data-info strong {
+    color: #ffffff; /* Improved Readability */
+    font-weight: 600;
+}
+
+/* Premium pagination inside footer */
+.admin-dashboard .px-data-footer .pagination {
+    display: flex;
+    align-items: center;
+    gap: 4px; /* Increased gap */
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    justify-content: center;
+}
+
+.admin-dashboard .px-data-footer .page-item .page-link {
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    background: rgba(255, 255, 255, 0.05); /* Unified pagination background */
+    color: #ffffff; /* Improved Readability */
+    font-size: 0.85rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all var(--transition-fast);
+    text-decoration: none;
+    padding: 0;
+}
+
+.admin-dashboard .px-data-footer .page-item .page-link:hover {
+    background: rgba(212, 175, 55, 0.2);
+    border-color: var(--admin-gold);
+    color: var(--admin-gold);
+}
+
+.admin-dashboard .px-data-footer .page-item.active .page-link {
+    background: var(--admin-gold);
+    border-color: var(--admin-gold);
+    color: #000000;
+    font-weight: 700;
+    box-shadow: 0 2px 8px rgba(212, 175, 55, 0.2);
+}
+
+.admin-dashboard .px-data-footer .page-item.disabled .page-link {
+    opacity: 0.3; /* Increased visibility */
+    cursor: not-allowed;
+    pointer-events: none;
+}
+
+/* Per-page button */
+.admin-dashboard .px-per-page-btn {
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    color: var(--admin-text-secondary);
+    border-radius: 8px;
+    padding: 6px 12px;
+    font-size: 0.8rem;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    transition: all var(--transition-fast);
+}
+
+.admin-dashboard .px-per-page-btn:hover {
+    border-color: rgba(212, 175, 55, 0.3);
+    color: var(--admin-gold);
+    background: rgba(212, 175, 55, 0.05);
+}
+
+/* -------------------------------------------------------
+   X.9 Empty State
+   ------------------------------------------------------- */
+.admin-dashboard .px-empty {
+    padding: 3.5rem 2rem;
+    text-align: center;
+}
+
+.admin-dashboard .px-empty__icon {
+    width: 64px;
+    height: 64px;
+    background: rgba(212, 175, 55, 0.05);
+    border: 1px dashed rgba(212, 175, 55, 0.2);
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 1rem;
+    font-size: 1.5rem;
+    color: var(--admin-gold);
+    opacity: 0.45;
+}
+
+.admin-dashboard .px-empty__text {
+    color: var(--admin-text-hint);
+    font-size: 0.9rem;
+    margin: 0;
+}
+
+/* -------------------------------------------------------
+   X.10 Checkbox theming inside px-table
+   ------------------------------------------------------- */
+.admin-dashboard .px-table .form-check-input {
+    background-color: rgba(255, 255, 255, 0.04);
+    border-color: rgba(255, 255, 255, 0.18);
+    cursor: pointer;
+    margin: 0;
+}
+
+.admin-dashboard .px-table .form-check-input:checked {
+    background-color: var(--admin-gold);
+    border-color: var(--admin-gold);
+}
+
+.admin-dashboard .px-table .form-check-input:focus {
+    box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.14);
+}
+
+/* -------------------------------------------------------
+   X.11 Responsive tweaks
+   ------------------------------------------------------- */
+@media (max-width: 768px) {
+    .admin-dashboard .px-page-header {
+        flex-direction: column;
+        align-items: flex-end;
+    }
+
+    .admin-dashboard .px-data-toolbar {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .admin-dashboard .px-search-wrap {
+        flex: 1 1 100%;
+    }
+
+    .admin-dashboard .px-data-footer {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+}
+
+/* =========================================================
+   X.12 CRITICAL BUG FIXES — Black on Black Visibility
+   Bootstrap overrides causing text to be invisible on dark bg
+   ========================================================= */
+
+/* form-control: force light text on dark background */
+.admin-dashboard .form-control,
+.admin-dashboard .form-select,
+.admin-dashboard textarea.form-control,
+.admin-dashboard input.form-control,
+.admin-dashboard select.form-control {
+    color: #f5f5f5 !important;
+    background-color: rgba(255, 255, 255, 0.05) !important;
+    border-color: rgba(255, 255, 255, 0.1) !important;
+    caret-color: #d4af37;
+}
+
+.admin-dashboard .form-control::placeholder,
+.admin-dashboard textarea.form-control::placeholder {
+    color: rgba(255, 255, 255, 0.3) !important;
+    opacity: 1;
+}
+
+.admin-dashboard .form-control:focus,
+.admin-dashboard .form-select:focus,
+.admin-dashboard textarea.form-control:focus {
+    color: #f5f5f5 !important;
+    background-color: rgba(255, 255, 255, 0.08) !important;
+    border-color: rgba(212, 175, 55, 0.45) !important;
+    box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.1) !important;
+    outline: none;
+}
+
+.admin-dashboard .form-control:disabled,
+.admin-dashboard .form-control[readonly] {
+    background-color: rgba(255, 255, 255, 0.02) !important;
+    color: rgba(255, 255, 255, 0.3) !important;
+    cursor: not-allowed;
+}
+
+.admin-dashboard select.form-control option,
+.admin-dashboard .form-select option {
+    background-color: #222222 !important;
+    color: #ffffff !important;
+}
+
+/* text selection: was black-on-black */
+.admin-dashboard ::selection {
+    background-color: rgba(212, 175, 55, 0.35);
+    color: #f5f5f5;
+}
+.admin-dashboard ::-moz-selection {
+    background-color: rgba(212, 175, 55, 0.35);
+    color: #f5f5f5;
+}
+
+/* px-table checked row highlight */
+.admin-dashboard .px-table tbody tr:has(.table-checkbox:checked) {
+    background: rgba(212, 175, 55, 0.07) !important;
+}
+
+/* form labels */
+.admin-dashboard label,
+.admin-dashboard .form-label {
+    color: #b8b8b8;
+}
+
+/* Bootstrap .table text fix */
+.admin-dashboard .table {
+    color: #b8b8b8 !important;
+}
+.admin-dashboard .table thead th {
+    color: #d4af37 !important;
+    background-color: rgba(212, 175, 55, 0.05);
+    border-color: rgba(212, 175, 55, 0.15);
+}
+.admin-dashboard .table td,
+.admin-dashboard .table tbody td {
+    color: #b8b8b8 !important;
+    border-color: rgba(255, 255, 255, 0.04);
+}
+.admin-dashboard .table tbody tr:hover {
+    color: #f5f5f5 !important;
+}
+
+/* Toggle switch green when on */
+.admin-dashboard .form-switch .form-check-input:checked {
+    background-color: #10b981 !important;
+    border-color: #10b981 !important;
+}
+.admin-dashboard .form-switch .form-check-input:not(:checked) {
+    background-color: rgba(255, 255, 255, 0.08) !important;
+    border-color: rgba(255, 255, 255, 0.15) !important;
+}
+
+/* =========================================================
+   X.13  Workflow Stepper — 4-Step Creation Guide
+   Shown at the top of: cats/create, posts/create, prices/create
+   ========================================================= */
+
+.admin-dashboard .wf-stepper {
+    background: rgba(212, 175, 55, 0.04);
+    border: 1px solid rgba(212, 175, 55, 0.12);
+    border-radius: 14px;
+    padding: 1.1rem 1.5rem 0.85rem;
+    margin-bottom: 1.5rem;
+}
+
+.admin-dashboard .wf-stepper__track {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0;
+    margin-bottom: 0.6rem;
+}
+
+/* Step node */
+.admin-dashboard .wf-step {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+    position: relative;
+}
+
+.admin-dashboard .wf-step__circle {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.95rem;
+    border: 2px solid transparent;
+    transition: all 0.25s ease;
+}
+
+/* Done step */
+.admin-dashboard .wf-step--done .wf-step__circle {
+    background: rgba(16, 185, 129, 0.15);
+    border-color: rgba(16, 185, 129, 0.4);
+    color: #6ee7b7;
+}
+
+/* Active step */
+.admin-dashboard .wf-step--active .wf-step__circle {
+    background: rgba(212, 175, 55, 0.18);
+    border-color: rgba(212, 175, 55, 0.7);
+    color: var(--admin-gold);
+    box-shadow: 0 0 0 4px rgba(212, 175, 55, 0.1);
+}
+
+/* Upcoming step */
+.admin-dashboard .wf-step--upcoming .wf-step__circle {
+    background: rgba(255, 255, 255, 0.04);
+    border-color: rgba(255, 255, 255, 0.1);
+    color: var(--admin-text-hint);
+}
+
+.admin-dashboard .wf-step__label {
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: var(--admin-text-hint);
+    white-space: nowrap;
+    letter-spacing: 0.2px;
+}
+
+.admin-dashboard .wf-step--done .wf-step__label {
+    color: #6ee7b7;
+}
+
+.admin-dashboard .wf-step--active .wf-step__label {
+    color: var(--admin-gold);
+}
+
+/* Connector line between steps */
+.admin-dashboard .wf-step__connector {
+    flex: 1;
+    height: 2px;
+    min-width: 40px;
+    max-width: 80px;
+    border-radius: 2px;
+    margin-bottom: 22px; /* align with circle center */
+    transition: background 0.3s ease;
+}
+
+.admin-dashboard .wf-step__connector--filled {
+    background: linear-gradient(90deg, rgba(16, 185, 129, 0.5), rgba(212, 175, 55, 0.3));
+}
+
+.admin-dashboard .wf-step__connector--empty {
+    background: rgba(255, 255, 255, 0.07);
+}
+
+/* Helper hint text */
+.admin-dashboard .wf-stepper__hint {
+    text-align: center;
+    font-size: 0.77rem;
+    color: var(--admin-text-hint);
+    margin: 0;
+}
+
+.admin-dashboard .wf-stepper__hint i {
+    color: var(--admin-gold);
+    opacity: 0.6;
+}
+
+/* Responsive */
+@media (max-width: 576px) {
+    .admin-dashboard .wf-step__label { display: none; }
+    .admin-dashboard .wf-step__connector { min-width: 20px; }
+}

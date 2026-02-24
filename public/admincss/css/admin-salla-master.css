@@ -1,0 +1,398 @@
+/* ========================================================
+   admin-salla-master.css
+   MASTER PROTOTYPE — Salla/Cart Inspired Design
+   ======================================================== */
+
+:root {
+    --salla-gold: #aa8318;
+    --salla-gold-light: #f6b17a;
+    --salla-bg: #000000;
+    --salla-card-bg: rgba(21, 21, 21, 0.75); /* Glassmorphism Base */
+    --salla-text: #ffffff;
+    --salla-text-muted: rgba(255, 255, 255, 0.7); /* Improved Readability */
+}
+
+.admin-dashboard {
+    background-color: var(--salla-bg) !important;
+    font-family: 'Cairo', sans-serif !important;
+    color: var(--salla-text) !important;
+}
+
+/* Master Header */
+.admin-dashboard .salla-header {
+    padding: 1.5rem 0;
+    margin-bottom: 2rem;
+    border-bottom: 1px solid var(--salla-gold-light);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.admin-dashboard .salla-title {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--salla-text);
+    margin: 0;
+}
+
+/* Master Card/Panel (Glassmorphism Pass) */
+.admin-dashboard .salla-card {
+    background-color: var(--salla-card-bg);
+    backdrop-filter: blur(12px) !important;
+    -webkit-backdrop-filter: blur(12px) !important;
+    border: 1px solid rgba(246, 177, 122, 0.2);
+    border-radius: 12px;
+    overflow: hidden;
+    padding: 1.5rem;
+    margin-bottom: 2rem;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.37);
+}
+
+/* Master Buttons */
+.admin-dashboard .btn-salla {
+    padding: 8px 24px;
+    height: 40px; /* Normalized Height */
+    background-color: transparent;
+    color: var(--salla-text) !important;
+    border-radius: 8px; /* Consistent Radius */
+    border: 1px solid var(--salla-gold);
+    transition: all 0.3s ease;
+    font-size: 14px;
+    font-weight: 500;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    text-decoration: none;
+}
+
+.admin-dashboard .btn-salla:hover {
+    background-color: var(--salla-gold) !important;
+    color: #fff !important;
+}
+
+.admin-dashboard .btn-salla-danger {
+    padding: 8px 18px;
+    background-color: transparent;
+    color: #ff4d4d !important;
+    border-radius: 5px;
+    border: 1px solid #ff4d4d;
+    transition: all 0.3s ease;
+    font-size: 13px;
+}
+
+.admin-dashboard .btn-salla-danger:hover {
+    background-color: #ff4d4d !important;
+    color: #fff !important;
+}
+
+/* Master Small Buttons (Used in Tables) */
+.admin-dashboard .btn-salla-sm {
+    padding: 6px 12px;
+    background-color: rgba(170, 131, 24, 0.1);
+    color: var(--salla-gold) !important;
+    border-radius: 6px;
+    border: 1px solid rgba(170, 131, 24, 0.3);
+    transition: all 0.3s ease;
+    font-size: 13px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    min-width: 32px;
+    height: 32px;
+}
+
+.admin-dashboard .btn-salla-sm:hover {
+    background-color: var(--salla-gold) !important;
+    color: #fff !important;
+    box-shadow: 0 4px 10px rgba(170, 131, 24, 0.3); border-color: var(--salla-gold);
+}
+
+.admin-dashboard .btn-salla-danger-sm {
+    padding: 6px 12px;
+    background-color: rgba(255, 77, 77, 0.1);
+    color: #ff4d4d !important;
+    border-radius: 6px;
+    border: 1px solid rgba(255, 77, 77, 0.3);
+    transition: all 0.3s ease;
+    font-size: 13px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 32px;
+    height: 32px;
+}
+
+.admin-dashboard .btn-salla-danger-sm:hover {
+    background-color: #ff4d4d !important;
+    color: #fff !important;
+    box-shadow: 0 4px 10px rgba(255, 77, 77, 0.3); border-color: #ff4d4d;
+}
+
+/* Pagination Adjustments for Salla */
+.salla-pagination nav {
+    width: 100%;
+}
+.salla-pagination nav > div.d-none.flex-sm-fill > div:first-child {
+    display: none !important;
+}
+.salla-pagination nav > div.d-none.flex-sm-fill {
+    justify-content: center !important;
+    align-items: center !important;
+}
+.salla-pagination .pagination {
+    margin-bottom: 0 !important;
+    gap: 4px;
+}
+
+/* Pagination Box Styling */
+.salla-pagination .page-item .page-link,
+.admin-dashboard .pagination .page-item .page-link {
+    background-color: rgba(255, 255, 255, 0.05) !important;
+    color: #ffffff !important; /* Improved Readability */
+    border: 1px solid rgba(255, 255, 255, 0.1) !important;
+    border-radius: 8px !important;
+    margin: 0 2px !important;
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    box-shadow: none !important;
+}
+
+.salla-pagination .page-item:first-child .page-link,
+.salla-pagination .page-item:last-child .page-link,
+.admin-dashboard .pagination .page-item:first-child .page-link,
+.admin-dashboard .pagination .page-item:last-child .page-link {
+    border-radius: 8px !important;
+}
+
+.salla-pagination .page-item.active .page-link,
+.admin-dashboard .pagination .page-item.active .page-link {
+    background-color: rgba(170, 131, 24, 0.15) !important;
+    color: var(--salla-gold, #aa8318) !important;
+    border-color: var(--salla-gold, #aa8318) !important;
+}
+
+.salla-pagination .page-item.disabled .page-link,
+.admin-dashboard .pagination .page-item.disabled .page-link {
+    opacity: 0.5;
+    cursor: not-allowed;
+    background-color: transparent !important;
+}
+
+.salla-pagination .page-link:hover:not(.disabled),
+.admin-dashboard .pagination .page-link:hover:not(.disabled) {
+    background-color: rgba(170, 131, 24, 0.1) !important;
+    color: var(--salla-gold) !important;
+    border-color: rgba(170, 131, 24, 0.5) !important;
+}
+
+.salla-pagination .page-link svg,
+.admin-dashboard .pagination .page-link svg {
+    width: 16px;
+    height: 16px;
+}
+
+/* Master Text Colors */
+.text-gold {
+    color: var(--salla-gold) !important;
+}
+.text-gold-light {
+    color: var(--salla-gold-light) !important;
+}
+
+/* Master Table */
+.admin-dashboard .salla-table-wrap {
+    border: 1px solid rgba(246, 177, 122, 0.2);
+    border-radius: 12px;
+    overflow: hidden;
+    background: transparent;
+}
+
+.admin-dashboard .salla-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 0;
+}
+
+.admin-dashboard .salla-table thead th {
+    background: rgba(170, 131, 24, 0.1);
+    color: var(--salla-gold-light);
+    padding: 15px;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    border-bottom: 2px solid rgba(212, 175, 55, 0.3) !important; /* Unified Gold Theme */
+}
+
+.admin-dashboard .salla-table tbody tr {
+    transition: background 0.2s;
+    border-bottom: 1px solid rgba(212, 175, 55, 0.15) !important; /* Unified Gold Theme */
+}
+
+.admin-dashboard .salla-table tbody tr:hover {
+    background: rgba(170, 131, 24, 0.05);
+}
+
+.admin-dashboard .salla-table td {
+    padding: 12px 15px;
+    vertical-align: middle;
+    color: var(--salla-text-muted);
+}
+
+/* Status Switchers */
+.admin-dashboard .salla-switch {
+    position: relative;
+    display: inline-block;
+    width: 44px;
+    height: 22px;
+}
+
+.admin-dashboard .salla-switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.admin-dashboard .salla-slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: #333;
+    transition: .4s;
+    border-radius: 34px;
+}
+
+.admin-dashboard .salla-slider:before {
+    position: absolute;
+    content: "";
+    height: 16px;
+    width: 16px;
+    left: 3px;
+    bottom: 3px;
+    background-color: white;
+    transition: .4s;
+    border-radius: 50%;
+}
+
+.admin-dashboard .salla-switch input:checked + .salla-slider {
+    background-color: var(--salla-gold);
+}
+
+.admin-dashboard .salla-switch input:checked + .salla-slider:before {
+    transform: translateX(22px);
+}
+
+/* Empty State */
+.admin-dashboard .salla-empty {
+    padding: 4rem 2rem;
+    text-align: center;
+    color: var(--salla-text-muted);
+}
+
+.admin-dashboard .salla-empty i {
+    font-size: 3rem;
+    color: var(--salla-gold);
+    margin-bottom: 1rem;
+    display: block;
+}
+
+/* Salla Pagination */
+.salla-pagination .pagination {
+    margin: 0;
+}
+
+.salla-pagination .page-item .page-link {
+    background-color: var(--salla-card-bg);
+    border-color: rgba(246, 177, 122, 0.2);
+    color: var(--salla-text-muted);
+    transition: all 0.3s ease;
+}
+
+.salla-pagination .page-item.active .page-link {
+    background-color: var(--salla-gold);
+    border-color: var(--salla-gold);
+    color: #fff;
+}
+
+.salla-pagination .page-item.disabled .page-link {
+    background-color: rgba(0, 0, 0, 0.2);
+    color: #666;
+    border-color: rgba(246, 177, 122, 0.1);
+}
+
+.salla-pagination .page-item:not(.active):not(.disabled) .page-link:hover {
+    background-color: rgba(170, 131, 24, 0.2);
+    color: var(--salla-gold-light);
+}
+/* Master Form Elements */
+.admin-dashboard .salla-label {
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+    color: var(--salla-gold);
+    font-size: 14px;
+    display: block;
+}
+
+.admin-dashboard .salla-input,
+.admin-dashboard .salla-select,
+.admin-dashboard .salla-textarea {
+    background-color: rgba(255, 255, 255, 0.05) !important;
+    border: 1px solid rgba(255, 255, 255, 0.1) !important;
+    color: #ffffff !important;
+    border-radius: 10px !important;
+    padding: 8px 45px 8px 15px !important; /* Fixed: Increased padding-right to 45px for icon overlap */
+    min-height: 40px !important; /* Normalized Height */
+    transition: all 0.3s ease;
+}
+
+.admin-dashboard .salla-select option {
+    background-color: #222222 !important;
+    color: #ffffff !important;
+}
+
+.admin-dashboard .salla-input:focus,
+.admin-dashboard .salla-select:focus,
+.admin-dashboard .salla-textarea:focus {
+    border-color: var(--salla-gold) !important;
+    box-shadow: 0 0 0 0.25rem rgba(170, 131, 24, 0.1) !important;
+    outline: none;
+}
+
+.admin-dashboard .salla-input::placeholder {
+    color: #555555;
+}
+
+/* Form Sections */
+.admin-dashboard .salla-section-title {
+    color: var(--salla-gold);
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin-bottom: 1.5rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid rgba(170, 131, 24, 0.1);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+/* Success/Error Alerts in Salla Style */
+.admin-dashboard .alert-salla-success {
+    background-color: rgba(40, 167, 69, 0.1) !important;
+    border: 1px solid rgba(40, 167, 69, 0.3) !important;
+    color: #28a745 !important;
+    border-radius: 8px;
+}
+
+.admin-dashboard .alert-salla-danger {
+    background-color: rgba(220, 53, 69, 0.1) !important;
+    border: 1px solid rgba(220, 53, 69, 0.3) !important;
+    color: #dc3545 !important;
+    border-radius: 8px;
+}

@@ -1,0 +1,1100 @@
+/* =============================================
+   Admin Dashboard — Shared Components (Phase A: Foundations)
+   Scoped to .admin-dashboard — layout/sidebar foundations only
+   Module-level component extraction deferred to Phase B/C
+   ============================================= */
+
+/* -----------------------------------------------
+   1) Layout-Level Dark Foundation
+   Extracted from inline <style> in layouts/admin.blade.php
+   ----------------------------------------------- */
+
+/* Admin body/page background */
+.admin-dashboard {
+    background-color: var(--admin-bg);
+    color: var(--admin-text);
+    min-height: 100vh;
+}
+
+/* --- Dropdown styles (moved from layout inline <style>) --- */
+.admin-dashboard .dropdown-toggle::after {
+    display: none !important;
+}
+
+.admin-dashboard .dropdown-menu {
+    background-color: var(--admin-surface-elevated);
+    border: 1px solid var(--admin-border-gold);
+    box-shadow: var(--shadow-lg);
+    border-radius: var(--radius-md);
+    text-align: right;
+}
+
+.admin-dashboard .dropdown-item {
+    padding: 0.5rem 1rem;
+    transition: all var(--transition-fast);
+    text-align: right;
+    color: var(--admin-text);
+}
+
+.admin-dashboard .dropdown-item:hover {
+    background-color: var(--admin-gold-light);
+    color: var(--admin-gold);
+}
+
+.admin-dashboard .dropdown-item:focus {
+    background-color: var(--admin-gold-light);
+    color: var(--admin-gold);
+}
+
+.admin-dashboard .dropdown-item i {
+    margin-left: 8px;
+}
+
+@media (max-width: 768px) {
+    .admin-dashboard .nav-links .dropdown-menu {
+        position: fixed !important;
+        top: 60px !important;
+        right: 10px !important;
+        left: auto !important;
+    }
+}
+
+/* --- User avatar & name (moved from layout inline <style>) --- */
+.admin-dashboard .user-avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: var(--radius-circle);
+    margin-left: 10px;
+    object-fit: cover;
+    border: 2px solid var(--admin-gold-border);
+}
+
+.admin-dashboard .user-name {
+    color: var(--admin-text);
+    margin-right: 5px;
+}
+
+.admin-dashboard .dropdown-toggle {
+    display: flex;
+    align-items: center;
+    padding: 0.5rem;
+    border-radius: var(--radius-pill);
+    transition: all var(--transition-base);
+}
+
+.admin-dashboard .dropdown-toggle:hover {
+    background-color: rgba(255, 255, 255, 0.05);
+}
+
+/* -----------------------------------------------
+   2) Admin Navbar (Header) Dark Foundation
+   ----------------------------------------------- */
+.admin-dashboard .navbar {
+    background-color: var(--admin-surface) !important;
+    box-shadow: 0 1px 0 var(--admin-border);
+    border-bottom: 1px solid var(--admin-border-gold);
+}
+
+.admin-dashboard .navbar .nav-logo-h1 {
+    color: var(--admin-gold);
+}
+
+.admin-dashboard .navbar .nav-link,
+.admin-dashboard .navbar a {
+    color: var(--admin-text-secondary);
+    transition: color var(--transition-fast);
+}
+
+.admin-dashboard .navbar .nav-link:hover,
+.admin-dashboard .navbar a:hover {
+    color: var(--admin-gold);
+    text-shadow: 0 0 8px rgba(212, 175, 55, 0.3);
+}
+
+/* -----------------------------------------------
+   3) Sidebar Dark Glass Foundation
+   ----------------------------------------------- */
+.admin-dashboard .nav_sidebar {
+    background-color: var(--admin-sidebar-bg);
+    border-left: 1px solid var(--admin-border-gold);
+}
+
+/* --- Sidebar Group Labels --- */
+.admin-dashboard .sidebar-group-label {
+    display: block;
+    padding: 12px 20px 6px 20px;
+    font-size: var(--font-size-xs);
+    font-weight: var(--font-weight-bold);
+    color: var(--admin-gold);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    opacity: 0.7;
+    margin-top: 8px;
+    pointer-events: none;
+    user-select: none;
+}
+
+.admin-dashboard .sidebar-group-label:first-child {
+    margin-top: 0;
+}
+
+/* --- Sidebar Links --- */
+.admin-dashboard .nav_sidebar_links li a {
+    color: var(--admin-text-secondary);
+    transition: all var(--transition-fast);
+    border-radius: var(--radius-md);
+    padding: 10px 15px;
+    margin: 2px 8px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.admin-dashboard .nav_sidebar_links li a:hover {
+    background-color: var(--admin-gold-light);
+    color: var(--admin-text);
+}
+
+.admin-dashboard .nav_sidebar_links li a i {
+    width: 20px;
+    text-align: center;
+    font-size: var(--font-size-sm);
+    color: var(--admin-text-hint);
+    transition: color var(--transition-fast);
+}
+
+.admin-dashboard .nav_sidebar_links li a:hover i {
+    color: var(--admin-gold);
+}
+
+/* --- Sidebar Active State --- */
+.admin-dashboard .nav_sidebar_links li.sidebar-active > a {
+    background: linear-gradient(135deg, rgba(212, 175, 55, 0.15), rgba(212, 175, 55, 0.05));
+    color: var(--admin-gold);
+    font-weight: var(--font-weight-semibold);
+    border-right: 3px solid var(--admin-gold);
+}
+
+.admin-dashboard .nav_sidebar_links li.sidebar-active > a i {
+    color: var(--admin-gold);
+}
+
+/* --- Sidebar Dashboard Title --- */
+.admin-dashboard .nav_sidebar_links h2 a {
+    color: var(--admin-gold);
+    font-weight: var(--font-weight-bold);
+}
+
+/* -----------------------------------------------
+   4) Content Area Title + HR Foundation
+   ----------------------------------------------- */
+.admin-dashboard .content h1.h3 {
+    color: var(--admin-text);
+    font-size: 1.15rem;
+    font-weight: var(--font-weight-semibold);
+    letter-spacing: 0.3px;
+}
+
+.admin-dashboard .content > hr {
+    background-color: var(--admin-gold) !important;
+    opacity: 0.25;
+    margin-bottom: 1.25rem;
+}
+
+/* -----------------------------------------------
+   4b) SearchBar — Dark Glass Override
+   (overrides .bg-light / .bg-white from Bootstrap)
+   ----------------------------------------------- */
+.admin-dashboard .d-flex.bg-light {
+    background: rgba(255, 255, 255, 0.04) !important;
+    border: 1px solid rgba(212, 175, 55, 0.15) !important;
+    border-radius: var(--radius-lg) !important;
+    backdrop-filter: blur(4px);
+}
+
+.admin-dashboard #tableSearch {
+    background-color: rgba(255, 255, 255, 0.06) !important;
+    color: var(--admin-text) !important;
+    border: 1px solid rgba(255, 255, 255, 0.08) !important;
+    border-radius: 30px !important;
+}
+
+.admin-dashboard #tableSearch::placeholder {
+    color: var(--admin-text-hint);
+}
+
+.admin-dashboard #tableSearch:focus {
+    background-color: rgba(255, 255, 255, 0.1) !important;
+    border-color: rgba(212, 175, 55, 0.4) !important;
+    box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.1) !important;
+    outline: none;
+}
+
+.admin-dashboard .d-flex.bg-white {
+    background: rgba(255, 255, 255, 0.06) !important;
+    border-radius: 30px !important;
+}
+
+.admin-dashboard #tableEntries {
+    color: var(--admin-text) !important;
+    background: transparent !important;
+}
+
+.admin-dashboard #tableEntries option {
+    background-color: var(--admin-surface-elevated);
+    color: var(--admin-text);
+}
+
+.admin-dashboard .d-flex.bg-light .fa-search {
+    color: var(--admin-gold) !important;
+    opacity: 0.7;
+}
+
+/* -----------------------------------------------
+   5) Scrollbar (Admin Scoped)
+   ----------------------------------------------- */
+.admin-dashboard ::-webkit-scrollbar {
+    width: 8px;
+}
+
+.admin-dashboard ::-webkit-scrollbar-track {
+    background-color: var(--admin-bg);
+}
+
+.admin-dashboard ::-webkit-scrollbar-thumb {
+    background-color: rgba(212, 175, 55, 0.3);
+    border-radius: 4px;
+}
+
+.admin-dashboard ::-webkit-scrollbar-thumb:hover {
+    background-color: var(--admin-gold);
+}
+
+/* =============================================
+   Phase B: Module-Level Shared Components
+   Extracted from pages/posts/index.blade.php
+   Reusable across all module index pages
+   ============================================= */
+
+/* -----------------------------------------------
+   6) Actions Button (Row-level action trigger)
+   Used in: posts/index, cats/index, orders/index, etc.
+   ----------------------------------------------- */
+.admin-dashboard .actions-btn {
+    background: var(--admin-surface-hover);
+    border: 1px solid var(--admin-border);
+    color: var(--admin-text-secondary);
+    border-radius: var(--radius-md);
+    padding: 4px 10px;
+    transition: all var(--transition-base);
+}
+
+.admin-dashboard .actions-btn:hover {
+    background: var(--admin-gold-light);
+    border-color: var(--admin-border-gold);
+    color: var(--admin-gold);
+    box-shadow: var(--shadow-sm);
+}
+
+/* -----------------------------------------------
+   7) Dropdown Menu Custom (Action menus)
+   Used in: posts/index, cats/index, orders/index, etc.
+   ----------------------------------------------- */
+.admin-dashboard .dropdown-menu-custom {
+    border: 1px solid var(--admin-border-gold);
+    box-shadow: var(--shadow-lg);
+    border-radius: var(--radius-lg);
+    padding: var(--space-sm);
+    background-color: var(--admin-surface-elevated);
+}
+
+.admin-dashboard .dropdown-menu-custom .dropdown-item {
+    border-radius: var(--radius-md);
+    padding: 8px 12px;
+    margin-bottom: 2px;
+    transition: all var(--transition-fast);
+    font-size: var(--font-size-sm);
+    color: var(--admin-text);
+}
+
+.admin-dashboard .dropdown-menu-custom .dropdown-item:hover {
+    background-color: var(--admin-gold-light);
+    color: var(--admin-gold);
+}
+
+.admin-dashboard .table-delete-btn:hover {
+    background-color: var(--admin-danger-soft) !important;
+    color: var(--admin-danger) !important;
+}
+
+/* -----------------------------------------------
+   8) Glass Switch (Toggle)
+   Used in: posts/index (status + best_seller),
+            cats/index, babs/index, etc.
+   ----------------------------------------------- */
+.admin-dashboard .glass-switch {
+    position: relative;
+    display: inline-block;
+    width: 46px;
+    height: 24px;
+    margin: 0;
+    vertical-align: middle;
+}
+
+.admin-dashboard .glass-switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.admin-dashboard .glass-slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: var(--admin-surface-hover);
+    transition: 0.4s;
+    border-radius: 34px;
+    box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.admin-dashboard .glass-slider:before {
+    position: absolute;
+    content: "";
+    height: 18px;
+    width: 18px;
+    left: 3px;
+    bottom: 3px;
+    background-color: var(--admin-text);
+    transition: 0.4s;
+    border-radius: 50%;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+}
+
+.admin-dashboard input:checked + .glass-slider {
+    background: linear-gradient(135deg, var(--admin-success), #34d399);
+}
+
+.admin-dashboard input:checked + .glass-slider.warning-bg {
+    background: linear-gradient(135deg, var(--admin-warning), #fbbf24);
+}
+
+.admin-dashboard input:checked + .glass-slider:before {
+    transform: translateX(22px);
+}
+
+/* -----------------------------------------------
+   9) Card Shell Foundation (Module pages)
+   ----------------------------------------------- */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.admin-dashboard .card {
+    background-color: var(--admin-surface);
+    border: 1px solid var(--admin-border) !important;
+    color: var(--admin-text);
+    animation: fadeInUp 0.6s ease-out forwards;
+    transition: box-shadow var(--transition-base), border-color var(--transition-base);
+}
+
+.admin-dashboard .card:hover {
+    border-color: var(--admin-border-gold) !important;
+    box-shadow: var(--shadow-md);
+}
+
+.admin-dashboard .card-header {
+    background-color: transparent !important;
+    border-bottom: 1px solid var(--admin-border) !important;
+}
+
+.admin-dashboard .card-header h4 {
+    color: var(--admin-text) !important;
+}
+
+.admin-dashboard .card-header .btn-primary {
+    background: linear-gradient(135deg, var(--admin-gold), var(--admin-gold-hover)) !important;
+    border: none !important;
+    color: var(--admin-text-on-gold) !important;
+    box-shadow: var(--shadow-gold-glow) !important;
+}
+
+.admin-dashboard .card-header .btn-primary:hover {
+    box-shadow: 0 0 25px rgba(212, 175, 55, 0.3) !important;
+}
+
+.admin-dashboard .card-header .btn-danger {
+    background: var(--admin-danger-soft) !important;
+    border: 1px solid var(--admin-danger) !important;
+    color: var(--admin-danger) !important;
+}
+
+/* -----------------------------------------------
+   9.5) Glassmorphism Utility Classes
+   ----------------------------------------------- */
+.admin-dashboard .bg-glass {
+    background-color: var(--glass-bg) !important;
+    backdrop-filter: blur(var(--glass-blur)) !important;
+    -webkit-backdrop-filter: blur(var(--glass-blur)) !important;
+    border: var(--glass-border) !important;
+    box-shadow: var(--glass-highlight), var(--shadow-sm) !important;
+}
+
+.admin-dashboard .glass-modal {
+    background-color: var(--glass-bg);
+    backdrop-filter: blur(var(--glass-blur));
+    -webkit-backdrop-filter: blur(var(--glass-blur));
+    border: 1px solid var(--admin-border-gold);
+    box-shadow: var(--glass-highlight), var(--shadow-lg);
+}
+
+.admin-dashboard .dropdown-glass {
+    background-color: var(--glass-bg) !important;
+    backdrop-filter: blur(var(--glass-blur)) !important;
+    -webkit-backdrop-filter: blur(var(--glass-blur)) !important;
+    border: 1px solid var(--admin-border-gold) !important;
+    box-shadow: var(--shadow-lg) !important;
+}
+
+/* -----------------------------------------------
+   10) Table Foundation (Module pages)
+   ----------------------------------------------- */
+.admin-dashboard .table {
+    color: var(--admin-text);
+}
+
+.admin-dashboard .table thead {
+    background-color: var(--admin-surface-hover) !important;
+    border-bottom: 2px solid var(--admin-border-gold) !important;
+}
+
+.admin-dashboard .table thead th {
+    color: var(--admin-text-secondary) !important;
+    font-weight: 600;
+    border-bottom-color: var(--admin-border-gold) !important;
+}
+
+.admin-dashboard .table tbody tr {
+    border-bottom: 1px solid var(--admin-border);
+    transition: background-color var(--transition-fast);
+}
+
+.admin-dashboard .table tbody tr:hover {
+    background-color: rgba(212, 175, 55, 0.03);
+}
+
+.admin-dashboard .table td {
+    vertical-align: middle;
+    border-bottom-color: var(--admin-border) !important;
+}
+
+/* -----------------------------------------------
+   11) Empty State
+   ----------------------------------------------- */
+.admin-dashboard .empty-state {
+    padding: var(--space-xl) 0;
+}
+
+.admin-dashboard .empty-state i {
+    color: var(--admin-text-hint);
+}
+
+.admin-dashboard .empty-state p {
+    color: var(--admin-text-secondary);
+}
+
+/* -----------------------------------------------
+   12) Alerts (Admin scoped)
+   ----------------------------------------------- */
+.admin-dashboard .alert-success {
+    background-color: var(--admin-success-soft);
+    border-color: var(--admin-success);
+    color: var(--admin-success);
+}
+
+.admin-dashboard .alert-danger {
+    background-color: var(--admin-danger-soft);
+    border-color: var(--admin-danger);
+    color: var(--admin-danger);
+}
+
+/* -----------------------------------------------
+   13) Pagination (Admin scoped)
+   ----------------------------------------------- */
+.admin-dashboard .page-link {
+    background-color: var(--admin-surface);
+    border-color: var(--admin-border);
+    color: var(--admin-text-secondary);
+}
+
+.admin-dashboard .page-link:hover {
+    background-color: var(--admin-gold-light);
+    border-color: var(--admin-border-gold);
+    color: var(--admin-gold);
+}
+
+.admin-dashboard .page-item.active .page-link {
+    background-color: var(--admin-gold);
+    border-color: var(--admin-gold);
+    color: var(--admin-text-on-gold);
+}
+
+.admin-dashboard .page-item.disabled .page-link {
+    background-color: var(--admin-surface);
+    border-color: var(--admin-border);
+    color: var(--admin-text-hint);
+}
+
+/* -----------------------------------------------
+   14) Form Controls (Admin scoped — foundation)
+   ----------------------------------------------- */
+.admin-dashboard .form-check-input {
+    background-color: var(--admin-surface-hover);
+    border-color: var(--admin-border-strong);
+}
+
+.admin-dashboard .form-check-input:checked {
+    background-color: var(--admin-gold);
+    border-color: var(--admin-gold);
+}
+
+/* -----------------------------------------------
+   15) Dropdown Per-Page (table footer)
+   ----------------------------------------------- */
+.admin-dashboard .btn-outline-secondary {
+    color: var(--admin-text-secondary);
+    border-color: var(--admin-border);
+}
+
+.admin-dashboard .btn-outline-secondary:hover {
+    background-color: var(--admin-gold-light);
+    border-color: var(--admin-border-gold);
+    color: var(--admin-gold);
+}
+
+/* -----------------------------------------------
+   16) Card Icon Container (Module header icons)
+   ----------------------------------------------- */
+.admin-dashboard .card-header .d-inline-flex.border {
+    border-color: var(--admin-gold) !important;
+    color: var(--admin-gold) !important;
+    background: var(--admin-gold-light) !important;
+}
+
+/* -----------------------------------------------
+   17) Action / Filter Buttons Extension
+   Used in cats/index (Quick Links)
+   ----------------------------------------------- */
+.admin-dashboard .btn-filter {
+    border-radius: 8px;
+    padding: 5px 12px;
+    font-weight: 500;
+    transition: 0.3s;
+    border: 1px solid rgba(0,0,0,0.05);
+}
+
+.admin-dashboard .btn-filter i {
+    font-size: 0.85rem;
+}
+
+/* =============================================
+   Phase C.2: Form Sections & Components
+   Extracted from posts/create and edit
+   ============================================= */
+
+/* -----------------------------------------------
+   18) Form Sections (Card wrappers)
+   ----------------------------------------------- */
+.admin-dashboard .form-section {
+    background-color: var(--admin-surface);
+    border-radius: var(--radius-lg);
+    padding: var(--space-xl);
+    margin-bottom: var(--space-xl);
+    box-shadow: var(--shadow-sm);
+    border: 1px solid var(--admin-border);
+    transition: all var(--transition-base);
+}
+
+.admin-dashboard .form-section:hover {
+    box-shadow: var(--shadow-md);
+    border-color: var(--admin-border-gold);
+}
+
+.admin-dashboard .section-title {
+    color: var(--admin-gold);
+    padding-bottom: 15px;
+    margin-bottom: 24px;
+    font-weight: 700;
+    border-bottom: 2px solid var(--admin-border);
+    display: flex;
+    align-items: center;
+}
+
+.admin-dashboard .section-icon {
+    background: var(--admin-gold-light) !important;
+    color: var(--admin-gold) !important;
+    width: 35px; height: 35px;
+    display: flex; align-items: center; justify-content: center;
+    border-radius: var(--radius-md);
+    margin-left: 12px;
+}
+
+/* -----------------------------------------------
+   19) Form Inputs & Validation
+   ----------------------------------------------- */
+.admin-dashboard .form-control, 
+.admin-dashboard .form-select {
+    background-color: var(--admin-surface-hover);
+    color: var(--admin-text);
+    border: 1px solid var(--admin-border-strong);
+    border-radius: var(--radius-md);
+    padding: 10px 15px;
+    transition: all var(--transition-base);
+}
+
+.admin-dashboard .form-control:focus, 
+.admin-dashboard .form-select:focus {
+    background-color: var(--admin-surface-elevated);
+    border-color: var(--admin-gold);
+    box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.15);
+    color: var(--admin-text);
+}
+
+/* Disabled/Readonly states */
+.admin-dashboard .form-control:disabled,
+.admin-dashboard .form-control[readonly] {
+    background-color: var(--admin-surface);
+    opacity: 0.7;
+}
+
+.admin-dashboard .form-label {
+    font-weight: 600;
+    color: var(--admin-text-secondary);
+    margin-bottom: 8px;
+}
+
+.admin-dashboard .char-count {
+    font-size: 12px;
+    color: var(--admin-text-hint);
+    margin-top: 5px;
+}
+
+.admin-dashboard .required-field::after {
+    content: " *";
+    color: var(--admin-danger);
+}
+
+.admin-dashboard .is-invalid {
+    border-color: var(--admin-danger) !important;
+}
+
+.admin-dashboard .invalid-feedback {
+    display: block;
+    width: 100%;
+    margin-top: 0.25rem;
+    font-size: 0.875em;
+    color: var(--admin-danger);
+}
+
+/* -----------------------------------------------
+   20) Form Action Buttons
+   ----------------------------------------------- */
+.admin-dashboard .btn-premium {
+    background: linear-gradient(135deg, var(--admin-gold), var(--admin-gold-hover));
+    border: none;
+    color: var(--admin-text-on-gold);
+    padding: 10px 25px;
+    border-radius: var(--radius-md);
+    font-weight: 500;
+    box-shadow: var(--shadow-gold-glow);
+    transition: all var(--transition-base);
+    position: relative;
+    overflow: hidden;
+}
+
+.admin-dashboard .btn-premium::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 300%;
+    height: 300%;
+    background: rgba(255, 255, 255, 0.2);
+    transform: translate(-50%, -50%) rotate(45deg) translateY(100%);
+    transition: transform 0.6s ease;
+}
+
+.admin-dashboard .btn-premium:hover::after {
+    transform: translate(-50%, -50%) rotate(45deg) translateY(-100%);
+}
+
+.admin-dashboard .btn-premium:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(212, 175, 55, 0.4);
+    color: var(--admin-text-on-gold);
+}
+
+.admin-dashboard .btn-light-danger {
+    background: var(--admin-danger-soft);
+    color: var(--admin-danger);
+    border: 1px solid transparent;
+    padding: small 25px; /* using space utilities implicitly */
+    border-radius: var(--radius-md);
+    font-weight: 500;
+    transition: all var(--transition-base);
+}
+
+.admin-dashboard .btn-light-danger:hover {
+    background: var(--admin-danger-soft);
+    border-color: var(--admin-danger);
+    color: var(--admin-danger);
+}
+
+.admin-dashboard .btn-light-secondary {
+    background: var(--admin-surface-hover);
+    color: var(--admin-text-secondary);
+    border: 1px solid var(--admin-border);
+    padding: 10px 25px;
+    border-radius: var(--radius-md);
+    font-weight: 500;
+    transition: all var(--transition-base);
+}
+
+.admin-dashboard .btn-light-secondary:hover {
+    background: var(--admin-gold-light);
+    border-color: var(--admin-border-gold);
+    color: var(--admin-gold);
+}
+
+/* -----------------------------------------------
+   21) Editor / Summernote overrides (Dark Mode support)
+   ----------------------------------------------- */
+.admin-dashboard .note-editor.note-frame {
+    border: 1px solid var(--admin-border-strong);
+    background-color: var(--admin-surface);
+    color: var(--admin-text);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+}
+.admin-dashboard .note-toolbar {
+    background-color: var(--admin-surface-hover);
+    border-bottom: 1px solid var(--admin-border);
+}
+.admin-dashboard .note-btn {
+    color: var(--admin-text) !important;
+    background-color: transparent;
+    border-color: transparent;
+}
+.admin-dashboard .note-btn:hover {
+    background-color: var(--admin-surface-elevated);
+}
+.admin-dashboard .note-editable {
+    background-color: var(--admin-surface);
+    color: var(--admin-text);
+}
+.admin-dashboard .note-placeholder {
+    color: var(--admin-text-hint) !important;
+}
+
+/* -----------------------------------------------
+   21) Phase C.4 - Cats Custom Editor & Counters
+   ----------------------------------------------- */
+.admin-dashboard .editor-toolbar {
+    background: var(--admin-surface);
+    padding: 10px;
+    border: 1px solid var(--admin-border-color, rgba(255,255,255,0.05));
+    border-radius: 8px;
+    margin-bottom: 10px;
+}
+.admin-dashboard .editor-toolbar .btn-group { margin-right: 5px; }
+.admin-dashboard #editor {
+    min-height: 400px;
+    font-family: 'Cairo', sans-serif;
+    line-height: 1.6;
+    background: var(--admin-bg) !important;
+    color: var(--admin-text-primary) !important;
+    border: 1px solid var(--admin-border-color, rgba(255,255,255,0.1)) !important;
+}
+.admin-dashboard .char-count { font-size: 0.85em; color: var(--admin-text-secondary); margin-top: 5px; }
+.admin-dashboard .char-count.warning { color: #ffc107; }
+.admin-dashboard .char-count.danger { color: #dc3545; }
+.admin-dashboard .emoji-picker {
+    max-height: 200px; overflow-y: auto; padding: 10px;
+    background: var(--admin-surface); border: 1px solid var(--admin-border-color, rgba(255,255,255,0.05));
+    border-radius: 8px; margin-top: 5px; display: none;
+}
+.admin-dashboard .emoji-picker.show { display: block; }
+.admin-dashboard .emoji-item {
+    cursor: pointer; font-size: 1.5em; padding: 5px; display: inline-block; transition: transform 0.2s;
+}
+.admin-dashboard .emoji-item:hover {
+    transform: scale(1.2); background: rgba(255, 255, 255, 0.05); border-radius: 5px;
+}
+
+/* ===============================================
+   Phase D.1A — Navbar & Sidebar Polish
+   Dark Glass + Gold Aesthetic
+   =============================================== */
+
+/* --- Navbar: Glassmorphism backdrop + gold shimmer --- */
+.admin-dashboard .navbar,
+.admin-dashboard .allssssss {
+    background: rgba(15, 15, 20, 0.92) !important;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(212, 175, 55, 0.25) !important;
+    box-shadow: 0 2px 24px rgba(0, 0, 0, 0.5), 0 1px 0 rgba(212, 175, 55, 0.1) !important;
+}
+
+/* --- Navbar: Bell / notification icon --- */
+.admin-dashboard .navbar .nav-link i,
+.admin-dashboard .navbar a i {
+    font-size: 1.1rem;
+    transition: color var(--transition-fast), transform var(--transition-fast);
+}
+
+.admin-dashboard .navbar .nav-link:hover i,
+.admin-dashboard .navbar a:hover i {
+    color: var(--admin-gold);
+    transform: scale(1.15);
+}
+
+/* --- Notification badge (#countmsg) — extracted from header.blade.php inline styles --- */
+.admin-dashboard #countmsg {
+    position: absolute;
+    top: -10px;
+    right: -10px;
+    background: linear-gradient(135deg, #ff4757, #c0392b);
+    color: #fff;
+    border-radius: 50%;
+    min-width: 22px;
+    height: 22px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px;
+    box-shadow: 0 2px 8px rgba(255, 71, 87, 0.5);
+    border: 2px solid rgba(212, 175, 55, 0.4);
+    line-height: 1;
+}
+
+/* Empty badge — hide gracefully */
+.admin-dashboard #countmsg:empty {
+    display: none;
+}
+
+/* --- Navbar: Hamburger toggle button dark glass --- */
+.admin-dashboard .toglle_menu_large {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border-radius: var(--radius-md);
+    background: rgba(212, 175, 55, 0.08);
+    border: 1px solid rgba(212, 175, 55, 0.2);
+    cursor: pointer;
+    transition: all var(--transition-fast);
+}
+
+.admin-dashboard .toglle_menu_large:hover {
+    background: rgba(212, 175, 55, 0.18);
+    border-color: var(--admin-gold);
+    box-shadow: 0 0 10px rgba(212, 175, 55, 0.2);
+}
+
+.admin-dashboard .toglle_menu_large i {
+    color: var(--admin-gold);
+    font-size: 1.1rem;
+}
+
+/* --- Sidebar: Scrollbar Gold styling --- */
+.admin-dashboard .nav_sidebar::-webkit-scrollbar {
+    width: 4px;
+}
+
+.admin-dashboard .nav_sidebar::-webkit-scrollbar-track {
+    background: var(--admin-bg);
+}
+
+.admin-dashboard .nav_sidebar::-webkit-scrollbar-thumb {
+    background: rgba(212, 175, 55, 0.3);
+    border-radius: 4px;
+}
+
+.admin-dashboard .nav_sidebar::-webkit-scrollbar-thumb:hover {
+    background: rgba(212, 175, 55, 0.6);
+}
+
+/* --- Sidebar: Subtle inner top gradient for depth --- */
+.admin-dashboard .nav_sidebar::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 80px;
+    background: linear-gradient(180deg, rgba(212, 175, 55, 0.05) 0%, transparent 100%);
+    pointer-events: none;
+}
+
+/* --- Mobile sidebar toggle button gold --- */
+.admin-dashboard .toglle_menu {
+    background: linear-gradient(135deg, var(--admin-gold), #b8960c) !important;
+    border-radius: var(--radius-md);
+    box-shadow: 0 4px 12px rgba(212, 175, 55, 0.4);
+}
+
+.admin-dashboard .toglle_menu i {
+    color: #0b0b0d !important;
+}
+
+/* ===============================================
+   Phase D.1C — Pagination & Alert Polish
+   Dark Glass + Gold Aesthetic
+   =============================================== */
+
+/* --- Shared Pagination: #tablePrevBtn / #tableNextBtn --- */
+.admin-dashboard #tablePrevBtn,
+.admin-dashboard #tableNextBtn {
+    background: rgba(212, 175, 55, 0.07);
+    border: 1px solid rgba(212, 175, 55, 0.25);
+    color: var(--admin-text-secondary);
+    border-radius: var(--radius-md);
+    padding: 6px 14px;
+    font-size: 0.85rem;
+    transition: all var(--transition-fast);
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.admin-dashboard #tablePrevBtn:hover:not(:disabled),
+.admin-dashboard #tableNextBtn:hover:not(:disabled) {
+    background: rgba(212, 175, 55, 0.18);
+    border-color: var(--admin-gold);
+    color: var(--admin-gold);
+    box-shadow: 0 0 10px rgba(212, 175, 55, 0.15);
+}
+
+.admin-dashboard #tablePrevBtn:disabled,
+.admin-dashboard #tableNextBtn:disabled {
+    opacity: 0.3;
+    cursor: not-allowed;
+    background: transparent;
+    border-color: rgba(255, 255, 255, 0.08);
+}
+
+/* Pagination count text */
+.admin-dashboard #tableShowingFrom,
+.admin-dashboard #tableShowingTo,
+.admin-dashboard #tableTotalEntries {
+    color: var(--admin-gold);
+    font-weight: var(--font-weight-semibold);
+}
+
+/* --- Bootstrap Alert overrides — Dark Glass --- */
+.admin-dashboard .alert {
+    border-radius: var(--radius-md);
+    border: none;
+    backdrop-filter: blur(4px);
+}
+
+.admin-dashboard .alert-success {
+    background: rgba(16, 185, 129, 0.12);
+    border: 1px solid rgba(16, 185, 129, 0.3);
+    color: #6ee7b7;
+}
+
+.admin-dashboard .alert-danger {
+    background: rgba(239, 68, 68, 0.12);
+    border: 1px solid rgba(239, 68, 68, 0.3);
+    color: #fca5a5;
+}
+
+.admin-dashboard .alert-warning {
+    background: rgba(245, 158, 11, 0.12);
+    border: 1px solid rgba(245, 158, 11, 0.3);
+    color: #fde68a;
+}
+
+.admin-dashboard .alert-info {
+    background: rgba(59, 130, 246, 0.1);
+    border: 1px solid rgba(59, 130, 246, 0.25);
+    color: #93c5fd;
+}
+
+.admin-dashboard .alert .btn-close {
+    filter: invert(1) opacity(0.6);
+}
+
+.admin-dashboard .alert .btn-close:hover {
+    filter: invert(1) opacity(1);
+}
+
+/* --- Badge overrides --- */
+.admin-dashboard .badge.bg-success { background: rgba(16, 185, 129, 0.25) !important; color: #6ee7b7 !important; }
+.admin-dashboard .badge.bg-danger  { background: rgba(239, 68, 68, 0.25) !important;  color: #fca5a5 !important; }
+.admin-dashboard .badge.bg-warning { background: rgba(245, 158, 11, 0.25) !important; color: #fde68a !important; }
+.admin-dashboard .badge.bg-info    { background: rgba(59, 130, 246, 0.2) !important;  color: #93c5fd !important; }
+.admin-dashboard .badge.bg-primary { background: rgba(212, 175, 55, 0.2) !important;  color: var(--admin-gold) !important; }
+.admin-dashboard .badge.bg-secondary { background: rgba(255,255,255,0.08) !important; color: var(--admin-text-secondary) !important; }
+
+/* ===============================================
+   Phase E — Final Light-Mode Sweep
+   Global overrides for remaining Bootstrap light classes
+   =============================================== */
+
+/* --- Input Group Text addon (icon prefix) --- */
+.admin-dashboard .input-group-text {
+    background: rgba(212, 175, 55, 0.08) !important;
+    border-color: rgba(212, 175, 55, 0.2) !important;
+    color: var(--admin-gold) !important;
+}
+
+.admin-dashboard .input-group-text i {
+    color: var(--admin-gold);
+    opacity: 0.8;
+}
+
+/* --- Card with bg-light (editor toolbar wrappers) --- */
+.admin-dashboard .card.bg-light,
+.admin-dashboard .card.border-0.bg-light {
+    background: rgba(255, 255, 255, 0.03) !important;
+    border: 1px solid rgba(212, 175, 55, 0.1) !important;
+}
+
+/* --- Progress bar (SEO character counters) --- */
+.admin-dashboard .progress {
+    background: rgba(255, 255, 255, 0.08);
+    border-radius: var(--radius-pill);
+}
+
+.admin-dashboard .progress-bar {
+    background: linear-gradient(90deg, var(--admin-gold), #f0c040);
+    border-radius: var(--radius-pill);
+    transition: width 0.3s ease;
+}
+
+/* --- text-muted override for dark bg --- */
+.admin-dashboard .text-muted {
+    color: var(--admin-text-hint) !important;
+}
+
+/* --- form-label on dark bg --- */
+.admin-dashboard .form-label.fw-bold {
+    color: var(--admin-text);
+}
+
+

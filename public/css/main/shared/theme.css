@@ -1,0 +1,167 @@
+/* Theme Toggle Button Styles - Fixed for Home Page */
+.theme-toggle-btn {
+    width: 50px;
+    height: 50px;
+    border-radius: 50% !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    background: linear-gradient(135deg, #6c757d, #495057) !important;
+    border: 2px solid transparent !important;
+    color: #fff !important;
+    font-size: 1.3rem !important;
+    transition: all 0.3s ease !important;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2) !important;
+    padding: 0 !important;
+    margin: 0 10px !important;
+    position: relative !important;
+    cursor: pointer !important;
+    overflow: visible !important;
+}
+
+.theme-toggle-btn:hover {
+    transform: translateY(-3px) scale(1.1) !important;
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.3) !important;
+    background: linear-gradient(135deg, #495057, #343a40) !important;
+    border-color: #aa8318 !important;
+}
+
+.theme-toggle-btn:focus {
+    outline: none !important;
+    box-shadow: 0 0 0 3px rgba(170, 131, 24, 0.5) !important;
+}
+
+/* Dark Mode Button Styling */
+body.dark_mode .theme-toggle-btn {
+    background: linear-gradient(135deg, #aa8318, #8a6a14) !important;
+    color: #ffd700 !important;
+    border-color: transparent !important;
+}
+
+body.dark_mode .theme-toggle-btn:hover {
+    background: linear-gradient(135deg, #8a6a14, #6d5210) !important;
+    border-color: #ffd700 !important;
+    box-shadow: 0 6px 15px rgba(170, 131, 24, 0.4) !important;
+}
+
+/* Ensure icon visibility - FIXED */
+.theme-toggle-btn i {
+    display: inline-block !important;
+    line-height: 1 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    vertical-align: middle !important;
+}
+
+/* =========================================
+   GLOBAL THEME OVERRIDES (Public Pages Only)
+   تعليق عربي: تعريف متغيرات الألوان الذهبية والداكنة للثيم العام
+   ========================================= */
+
+:root {
+    --wolf-gold: #d4af37;
+    --wolf-gold-hover: #b89628;
+    --wolf-bg: #0b0b0d;
+    --wolf-surface: #121216;
+    --wolf-surface-hover: #1c1c24;
+    --wolf-text: #f5f5f5;
+    --wolf-muted: #b8b8b8;
+    --wolf-radius: 14px;
+    --wolf-border: 1px solid rgba(212, 175, 55, 0.2);
+    --wolf-shadow: 0 4px 20px rgba(0,0,0,0.4);
+}
+
+/* =========================================
+    BOOTSTRAP OVERRIDES
+    تعليق عربي: تجاوز أنماط البوتستراب الافتراضية لتتوافق مع الثيم
+   ========================================= */
+
+/* Buttons */
+.btn-primary {
+    background-color: var(--wolf-gold) !important;
+    border-color: var(--wolf-gold) !important;
+    color: #000 !important;
+    font-weight: bold !important;
+    box-shadow: 0 4px 15px rgba(212, 175, 55, 0.2);
+    transition: all 0.3s ease;
+}
+
+.btn-primary:hover {
+    background-color: var(--wolf-gold-hover) !important;
+    border-color: var(--wolf-gold-hover) !important;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(212, 175, 55, 0.3);
+}
+
+.btn-outline-primary {
+    color: var(--wolf-gold) !important;
+    border-color: var(--wolf-gold) !important;
+    background: transparent !important;
+}
+
+.btn-outline-primary:hover {
+    background-color: var(--wolf-gold) !important;
+    color: #000 !important;
+}
+
+.btn-warning {
+    background-color: var(--wolf-gold) !important;
+    border-color: var(--wolf-gold) !important;
+    color: #000 !important;
+}
+
+/* Cards */
+.card {
+    background-color: var(--wolf-surface) !important;
+    border: var(--wolf-border) !important;
+    border-radius: var(--wolf-radius) !important;
+    box-shadow: var(--wolf-shadow) !important;
+}
+
+.card-body {
+    color: var(--wolf-text) !important;
+}
+
+.card-header, .card-footer {
+    background-color: rgba(0,0,0,0.2) !important;
+    border-color: rgba(212, 175, 55, 0.1) !important;
+    color: var(--wolf-gold) !important;
+}
+
+/* Dropdowns */
+.dropdown-menu {
+    background-color: var(--wolf-surface) !important;
+    border: 1px solid var(--wolf-gold) !important;
+    border-radius: 12px !important;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5) !important;
+}
+
+.dropdown-item {
+    color: var(--wolf-text) !important;
+}
+
+.dropdown-item:hover, .dropdown-item:focus {
+    background-color: rgba(212, 175, 55, 0.15) !important;
+    color: var(--wolf-gold) !important;
+}
+
+/* Form Inputs */
+.form-control, .form-select {
+    background-color: #0a0a0c !important;
+    border: 1px solid #333 !important;
+    color: var(--wolf-text) !important;
+    border-radius: 8px !important;
+}
+
+.form-control:focus, .form-select:focus {
+    border-color: var(--wolf-gold) !important;
+    box-shadow: 0 0 0 2px rgba(212, 175, 55, 0.25) !important;
+    background-color: #0a0a0c !important;
+    color: var(--wolf-text) !important;
+}
+
+/* Badges */
+.badge.bg-primary {
+    background-color: var(--wolf-gold) !important;
+    color: #000 !important;
+}

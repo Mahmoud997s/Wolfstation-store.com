@@ -1,0 +1,266 @@
+/* Dark Mode Variables */
+:root {
+    --dark-bg-color: #121212;
+    --dark-card-bg: #1e1e1e;
+    --dark-text-color: #e0e0e0;
+    --dark-border-color: #444;
+    --dark-primary-color: #0d6efd;
+    --dark-secondary-color: #6c757d;
+    --dark-input-bg: #2d2d2d;
+    --dark-input-border: #555;
+    --dark-input-text: #f8f9fa;
+    --dark-shadow-color: rgba(0, 0, 0, 0.5);
+}
+
+/* Dark Mode Body Styles */
+body.dark-mode {
+    background-color: var(--dark-bg-color) !important;
+    color: var(--dark-text-color) !important;
+}
+
+/* Dark Mode Form Styles */
+body.dark-mode .auth-wrapper {
+    background-color: var(--dark-bg-color);
+}
+
+body.dark-mode .form-control {
+    background-color: var(--dark-input-bg);
+    border-color: var(--dark-input-border);
+    color: var(--dark-input-text);
+}
+
+body.dark-mode .form-control::placeholder {
+    color: #aaa;
+    opacity: 1;
+}
+
+body.dark-mode .form-control::-webkit-input-placeholder {
+    color: #aaa;
+    opacity: 1;
+}
+
+body.dark-mode .form-control::-moz-placeholder {
+    color: #aaa;
+    opacity: 1;
+}
+
+body.dark-mode .form-control:-ms-input-placeholder {
+    color: #aaa;
+    opacity: 1;
+}
+
+body.dark-mode .form-control:focus {
+    background-color: var(--dark-input-bg);
+    border-color: var(--dark-primary-color);
+    color: var(--dark-input-text);
+    box-shadow: 0 0 0 0.25rem rgba(13, 110, 253, 0.25);
+}
+
+body.dark-mode .form-label {
+    color: var(--dark-text-color);
+}
+
+body.dark-mode .input-group-text {
+    background-color: var(--dark-card-bg);
+    border-color: var(--dark-input-border);
+    color: var(--dark-text-color);
+}
+
+body.dark-mode .btn-outline-secondary {
+    color: var(--dark-text-color);
+    border-color: var(--dark-input-border);
+    background-color: var(--dark-card-bg);
+    cursor: pointer;
+    pointer-events: auto;
+}
+
+body.dark-mode .btn-outline-secondary:hover {
+    background-color: var(--dark-input-border);
+    border-color: var(--dark-input-border);
+    color: var(--dark-text-color);
+}
+
+body.dark-mode .btn-outline-secondary:active,
+body.dark-mode .btn-outline-secondary:focus {
+    background-color: var(--dark-input-border);
+    border-color: var(--dark-input-border);
+    color: var(--dark-text-color);
+    box-shadow: none;
+}
+
+/* Ensure button is clickable */
+.toggle-password {
+    cursor: pointer;
+    pointer-events: auto;
+    z-index: 10;
+}
+
+.toggle-password i {
+    pointer-events: none;
+}
+
+/* Dark Mode Text Colors */
+body.dark-mode .text-dark {
+    color: var(--dark-text-color) !important;
+}
+
+body.dark-mode .text-muted {
+    color: #aaa !important;
+}
+
+body.dark-mode .text-primary {
+    color: var(--dark-primary-color) !important;
+}
+
+/* Dark Mode Alert Styles */
+body.dark-mode .alert {
+    background-color: var(--dark-card-bg);
+    border-color: var(--dark-border-color);
+    color: var(--dark-text-color);
+}
+
+body.dark-mode .alert-danger {
+    background-color: rgba(220, 53, 69, 0.2);
+    border-color: #dc3545;
+    color: #f8d7da;
+}
+
+body.dark-mode .alert-success {
+    background-color: rgba(25, 135, 84, 0.2);
+    border-color: #198754;
+    color: #d1e7dd;
+}
+
+body.dark-mode .invalid-feedback {
+    color: #f8d7da;
+}
+
+/* Dark Mode Checkbox */
+body.dark-mode .form-check-input {
+    background-color: var(--dark-input-bg);
+    border-color: var(--dark-input-border);
+}
+
+body.dark-mode .form-check-input:checked {
+    background-color: var(--dark-primary-color);
+    border-color: var(--dark-primary-color);
+}
+
+body.dark-mode .form-check-label {
+    color: var(--dark-text-color);
+}
+
+/* Dark Mode Button */
+body.dark-mode .btn-primary {
+    background-color: var(--dark-primary-color);
+    border-color: var(--dark-primary-color);
+}
+
+body.dark-mode .btn-primary:hover {
+    background-color: #0b5ed7;
+    border-color: #0a58ca;
+}
+
+/* Dark Mode Links */
+body.dark-mode a {
+    color: var(--dark-primary-color);
+}
+
+body.dark-mode a:hover {
+    color: #0b5ed7;
+}
+
+/* Dark Mode Toggle Button */
+.dark-mode-toggle-container {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    z-index: 1000;
+}
+
+.dark-mode-toggle {
+    border-radius: 50%;
+    width: 45px;
+    height: 45px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+    position: relative;
+}
+
+.dark-mode-toggle:hover {
+    transform: scale(1.1);
+    box-shadow: 0 0 10px rgba(255, 255, 255, 0.3);
+}
+
+/* Custom Tooltip */
+.dark-mode-toggle::after {
+    content: attr(data-tooltip);
+    position: absolute;
+    top: 50%;
+    right: calc(100% + 15px);
+    transform: translateY(-50%) translateX(5px);
+    background-color: rgba(0, 0, 0, 0.9);
+    color: white;
+    padding: 8px 12px;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 500;
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    transition: all 0.3s ease;
+    z-index: 1001;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+.dark-mode-toggle::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    right: calc(100% + 3px);
+    transform: translateY(-50%) translateX(5px);
+    border: 6px solid transparent;
+    border-left-color: rgba(0, 0, 0, 0.9);
+    opacity: 0;
+    pointer-events: none;
+    transition: all 0.3s ease;
+    z-index: 1002;
+}
+
+.dark-mode-toggle:hover::after,
+.dark-mode-toggle:hover::before {
+    opacity: 1;
+    transform: translateY(-50%) translateX(0);
+}
+
+body.dark-mode .dark-mode-toggle::after {
+    background-color: rgba(255, 255, 255, 0.95);
+    color: #121212;
+}
+
+body.dark-mode .dark-mode-toggle::before {
+    border-left-color: rgba(255, 255, 255, 0.95);
+}
+
+/* Make sure arrow is visible */
+.dark-mode-toggle:hover::before {
+    opacity: 1;
+}
+
+/* Dark Mode Side Image - إصلاح مشكلة الصورة */
+body.dark-mode .auth-side-image {
+    background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)),
+        var(--bg-image-url) !important;
+    background-size: cover !important;
+    background-position: center !important;
+}
+
+/* Light Mode Side Image - للتأكد من ظهور الصورة في الوضع العادي */
+body:not(.dark-mode) .auth-side-image {
+    background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)),
+        var(--bg-image-url) !important;
+    background-size: cover !important;
+    background-position: center !important;
+}

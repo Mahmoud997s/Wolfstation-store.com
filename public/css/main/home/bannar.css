@@ -1,0 +1,207 @@
+/* public/css/main/home/bannar.css */
+
+/* ===================================
+   Banner Slider Styles
+   =================================== */
+
+.S1_home {
+    width: 100%;
+    height: calc(100vh - 120px); /* ارتفاع الشاشة ناقص ارتفاع الهيدر */
+    margin-top: 120px; /* مسافة من الهيدر */
+    position: relative;
+    background-color: var(--body_bgColor);
+    overflow: hidden;
+}
+
+/* عندما يكون الهيدر fixed */
+body .fix ~ .S1_home {
+    margin-top: 70px;
+    height: calc(100vh - 70px);
+}
+
+.S1_home .owl-carousel {
+    width: 100%;
+    height: 100%;
+}
+
+.S1_home .owl-carousel .owl-stage-outer {
+    height: 100%;
+}
+
+.S1_home .owl-carousel .owl-stage {
+    height: 100%;
+}
+
+.S1_home .owl-carousel .owl-item {
+    height: 100%;
+}
+
+.S1_home .owl-carousel .item {
+    width: 100%;
+    height: 100%;
+    position: relative;
+}
+
+.S1_home .owl-carousel .item .box {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    position: relative;
+}
+
+.S1_home .owl-carousel .item .box a {
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+.S1_home .owl-carousel .item .box img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+/* تنسيق أزرار التنقل */
+.S1_home .owl-nav {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    padding: 0 20px;
+    pointer-events: none;
+}
+
+.S1_home .owl-nav button {
+    pointer-events: all;
+    background: rgba(255, 255, 255, 0.8) !important;
+    color: var(--textColor) !important;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    font-size: 24px;
+    transition: all 0.3s ease;
+    border: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.S1_home .owl-nav button:hover {
+    background: var(--btnColor) !important;
+    color: #fff !important;
+    transform: scale(1.1);
+}
+
+.S1_home .owl-nav button.owl-prev {
+    left: 20px;
+}
+
+.S1_home .owl-nav button.owl-next {
+    right: 20px;
+}
+
+/* تنسيق النقاط */
+.S1_home .owl-dots {
+    position: absolute;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 10px;
+}
+
+.S1_home .owl-dots .owl-dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.5);
+    transition: all 0.3s ease;
+    border: 2px solid transparent;
+}
+
+.S1_home .owl-dots .owl-dot.active {
+    background: var(--btnColor);
+    border-color: #fff;
+    width: 14px;
+    height: 14px;
+}
+
+.S1_home .owl-dots .owl-dot:hover {
+    background: rgba(255, 255, 255, 0.8);
+}
+
+/* Dark Mode Styles */
+body.dark_mode .S1_home .owl-nav button {
+    background: rgba(0, 0, 0, 0.6) !important;
+    color: #fff !important;
+}
+
+body.dark_mode .S1_home .owl-nav button:hover {
+    background: var(--btnColor) !important;
+}
+
+/* Responsive Design */
+@media (max-width: 991.98px) {
+    .S1_home {
+        margin-top: 80px;
+        height: calc(100vh - 80px);
+    }
+
+    .S1_home .owl-nav button {
+        width: 40px;
+        height: 40px;
+        font-size: 20px;
+    }
+}
+
+@media (max-width: 767.98px) {
+    .S1_home {
+        margin-top: 70px;
+        height: calc(100vh - 70px);
+    }
+
+    .S1_home .owl-nav {
+        padding: 0 10px;
+    }
+
+    .S1_home .owl-nav button {
+        width: 35px;
+        height: 35px;
+        font-size: 18px;
+    }
+
+    .S1_home .owl-dots {
+        bottom: 20px;
+    }
+
+    .S1_home .owl-dots .owl-dot {
+        width: 10px;
+        height: 10px;
+    }
+
+    .S1_home .owl-dots .owl-dot.active {
+        width: 12px;
+        height: 12px;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .S1_home {
+        margin-top: 60px;
+        height: calc(100vh - 60px);
+    }
+
+    .S1_home .owl-nav button {
+        width: 30px;
+        height: 30px;
+        font-size: 16px;
+    }
+
+    .S1_home .owl-dots {
+        bottom: 15px;
+        gap: 8px;
+    }
+}

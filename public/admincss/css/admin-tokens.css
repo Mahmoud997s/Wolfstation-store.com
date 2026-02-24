@@ -1,0 +1,97 @@
+/* =============================================
+   Admin Dashboard — Design Tokens (Dark Glass + Gold)
+   Scoped to .admin-dashboard only — does NOT affect public pages
+   ============================================= */
+
+.admin-dashboard {
+
+    /* --- Colors: Gold Accent (from wolf brand identity) --- */
+    --admin-gold: #d4af37;
+    --admin-gold-hover: #b89628;
+    --admin-gold-light: rgba(212, 175, 55, 0.12);
+    --admin-gold-ring: rgba(212, 175, 55, 0.25);
+    --admin-gold-border: rgba(212, 175, 55, 0.2);
+
+    /* --- Colors: Dark Surfaces --- */
+    --admin-bg: #0b0b0d;
+    --admin-surface: #121216;
+    --admin-surface-hover: #1c1c24;
+    --admin-surface-glass: rgba(18, 18, 22, 0.75);
+    --admin-surface-elevated: #1a1a20;
+    --admin-sidebar-bg: #0a0a0e;
+
+    /* --- Colors: Text --- */
+    --admin-text: #f5f5f5;
+    --admin-text-secondary: #b8b8b8;
+    --admin-text-hint: #666666;
+    --admin-text-on-gold: #000000;
+
+    /* --- Colors: Borders --- */
+    --admin-border: rgba(255, 255, 255, 0.08);
+    --admin-border-gold: rgba(212, 175, 55, 0.2);
+    --admin-border-strong: rgba(255, 255, 255, 0.15);
+
+    /* --- Colors: States --- */
+    --admin-success: #10b981;
+    --admin-success-soft: rgba(16, 185, 129, 0.15);
+    --admin-danger: #ef4444;
+    --admin-danger-soft: rgba(239, 68, 68, 0.15);
+    --admin-warning: #f59e0b;
+    --admin-warning-soft: rgba(245, 158, 11, 0.15);
+    --admin-info: #3b82f6;
+    --admin-info-soft: rgba(59, 130, 246, 0.15);
+
+    /* --- Spacing Scale --- */
+    --space-xs: 4px;
+    --space-sm: 8px;
+    --space-md: 16px;
+    --space-lg: 24px;
+    --space-xl: 32px;
+    --space-2xl: 48px;
+
+    /* --- Radius Scale --- */
+    --radius-sm: 4px;
+    --radius-md: 8px;
+    --radius-lg: 12px;
+    --radius-xl: 16px;
+    --radius-pill: 30px;
+    --radius-circle: 50%;
+
+    /* --- Shadows (Dark Theme) --- */
+    --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.3);
+    --shadow-md: 0 4px 20px rgba(0, 0, 0, 0.4);
+    --shadow-lg: 0 10px 40px rgba(0, 0, 0, 0.6);
+    --shadow-gold-glow: 0 0 20px rgba(212, 175, 55, 0.15);
+
+    /* --- Typography --- */
+    --font-family: 'Cairo', sans-serif;
+    --font-size-xs: 0.75rem;
+    --font-size-sm: 0.875rem;
+    --font-size-base: 1rem;
+    --font-size-lg: 1.125rem;
+    --font-size-xl: 1.25rem;
+    --font-weight-normal: 400;
+    --font-weight-medium: 500;
+    --font-weight-semibold: 600;
+    --font-weight-bold: 700;
+
+    /* --- Z-Index Scale (Normalized) --- */
+    --z-dropdown: 100;
+    --z-sticky: 200;
+    --z-sidebar: 300;
+    --z-mobile-menu: 350;
+    --z-overlay: 400;
+    --z-modal: 500;
+    --z-toast: 600;
+
+    /* --- Transitions --- */
+    --transition-fast: 0.15s ease;
+    --transition-base: 0.3s ease;
+    --transition-slow: 0.5s ease;
+
+    /* --- Glassmorphism --- */
+    --glass-bg: rgba(18, 18, 22, 0.75);
+    --glass-blur: 12px;
+    --glass-border: 1px solid rgba(255, 255, 255, 0.08);
+    --glass-highlight: 0 1px 0 rgba(255, 255, 255, 0.05) inset;
+}

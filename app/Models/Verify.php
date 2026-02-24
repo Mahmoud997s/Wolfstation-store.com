@@ -1,0 +1,24 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
+
+class Verify extends Model {
+    /** @use HasFactory<\Database\Factories\VerifyFactory> */
+    use HasFactory;
+
+    protected $table = 'verify';
+
+    protected $fillable = [
+        'code',
+        'email',
+        // 'verifiable_id',
+        // 'verifiable_type'
+    ];
+
+    public function verifiable() {
+        return $this->morphTo();
+    }
+}

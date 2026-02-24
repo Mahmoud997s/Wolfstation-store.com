@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en" dir="rtl">
+@if (session('login') != 1)
+    <script>
+        window.location.href = '/login';
+    </script>
+@endif
+
+<head>
+    <!-- تحديد الترميز قبل أي نص عربي لضمان ظهور الحروف بشكل صحيح -->
+    <meta charset="UTF-8">
+    <title>@yield('title')</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- تم حذف تكرار title هنا لأن وجود أكثر من وسم title يسبب سلوك غير متوقع في المتصفحات -->
+    <link href="{{ url('admincss/css/dataTable.css') }}" rel="stylesheet" />
+    <link href="{{ url('admincss/css/styles.css') }}" rel="stylesheet" />
+    <link rel="stylesheet" href="{{ url('admincss/css/main.css') }}">
+    <link rel="stylesheet" href="{{ url('admincss/css/admin-tokens.css') }}">
+    <link rel="stylesheet" href="{{ url('admincss/css/admin-components.css') }}">
+    <link rel="stylesheet" href="{{ url('admincss/css/admin-phase-x.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <script src="{{ url('admincss/ajax/jquery.min.js') }}"></script>
+    <meta name="csrf-token" content="{{ csrf_token() }}">
+    @yield('head')
+</head>
+
+<body class="admin-dashboard">
+    @include('admin.shared.header')
+    
+    <div class="content w-100 m-0" id="content" style="padding: 20px; padding-top: 30px; max-width: 1400px; margin-left: auto !important; margin-right: auto !important;">
+        <h1 class="h3 mb-3 font-weight-normal">@yield('title')</h1>
+        <hr style="padding:1px;margin:0;width:100%; border-color: rgba(170, 131, 24, 0.3);">
+        @yield('app')
+    </div>
+
+    <script src="{{ url('admincss/js/2.JS') }}"></script>
+    <script src="{{ url('admincss/vendor/jquery/dist/jquery.min.js') }}"></script>
+    <script src="{{ url('admincss/assets/js/main.js') }}"></script>
+    <script src="{{ url('admincss/js/all.min.js') }}"></script>
+    <script src="{{ url('admincss/js/bootstrap.bundle.min.js') }}"></script>
+    <script src="{{ url('admincss/js/main.js') }}"></script>
+    <script src="{{ url('admincss/js/datatables-simple-demo.js') }}"></script>
+
+    @yield('scripts')
+</body>
+
+</html>

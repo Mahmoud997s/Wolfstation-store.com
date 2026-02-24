@@ -1,0 +1,155 @@
+@extends('home.Ar.head')
+@section('content')
+    @foreach ($babs as $bab)
+        <?php
+            $amrwaae = array('%20', ' ');
+            $titel = $bab->name;
+            $urlbab = str_replace($amrwaae, '-', $titel);
+            $urlbab = $bab->bab_id . '-' . $urlbab . '.html';
+        ?>
+        <section class="intro_pages">
+            <div class="container">
+
+                <div class="links_1 mt-5">
+                    <img src="{{url('imgs/babs', $bab->img)}}" alt="">
+                    <div class="">
+                        <h1>{{$bab->name}}</h1>
+                        <ul>
+                            <li> <a href="{{url('/')}}">الصفحة الرئيسية</a> </li>
+                            >>
+                            @foreach ($all_cats as $all_cat)
+                                @if($all_cat->cat_id == $bab->cat_id)
+                                            <?php
+                                    $amrwaae = array('%20', ' ');
+                                    $titel = $all_cat->name;
+                                    $urlcat = str_replace($amrwaae, '-', $titel);
+                                    $urlcat = $all_cat->cat_id . '-' . $urlcat . '.html';
+                                            ?>
+                                            <li> <a href="{{route('category', $urlcat)}}">{{$all_cat->name}}</a> </li>
+                                            >>
+                                @endif
+                            @endforeach
+                            <li> <a href="{{route('group', $urlbab)}}">{{$bab->name}}</a> </li>
+                        </ul>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+
+        <section class="products S4_home">
+            <div class="container">
+                <div class="row">
+
+                    <div class="search">
+                        <input type="text" placeholder=" ابحث عن منتج ">
+                        <select class="form-select" aria-label="Default select example">
+                            <option selected>رتب حسب</option>
+                            <option value="1">السعر</option>
+                            <option value="2">الاكثر مبيع</option>
+                            <option value="3">الاكثر تقيم</option>
+                        </select>
+                    </div>
+
+
+
+
+
+
+                    @foreach ($all_posts as $all_post)
+                                    <?php        $conid = ''; ?>
+
+                                    <?php
+                                $amrwaae = array('%20', ' ');
+                                $titel = $all_post->name;
+                                $urlpost = str_replace($amrwaae, '-', $titel);
+                                $urlpost = $all_post->post_id . '-' . $urlpost . '.html';
+                        ?>
+                                    <div class="col-lg-2">
+                                        <div class=" box " style="height:500px!important">
+                                            <div class="item">
+                                                <?php
+                                $amrwaae = array('%20', ' ');
+                                $titel = $all_post->name;
+                                $urlpost = str_replace($amrwaae, '-', $titel);
+                                $urlpost = $all_post->post_id . '-' . $urlpost . '.html';
+                                            ?>
+                                                <a href="{{route('Product', $urlpost)}}"><img style="width:;height:150px;"
+                                                        src="{{url('imgs/posts', $all_post->img)}}" alt=""></a>
+                                                @if($all_post->shoo != 1)
+                                                    <div class="sold_out">
+                                                        نفذت الكميه
+                                                    </div>
+                                                @endif
+                                                {{$all_post->post_id}}
+                                                @foreach ($all_cats as $all_cat)
+                                                    @if($all_cat->cat_id == $all_post->cat_id)
+                                                        <span>{{$all_cat->name}}</span>
+                                                    @endif
+                                                @endforeach
+                                                <h3> <a href="{{route('Product', $urlpost)}}">{{$all_post->name}}</a> </h3>
+                                                <?php        $tre = 0; ?>
+                                                <span>{{$all_post->name}}</span>
+                                                <span>{{number_format($all_post->le / session('currencie_cost'), 2, '.', '')}}
+                                                    {{ session('currencie_name')}}</span>
+                                                <?php        $conid = $all_post->post_id;
+                                $tre = 1; ?>
+                                                <button onclick="addcart{{$conid}}()" class="link_button add-to-cart">اضف السله </button>
+
+                                                <button onclick="addfav{{$conid}}()" class="link_button heart"> <i
+                                                        class="fa-regular fa-heart"></i> </button>
+
+
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <script type="text/javascript">
+                                        function addcart{{$conid}}() {
+                                            $.ajax({
+                                                type: 'get',
+                                                url: '{{route('addcartpost', $conid)}}',
+                                                success: function (data) {
+                                                    if (data >= 1) {
+                                                        $("#cartnum").text(data);
+                                                    }
+                                                }
+                                            });
+                                        }
+
+                                        function addfav{{$conid}}() {
+                                            $.ajax({
+                                                type: 'get',
+                                                url: '{{route('addfavtpost', $conid)}}',
+                                                success: function (datae) {
+                                                    if (datae >= 1) {
+                                                        $("#favnum").text(datae);
+                                                    }
+                                                }
+                                            });
+                                        }
+                                    </script>
+                    @endforeach
+
+
+
+
+                </div>
+
+
+            </div>
+
+
+            </div>
+        </section>
+    @endforeach
+    <div id="popup">
+        <button class="btn btn-dark" id="out"
+            style="color:white!important;  background-color: rgb(245, 107, 107);border:none"> <i class="fa-solid fa-x"></i>
+        </button>
+
+        <span id="popupMessage"></span>
+
+    </div>
+
+@endsection
