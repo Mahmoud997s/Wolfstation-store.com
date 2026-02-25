@@ -19,6 +19,7 @@
     <link rel="stylesheet" href="{{ asset('css/main/shared/header.css') }}">
     <link rel="stylesheet" href="{{ asset('css/main/shared/theme.css') }}">
     <link rel="stylesheet" href="{{ asset('css/main/shared/toast.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/main/shared/image_fit.css') }}">
     <link rel="stylesheet" href="{{ asset('css/main/shared/statics.css') }}">
     <link rel="stylesheet" href="{{ asset('css/main/shared/footer.css') }}">
     <link rel="stylesheet" href="{{ asset('css/main/shared/settings.css') }}">

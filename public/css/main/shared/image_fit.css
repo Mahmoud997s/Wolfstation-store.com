@@ -1,0 +1,25 @@
+/* Global fix to ensure images fit cards without cropping */
+/* تعليق عربي: إجبار الصور على الظهور بالكامل داخل الكروت مع إضافة مساحة داخلية */
+
+.product-img, 
+.category-img, 
+.box-item-image,
+.all-products-swiper .product-img {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: contain !important; /* Force FIT instead of CROP */
+    padding: 12px !important; /* Space away from edges */
+    background: transparent !important; /* Don't hide card background */
+    display: block !important;
+    margin: 0 auto !important;
+}
+
+/* Ensure wrappers don't force a background that clashes */
+.product-img-wrapper,
+.category-img-container,
+.box-item-image-container {
+    background: rgba(0, 0, 0, 0.05) !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+}
