@@ -69,17 +69,18 @@ class AdminOrdersController extends Controller
         try {
             $order = Order::where('order_id', $id)->first();
             if ($order) {
+                $imageToDelete = $order->img_pay;
+
                 DB::transaction(function () use ($id, $order) {
                     // Delete details first
                     \App\Models\Order_con::where('order_id', $id)->delete();
-                    
-                    // Delete proof image if exists
-                    if ($order->img_pay && file_exists(public_path('/imgs/posts/' . $order->img_pay))) {
-                        unlink(public_path('/imgs/posts/' . $order->img_pay));
-                    }
-
                     $order->delete();
                 });
+
+                // Delete proof image if exists (Only if transaction succeeded)
+                if ($imageToDelete && file_exists(public_path('/imgs/posts/' . $imageToDelete))) {
+                    unlink(public_path('/imgs/posts/' . $imageToDelete));
+                }
             }
         } catch (\Exception $e) {
             if ($request->ajax()) {
@@ -124,18 +125,20 @@ class AdminOrdersController extends Controller
         $perPage = $request->per_page ?: 10;
 
         try {
+            // Retrieve images before transaction
+            $orderImages = Order::whereIn('order_id', $ids)->whereNotNull('img_pay')->pluck('img_pay')->toArray();
+
             DB::transaction(function () use ($ids) {
                 \App\Models\Order_con::whereIn('order_id', $ids)->delete();
-                
-                $orderImages = Order::whereIn('order_id', $ids)->whereNotNull('img_pay')->pluck('img_pay')->toArray();
-                foreach($orderImages as $img) {
-                    if (file_exists(public_path('/imgs/posts/' . $img))) {
-                        unlink(public_path('/imgs/posts/' . $img));
-                    }
-                }
-
                 Order::whereIn('order_id', $ids)->delete();
             });
+            
+            // Delete images AFTER successful transaction
+            foreach($orderImages as $img) {
+                if (file_exists(public_path('/imgs/posts/' . $img))) {
+                    unlink(public_path('/imgs/posts/' . $img));
+                }
+            }
         } catch (\Exception $e) {
             if ($request->ajax()) {
                 return response()->json([
