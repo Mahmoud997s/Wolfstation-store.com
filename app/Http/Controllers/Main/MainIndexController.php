@@ -99,17 +99,6 @@ class MainIndexController extends Controller
 
         $searchTerm = trim($request->search);
 
-        // ✅ تعليق عربي: التأكد من وجود بيانات الجلسة الأساسية لتجنب أخطاء الهيدر
-        if (!session('language_id')) {
-            session()->put('language_id', 1);
-            session()->put('ramz', 'Ar');
-            $currency = Currency::where('currencie_id', 1)->first();
-            session()->put('currencie_id', $currency->currencie_id);
-            session()->put('currencie_name', $currency->name);
-            session()->put('currencie_cost', $currency->cost);
-            session()->put('currencie_logo', $currency->logo);
-        }
-
         $language_id = session('language_id');
         $currencie_id = session('currencie_id');
         $currency = Currency::where('currencie_id', $currencie_id)->first();
