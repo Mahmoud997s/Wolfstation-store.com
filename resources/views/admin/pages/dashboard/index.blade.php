@@ -106,7 +106,7 @@
     </div>
     <script src="{{ asset('js/shared/search.js') }}"></script>
     <script src="{{ asset('js/shared/checkAll.js') }}"></script>
-    <script src="{{ asset('js/shared/swal.js') }}"></script>
+    
     <script src="{{ asset('js/shared/sort.js') }}"></script>
     <script src="{{ asset('js/Admin/dashboard/delete_one.js') }}"></script>
     <script src="{{ asset('js/Admin/dashboard/delete_multiple.js') }}"></script>

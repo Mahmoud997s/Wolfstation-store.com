@@ -124,7 +124,7 @@
 @section('scripts')
     <script src="{{ asset('js/shared/search.js') }}"></script>
     <script src="{{ asset('js/shared/checkAll.js') }}"></script>
-    <script src="{{ asset('js/shared/swal.js') }}"></script>
+    
     <script src="{{ asset('js/Admin/currencys/delete_one.js') }}"></script>
     <script src="{{ asset('js/Admin/currencys/delete_multiple.js') }}"></script>
     <script src="{{ asset('js/Admin/currencys/change_active.js') }}"></script>

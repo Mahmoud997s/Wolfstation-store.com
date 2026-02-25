@@ -97,7 +97,7 @@
 @section('scripts')
     <script src="{{ asset('js/shared/search.js') }}"></script>
     <script src="{{ asset('js/shared/checkAll.js') }}"></script>
-    <script src="{{ asset('js/shared/swal.js') }}"></script>
+    
     <script src="{{ asset('js/Admin/babs/delete_one.js') }}"></script>
     <script src="{{ asset('js/Admin/babs/delete_multiple.js') }}"></script>
     <script src="{{ asset('js/Admin/babs/change_active.js') }}"></script>
