@@ -186,5 +186,5 @@
         </form>
     </div>
 
-    <script src="{{ asset('js/Admin/post_options/create.js') }}"></script>
+    <script src="{{ asset('js/Admin/post_options/create.js') }}?v={{ time() }}"></script>
 @endsection

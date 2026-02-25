@@ -118,10 +118,10 @@
     </div>
 
 @section('scripts')
-    <script src="{{ asset('js/shared/search.js') }}"></script>
-    <script src="{{ asset('js/shared/checkAll.js') }}"></script>
+    <script src="{{ asset('js/shared/search.js') }}?v={{ time() }}"></script>
+    <script src="{{ asset('js/shared/checkAll.js') }}?v={{ time() }}"></script>
     
-    <script src="{{ asset('js/Admin/bannars/delete_one.js') }}"></script>
-    <script src="{{ asset('js/Admin/bannars/delete_multiple.js') }}"></script>
-    <script src="{{ asset('js/Admin/bannars/change_active.js') }}"></script>
+    <script src="{{ asset('js/Admin/bannars/delete_one.js') }}?v={{ time() }}"></script>
+    <script src="{{ asset('js/Admin/bannars/delete_multiple.js') }}?v={{ time() }}"></script>
+    <script src="{{ asset('js/Admin/bannars/change_active.js') }}?v={{ time() }}"></script>
 @endsection

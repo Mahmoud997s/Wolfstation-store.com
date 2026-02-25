@@ -52,9 +52,7 @@ class SweetAlertHelper {
         });
     }
 
-    // ✅ Centered Premium Toast for Admin Toggles
     static async showAdminToast(message, type = 'success') {
-        await this.ensureLoaded();
         const icon = type === 'success' ? 'fa-check-circle' : 'fa-exclamation-circle';
         const color = type === 'success' ? '#D4AF37' : '#e53e3e';
         

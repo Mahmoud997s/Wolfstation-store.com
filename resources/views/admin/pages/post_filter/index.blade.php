@@ -119,14 +119,14 @@
     </div>
 
 @section('scripts')
-    <script src="{{ asset('js/shared/search.js') }}"></script>
-    <script src="{{ asset('js/shared/checkAll.js') }}"></script>
+    <script src="{{ asset('js/shared/search.js') }}?v={{ time() }}"></script>
+    <script src="{{ asset('js/shared/checkAll.js') }}?v={{ time() }}"></script>
     
-    <script src="{{ asset('js/shared/sort.js') }}"></script>
-    <script src="{{ asset('js/Admin/post-prices-filter/delete_one.js') }}"></script>
-    <script src="{{ asset('js/Admin/post-prices-filter/delete_multiple.js') }}"></script>
-    <script src="{{ asset('js/Admin/post-prices-filter/change_active.js') }}"></script>
-    <script src="{{ asset('js/Admin/post-prices-filter/pagination.js') }}"></script>
+    <script src="{{ asset('js/shared/sort.js') }}?v={{ time() }}"></script>
+    <script src="{{ asset('js/Admin/post-prices-filter/delete_one.js') }}?v={{ time() }}"></script>
+    <script src="{{ asset('js/Admin/post-prices-filter/delete_multiple.js') }}?v={{ time() }}"></script>
+    <script src="{{ asset('js/Admin/post-prices-filter/change_active.js') }}?v={{ time() }}"></script>
+    <script src="{{ asset('js/Admin/post-prices-filter/pagination.js') }}?v={{ time() }}"></script>
 
     <script>
         $(document).ready(function() {

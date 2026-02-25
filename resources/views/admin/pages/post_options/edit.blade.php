@@ -242,5 +242,5 @@
         </form>
     </div>
 
-    <script src="{{ asset('js/Admin/post_options/edit.js') }}"></script>
+    <script src="{{ asset('js/Admin/post_options/edit.js') }}?v={{ time() }}"></script>
 @endsection
