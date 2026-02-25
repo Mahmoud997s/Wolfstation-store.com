@@ -1,4 +1,6 @@
 $(document).ready(function () {
+    console.log("🚀 DEPLOY_CHECK_2026_02_25_01: Admin JS Sync Active");
+
     // معالجة تغيير حالة القسم عند النقر على السويتش (Toggle)
     $(document).on("change", ".status-toggle", function (e) {
         const checkbox = $(this);
@@ -35,3 +37,5 @@ $(document).ready(function () {
         });
     });
 });
+// END_OF_FILE_SYNC_CHECK_01
+

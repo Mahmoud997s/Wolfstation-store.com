@@ -12,6 +12,12 @@
     --salla-text-muted: rgba(255, 255, 255, 0.7); /* Improved Readability */
 }
 
+/* 🚩 DEPLOY_CHECK_CSS_2026_02_25: DELETE THIS AFTER SYNC IS CONFIRMED */
+body.admin-dashboard {
+    outline: 5px solid red !important;
+    outline-offset: -5px;
+}
+
 .admin-dashboard {
     background-color: var(--salla-bg) !important;
     font-family: 'Cairo', sans-serif !important;
