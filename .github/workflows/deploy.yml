@@ -19,8 +19,8 @@ jobs:
           username: ${{ secrets.FTP_USERNAME }}
           password: ${{ secrets.FTP_PASSWORD }}
           local-dir: ./
-          server-dir: domains/wolfstation-store.com/
-          state-name: .ftp-deploy-sync-state-v7.json
+          server-dir: ./
+          state-name: .ftp-deploy-sync-state-v8.json
           exclude: |
             **/public/**
             **/.git*
@@ -37,8 +37,8 @@ jobs:
           username: ${{ secrets.FTP_USERNAME }}
           password: ${{ secrets.FTP_PASSWORD }}
           local-dir: ./public/
-          server-dir: domains/wolfstation-store.com/public_html/
-          state-name: .ftp-deploy-sync-state-public-v7.json
+          server-dir: public_html/
+          state-name: .ftp-deploy-sync-state-public-v8.json
           exclude: |
             **/.git*
             **/.git*/**
