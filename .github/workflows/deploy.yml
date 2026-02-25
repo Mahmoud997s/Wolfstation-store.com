@@ -16,11 +16,11 @@ jobs:
         uses: SamKirkland/FTP-Deploy-Action@v4.3.4
         with:
           server: ${{ secrets.FTP_SERVER }}
-          username: ${{ secrets.FTP_USERNAME_CORE }}
-          password: ${{ secrets.FTP_PASSWORD_CORE }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
           local-dir: ./
-          server-dir: ./
-          state-name: .ftp-deploy-sync-state-v6.json
+          server-dir: domains/wolfstation-store.com/
+          state-name: .ftp-deploy-sync-state-v7.json
           exclude: |
             **/public/**
             **/.git*
@@ -37,8 +37,8 @@ jobs:
           username: ${{ secrets.FTP_USERNAME }}
           password: ${{ secrets.FTP_PASSWORD }}
           local-dir: ./public/
-          server-dir: ./
-          state-name: .ftp-deploy-sync-state-public-v6.json
+          server-dir: domains/wolfstation-store.com/public_html/
+          state-name: .ftp-deploy-sync-state-public-v7.json
           exclude: |
             **/.git*
             **/.git*/**
