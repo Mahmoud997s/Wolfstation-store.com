@@ -52,6 +52,45 @@ class MainIndexController extends Controller
             ->orderByDesc('collection_id')
             ->get();
 
+        $current_lang = Language::where('id', $language_id)->first();
+        $coments = Coment::where('shoo', 1)->take(5)->get(); // Limit comments
+        
+        $homes = Home::where('language_id', $language_id)->orderByDesc('updated_at')->get();
+        
+        $cart_count = 0;
+        $fav_count = 0;
+        
+        if (Auth::check()) {
+            $user_id = Auth::id();
+            $cart_count = Cart::where('user_id', $user_id)->count();
+            $fav_count = Like::where('user_id', $user_id)->count();
+        } else {
+            $session_id = Session::getId();
+            $cart_count = Cart::where('session_id', $session_id)->count();
+        }
+
+        // Performance Fix: Limit posts shown on homepage instead of fetching all
+        $all_posts = Post::where('is_active', 1)->orderByDesc('post_id')->take(12)->get();
+        $best_sellers = Post::where('is_active', 1)->where('is_best_seller', 1)->orderByDesc('post_id')->take(12)->get();
+        
+        return view('home.index', compact(
+            'collections',
+            'Bannars',
+            'current_lang',
+            'currency',
+            'homes',
+            'home_id',
+            'all_langauges',
+            'all_currencys',
+            'all_cats',
+            'all_posts',
+            'best_sellers',
+            'coments',
+            'cart_count',
+            'fav_count'
+        ));
+    }
+
     public function search(\Illuminate\Http\Request $request)
     {
         $request->validate([
