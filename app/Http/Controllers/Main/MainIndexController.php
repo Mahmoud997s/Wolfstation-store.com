@@ -43,33 +43,42 @@ class MainIndexController extends Controller
         $all_currencys = Currency::where('is_active', 1)->orderByDesc('currencie_id')->get();
         $Bannars = Banner::where('is_active', 1)->orderByDesc('updated_at')->get();
         $all_cats = Cat::where('is_active', 1)->where('home_id', optional($home_id)->id ?? 1)->orderByDesc('cat_id')->get();
-        $collections = Collection::where('is_active', 1)->orderByDesc('collection_id')->get();
+        
+        // Performance Fix: Eager Loading relationships and limiting collection fetches
+        $collections = Collection::where('is_active', 1)
+            ->with(['posts' => function($query) {
+                $query->where('posts.is_active', 1)->orderByDesc('post_id');
+            }])
+            ->orderByDesc('collection_id')
+            ->get();
+
         $current_lang = Language::where('id', $language_id)->first();
-        $coments = Coment::where('shoo', 1)->get();
-        $users = User::get();
+        $coments = Coment::where('shoo', 1)->take(5)->get(); // Limit comments
+        
+        // CRITICAL PERFORMANCE FIX: Removed User::get() - Never fetch all users on homepage
+        // $users = User::get(); 
+        
         $homes = Home::where('language_id', $language_id)->orderByDesc('updated_at')->get();
-        $carts = collect();
-        $favs = collect();
+        
         $cart_count = 0;
         $fav_count = 0;
+        
         if (Auth::check()) {
             $user_id = Auth::id();
-            $carts = Cart::where('user_id', $user_id)->get();
-            $favs = Like::where('user_id', $user_id)->get();
             $cart_count = Cart::where('user_id', $user_id)->count();
             $fav_count = Like::where('user_id', $user_id)->count();
         } else {
-            $session_id = \Illuminate\Support\Facades\Session::getId();
-            $carts = Cart::where('session_id', $session_id)->get();
+            $session_id = Session::getId();
             $cart_count = Cart::where('session_id', $session_id)->count();
         }
-        $all_posts = Post::where('is_active', 1)->orderByDesc('post_id')->get();
-        $best_sellers = Post::where('is_active', 1)->where('is_best_seller', 1)->orderByDesc('post_id')->get();
-        $collection_cons = Collection_con::where('instok', 1)->orderByDesc('updated_at')->get();
+
+        // Performance Fix: Limit posts shown on homepage instead of fetching all
+        $all_posts = Post::where('is_active', 1)->orderByDesc('post_id')->take(12)->get();
+        $best_sellers = Post::where('is_active', 1)->where('is_best_seller', 1)->orderByDesc('post_id')->take(12)->get();
+        
         return view('home.index', compact(
             'collections',
             'Bannars',
-            'collection_cons',
             'current_lang',
             'currency',
             'homes',
@@ -80,13 +89,29 @@ class MainIndexController extends Controller
             'all_posts',
             'best_sellers',
             'coments',
-            'users',
-            'carts',
-            'favs',
             'cart_count',
             'fav_count'
         ));
     }
+
+    public function search(\Illuminate\Http\Request $request)
+    {
+        $request->validate([
+            'search' => 'required|string|max:100'
+        ]);
+
+        $searchTerm = trim($request->search);
+
+        // ✅ تعليق عربي: التأكد من وجود بيانات الجلسة الأساسية لتجنب أخطاء الهيدر
+        if (!session('language_id')) {
+            session()->put('language_id', 1);
+            session()->put('ramz', 'Ar');
+            $currency = Currency::where('currencie_id', 1)->first();
+            session()->put('currencie_id', $currency->currencie_id);
+            session()->put('currencie_name', $currency->name);
+            session()->put('currencie_cost', $currency->cost);
+            session()->put('currencie_logo', $currency->logo);
+        }
 
     public function search(\Illuminate\Http\Request $request)
     {
@@ -114,25 +139,31 @@ class MainIndexController extends Controller
         $all_langauges = Language::where('is_active', 1)->orderByDesc('id')->get();
         $all_currencys = Currency::where('is_active', 1)->orderByDesc('currencie_id')->get();
         $all_cats = Cat::where('is_active', 1)->where('home_id', optional($home_id)->id ?? 1)->orderByDesc('cat_id')->get();
-        $collections = Collection::where('is_active', 1)->orderByDesc('collection_id')->get();
+        
+        // Performance Fix: Eager Loading
+        $collections = Collection::where('is_active', 1)
+            ->with(['posts' => function($query) {
+                $query->where('posts.is_active', 1);
+            }])
+            ->orderByDesc('collection_id')
+            ->get();
+
         $current_lang = Language::where('id', $language_id)->first();
-        $coments = Coment::where('shoo', 1)->get();
-        $users = User::get();
+        $coments = Coment::where('shoo', 1)->take(5)->get();
+        
+        // CRITICAL PERFORMANCE FIX: Removed User::get()
+        // $users = User::get();
+        
         $homes = Home::where('language_id', $language_id)->orderByDesc('updated_at')->get();
         
-        $carts = collect();
-        $favs = collect();
         $cart_count = 0;
         $fav_count = 0;
         if (Auth::check()) {
             $user_id = Auth::id();
-            $carts = Cart::where('user_id', $user_id)->get();
-            $favs = Like::where('user_id', $user_id)->get();
             $cart_count = Cart::where('user_id', $user_id)->count();
             $fav_count = Like::where('user_id', $user_id)->count();
         } else {
-            $session_id = \Illuminate\Support\Facades\Session::getId();
-            $carts = Cart::where('session_id', $session_id)->get();
+            $session_id = Session::getId();
             $cart_count = Cart::where('session_id', $session_id)->count();
         }
 
@@ -189,7 +220,6 @@ class MainIndexController extends Controller
 
         return view('home.search', compact(
             'collections',
-            'collection_cons',
             'current_lang',
             'currency',
             'homes',
@@ -199,9 +229,6 @@ class MainIndexController extends Controller
             'all_cats',
             'all_posts',
             'coments',
-            'users',
-            'carts',
-            'favs',
             'cart_count',
             'fav_count',
             'searchTerm',

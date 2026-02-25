@@ -26,4 +26,10 @@ class Collection extends Model {
         'img',
         'is_active',
     ];
+
+    public function posts()
+    {
+        return $this->belongsToMany(Post::class, 'collection_cons', 'collection_id', 'post_id')
+            ->where('instok', 1);
+    }
 }

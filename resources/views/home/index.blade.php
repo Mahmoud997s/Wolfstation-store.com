@@ -122,19 +122,10 @@
 
                 {{-- سلايدر الكوليكشن باستخدام Swiper --}}
                 @php
-                    $collection_items = [];
-                    foreach ($collection_cons as $collection_con) {
-                        if ($collection->collection_id == $collection_con->collection_id) {
-                            foreach ($all_posts as $all_post) {
-                                if ($all_post->post_id == $collection_con->post_id) {
-                                    $collection_items[] = $all_post;
-                                }
-                            }
-                        }
-                    }
+                    $collection_items = $collection->posts;
                 @endphp
 
-                @if (count($collection_items) > 0)
+                @if ($collection_items->count() > 0)
                     <div class="swiper collection-swiper swiper-overflow-fix" id="collection-{{ $collection->collection_id }}">
                         <div class="swiper-wrapper">
                             @foreach ($collection_items as $all_post)
@@ -154,7 +145,7 @@
                                             <img src="{{ url('imgs/posts', $all_post->img) }}"
                                                 alt="{{ __('home.collection_image_alt') }}" class="product-img" loading="lazy" decoding="async">
 
-                                            @if ($all_post->shoo != 1)
+                                            @if ($all_post->is_active != 1)
                                                 <div class="badge-overlay">
                                                     {{ __('home.sold_out') }}
                                                 </div>
@@ -171,7 +162,7 @@
                                             </h3>
 
                                             <div class="price-tag text-center mb-4">
-                                                {{ number_format($all_post->le) }} <span
+                                                {{ $all_post->converted_price }} <span
                                                     class="currency">{{ session('currencie_name') }}</span>
                                             </div>
 
