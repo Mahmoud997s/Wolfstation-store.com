@@ -12,12 +12,12 @@
     <title>@yield('title')</title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <!-- تم حذف تكرار title هنا لأن وجود أكثر من وسم title يسبب سلوك غير متوقع في المتصفحات -->
-    <link href="{{ url('admincss/css/dataTable.css') }}" rel="stylesheet" />
-    <link href="{{ url('admincss/css/styles.css') }}" rel="stylesheet" />
-    <link rel="stylesheet" href="{{ url('admincss/css/main.css') }}">
-    <link rel="stylesheet" href="{{ url('admincss/css/admin-tokens.css') }}">
-    <link rel="stylesheet" href="{{ url('admincss/css/admin-components.css') }}">
-    <link rel="stylesheet" href="{{ url('admincss/css/admin-phase-x.css') }}">
+    <link href="{{ url('admincss/css/dataTable.css') }}?v={{ time() }}" rel="stylesheet" />
+    <link href="{{ url('admincss/css/styles.css') }}?v={{ time() }}" rel="stylesheet" />
+    <link rel="stylesheet" href="{{ url('admincss/css/main.css') }}?v={{ time() }}">
+    <link rel="stylesheet" href="{{ url('admincss/css/admin-tokens.css') }}?v={{ time() }}">
+    <link rel="stylesheet" href="{{ url('admincss/css/admin-components.css') }}?v={{ time() }}">
+    <link rel="stylesheet" href="{{ url('admincss/css/admin-phase-x.css') }}?v={{ time() }}">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
     <meta name="csrf-token" content="{{ csrf_token() }}">
     @yield('head')
@@ -33,16 +33,16 @@
     </div>
 
     <!-- JQuery First -->
-    <script src="{{ url('admincss/ajax/jquery.min.js') }}"></script>
-    <script src="{{ url('admincss/js/bootstrap.bundle.min.js') }}"></script>
+    <script src="{{ url('admincss/ajax/jquery.min.js') }}?v={{ time() }}"></script>
+    <script src="{{ url('admincss/js/bootstrap.bundle.min.js') }}?v={{ time() }}"></script>
     
     <!-- Shared Helpers (Swal/AJAX Setup) -->
-    <script src="{{ url('js/shared/swal.js') }}"></script>
+    <script src="{{ url('js/shared/swal.js') }}?v={{ time() }}"></script>
 
     <!-- Vendor & Core Scripts -->
-    <script src="{{ url('admincss/assets/js/main.js') }}"></script>
-    <script src="{{ url('admincss/js/all.min.js') }}"></script>
-    <script src="{{ url('admincss/js/datatables-simple-demo.js') }}"></script>
+    <script src="{{ url('admincss/assets/js/main.js') }}?v={{ time() }}"></script>
+    <script src="{{ url('admincss/js/all.min.js') }}?v={{ time() }}"></script>
+    <script src="{{ url('admincss/js/datatables-simple-demo.js') }}?v={{ time() }}"></script>
 
     @yield('scripts')
 </body>
