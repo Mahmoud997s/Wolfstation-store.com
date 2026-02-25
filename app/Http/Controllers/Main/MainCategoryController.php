@@ -76,23 +76,27 @@ class MainCategoryController extends Controller
         }
 
         $all_babs = Bab::where('is_active', 1)->where('cat_id', $cat->cat_id)->orderByDesc('updated_at')->get();
-        $collections = Collection::where('is_active', 1)->orderByDesc('updated_at')->get();
-        $collection_cons = Collection_con::where('instok', 1)->orderByDesc('updated_at')->get();
-        $carts = collect();
-        $favs = collect();
+        
+        // Performance Fix: Eager Loading collections
+        $collections = Collection::where('is_active', 1)
+            ->with(['posts' => function($query) {
+                $query->where('posts.is_active', 1)->orderByDesc('post_id');
+            }])
+            ->orderByDesc('collection_id')
+            ->get();
+
         $cart_count = 0;
         $fav_count = 0;
         if (Auth::check()) {
             $user_id = Auth::id();
-            $carts = Cart::where('user_id', $user_id)->get();
-            $favs = Like::where('user_id', $user_id)->get();
             $cart_count = Cart::where('user_id', $user_id)->count();
             $fav_count = Like::where('user_id', $user_id)->count();
+        } else {
+            $cart_count = Cart::where('session_id', Session::getId())->count();
         }
 
         return view('home.category', compact(
             'collections',
-            'collection_cons',
             'current_lang',
             'homes',
             'home_id',
@@ -101,8 +105,6 @@ class MainCategoryController extends Controller
             'currency',
             'cat',
             'all_babs',
-            'carts',
-            'favs',
             'cart_count',
             'fav_count'
         ));

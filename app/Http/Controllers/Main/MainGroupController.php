@@ -70,11 +70,13 @@ class MainGroupController extends Controller
             $fav_count = Like::where('user_id', $user_id)->count();
         }
 
-        // جلب المنتجات مع حالة الإعجاب
-        $all_posts = Post::with(['category', 'bab', 'userLike'])
+        // Performance Fix: Pagination for products in group
+        $all_posts = Post::with(['category', 'bab', 'userLike', 'prices'])
             ->where('bab_id', $bab->bab_id)
+            ->where('is_active', 1)
             ->orderByDesc('updated_at')
-            ->get();
+            ->paginate(12);
+
         foreach ($all_posts as $post) {
             $post->converted_price = number_format($post->le / session('currencie_cost', 1), 2, '.', '');
             $post->is_like = $post->userLike ? true : false;
