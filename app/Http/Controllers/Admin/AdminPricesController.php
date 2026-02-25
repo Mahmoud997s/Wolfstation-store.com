@@ -110,7 +110,10 @@ class AdminPricesController extends Controller {
     public function destroy($id) {
         $currentPage = request('page', 1);
         $perPage = request('per_page', 10);
-        Price::where('price_id', $id)->delete();
+        \DB::transaction(function () use ($id) {
+            // Delete related DB records here if any exist in the future
+            Price::where('price_id', $id)->delete();
+        });
         $prices = Price::orderByDesc('price_id')->paginate($perPage, ['*'], 'page', $currentPage);
         if ($prices->isEmpty() && $currentPage > 1) {
             $prices = Price::orderByDesc('price_id')->paginate($perPage, ['*'], 'page', $currentPage - 1);
@@ -161,7 +164,10 @@ class AdminPricesController extends Controller {
         $currentPage = request('page', 1);
         $perPage = request('per_page', 10);
 
-        Price::whereIn('price_id', $ids)->delete();
+        \DB::transaction(function () use ($ids) {
+            // Delete related DB records here if any exist in the future
+            Price::whereIn('price_id', $ids)->delete();
+        });
 
         $prices = Price::orderByDesc('price_id')->paginate($perPage, ['*'], 'page', $currentPage);
 

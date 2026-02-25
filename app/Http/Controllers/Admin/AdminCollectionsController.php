@@ -110,7 +110,10 @@ class AdminCollectionsController extends Controller {
         $currentPage = request('page', 1);
         $perPage = request('per_page', 10);
 
-        Collection::where('collection_id', $id)->delete();
+        \DB::transaction(function () use ($id) {
+            \DB::table('collection_cons')->where('collection_id', $id)->delete();
+            Collection::where('collection_id', $id)->delete();
+        });
 
         $collections = Collection::orderByDesc('collection_id')->paginate($perPage, ['*'], 'page', $currentPage);
 
@@ -161,7 +164,10 @@ class AdminCollectionsController extends Controller {
         $ids = explode(',', $request->ids);
         $currentPage = request('page', 1);
         $perPage = request('per_page', 10);
-        Collection::whereIn('collection_id', $ids)->delete();
+        \DB::transaction(function () use ($ids) {
+            \DB::table('collection_cons')->whereIn('collection_id', $ids)->delete();
+            Collection::whereIn('collection_id', $ids)->delete();
+        });
         $collections = Collection::orderByDesc('collection_id')->paginate($perPage, ['*'], 'page', $currentPage);
         if ($collections->isEmpty() && $currentPage > 1) {
             $collections = Collection::orderByDesc('collection_id')->paginate($perPage, ['*'], 'page', $currentPage - 1);
