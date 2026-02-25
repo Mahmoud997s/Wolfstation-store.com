@@ -9,13 +9,10 @@
             <td class="text-center">{{ number_format($currency->cost, 2) }}</td>
             <td class="text-center">{{ $currency->logo }}</td>
             <td class="text-center">
-                @if ($currency->is_active)
-                    <span class="badge bg-success status-badge" style="cursor: pointer;"
-                        data-id="{{ $currency->currencie_id }}" data-status="1">نشط</span>
-                @else
-                    <span class="badge bg-secondary status-badge" style="cursor: pointer;"
-                        data-id="{{ $currency->currencie_id }}" data-status="0">غير نشط</span>
-                @endif
+                <label class="salla-switch" title="حالة العملة">
+                    <input class="status-toggle" type="checkbox" data-id="{{ $currency->currencie_id }}" {{ $currency->is_active ? 'checked' : '' }}>
+                    <span class="salla-slider"></span>
+                </label>
             </td>
             <td>
                 <div class="d-flex gap-2 justify-content-center">

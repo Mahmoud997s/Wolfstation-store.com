@@ -77,10 +77,9 @@
                                 </td>
                                 <td class="text-center">
                                     <label class="salla-switch">
-                                        <input type="checkbox" class="status-toggle-checkbox" 
+                                        <input type="checkbox" class="status-toggle" 
                                             {{ $collection->is_active ? 'checked' : '' }}
-                                            data-id="{{ $collection->collection_id }}"
-                                            data-status="{{ $collection->is_active ? '1' : '0' }}">
+                                            data-id="{{ $collection->collection_id }}">
                                         <span class="salla-slider"></span>
                                     </label>
                                     <span class="status-badge d-none" data-id="{{ $collection->collection_id }}" data-status="{{ $collection->is_active ? '1' : '0' }}"></span>

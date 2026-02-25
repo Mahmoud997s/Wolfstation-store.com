@@ -36,10 +36,12 @@
     <script src="{{ url('admincss/ajax/jquery.min.js') }}"></script>
     <script src="{{ url('admincss/js/bootstrap.bundle.min.js') }}"></script>
     
+    <!-- Shared Helpers (Swal/AJAX Setup) -->
+    <script src="{{ url('js/shared/swal.js') }}"></script>
+
     <!-- Vendor & Core Scripts -->
     <script src="{{ url('admincss/assets/js/main.js') }}"></script>
     <script src="{{ url('admincss/js/all.min.js') }}"></script>
-    <script src="{{ url('admincss/js/main.js') }}"></script>
     <script src="{{ url('admincss/js/datatables-simple-demo.js') }}"></script>
 
     @yield('scripts')

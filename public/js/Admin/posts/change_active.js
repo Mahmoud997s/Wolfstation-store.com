@@ -1,6 +1,4 @@
 $(document).ready(function () {
-    const csrfToken = $('meta[name="csrf-token"]').attr("content");
-
     // معالجة تغيير حالة المنتج أو الأكثر مبيعاً
     $(document).on("change", ".status-toggle, .best-seller-toggle", function (e) {
         const checkbox = $(this);
@@ -20,20 +18,26 @@ $(document).ready(function () {
             url: url,
             type: "POST",
             data: {
-                _token: csrfToken,
                 status: statusValue
             },
             success: function (response) {
                 if (response.success) {
-                    SweetAlertHelper.success(response.message || "تم التحديث بنجاح", true);
+                    let msg = "";
+                    if (isStatusToggle) {
+                        msg = isChecked ? "تم تفعيل المنتج بنجاح" : "تم إغلاق المنتج بنجاح";
+                    } else {
+                        msg = isChecked ? "تم تفعيل حالة الأكثر مبيعاً" : "تم إلغاء حالة الأكثر مبيعاً";
+                    }
+                    SweetAlertHelper.showAdminToast(msg, "success");
                 } else {
                     checkbox.prop("checked", !isChecked);
-                    SweetAlertHelper.error("حدث خطأ أثناء التحديث");
+                    const msg = response.message || "حدث خطأ أثناء التحديث";
+                    SweetAlertHelper.showAdminToast(msg, "error");
                 }
             },
             error: function () {
                 checkbox.prop("checked", !isChecked);
-                SweetAlertHelper.error("حدث خطأ في الاتصال بالخادم");
+                SweetAlertHelper.showAdminToast("حدث خطأ في الاتصال بالخادم", "error");
             },
             complete: function () {
                 checkbox.prop("disabled", false);

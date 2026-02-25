@@ -1,6 +1,4 @@
 $(document).ready(function () {
-    const csrfToken = $('meta[name="csrf-token"]').attr("content");
-
     // معالجة تغيير حالة المجموعة عند النقر على السويتش (Toggle)
     $(document).on("change", ".status-toggle", function (e) {
         const checkbox = $(this);
@@ -15,20 +13,21 @@ $(document).ready(function () {
             url: `/admin/collections/${id}/change-status`,
             type: "POST",
             data: {
-                _token: csrfToken,
                 status: statusValue
             },
             success: function (response) {
                 if (response.success) {
-                    SweetAlertHelper.success("تم تغيير حالة المجموعة بنجاح", true);
+                    const msg = isChecked ? "تم تفعيل المجموعة بنجاح" : "تم إغلاق المجموعة بنجاح";
+                    SweetAlertHelper.showAdminToast(msg, "success");
                 } else {
                     checkbox.prop("checked", !isChecked);
-                    SweetAlertHelper.error("حدث خطأ أثناء تغيير الحالة");
+                    const msg = response.message || "حدث خطأ أثناء تغيير الحالة";
+                    SweetAlertHelper.showAdminToast(msg, "error");
                 }
             },
             error: function () {
                 checkbox.prop("checked", !isChecked);
-                SweetAlertHelper.error("حدث خطأ في الاتصال بالخادم");
+                SweetAlertHelper.showAdminToast("حدث خطأ في الاتصال بالخادم", "error");
             },
             complete: function () {
                 checkbox.prop("disabled", false);

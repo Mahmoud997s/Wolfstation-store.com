@@ -7,6 +7,17 @@
     }
 })();
 
+// ✅ AJAX Global Setup for consistency & CSRF
+if (window.jQuery) {
+    $.ajaxSetup({
+        headers: {
+            'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content'),
+            'X-Requested-With': 'XMLHttpRequest',
+            'Accept': 'application/json'
+        }
+    });
+}
+
 class SweetAlertHelper {
     static async ensureLoaded() {
         if (!window.Swal) {
@@ -39,6 +50,57 @@ class SweetAlertHelper {
             html: message,
             confirmButtonText: "موافق",
         });
+    }
+
+    // ✅ Centered Premium Toast for Admin Toggles
+    static async showAdminToast(message, type = 'success') {
+        await this.ensureLoaded();
+        const icon = type === 'success' ? 'fa-check-circle' : 'fa-exclamation-circle';
+        const color = type === 'success' ? '#D4AF37' : '#e53e3e';
+        
+        const popup = document.createElement('div');
+        Object.assign(popup.style, {
+            position: 'fixed',
+            top: '50%',
+            left: '50%',
+            transform: 'translate(-50%, -50%) scale(0.9)',
+            padding: '20px 40px',
+            background: 'rgba(20, 20, 20, 0.9)',
+            backdropFilter: 'blur(10px)',
+            border: `1px solid ${color}4d`, // 30% opacity
+            borderRadius: '12px',
+            boxShadow: `0 8px 32px rgba(0,0,0,0.5), 0 0 15px ${color}1a`,
+            zIndex: '100000',
+            textAlign: 'center',
+            color: '#fff',
+            fontFamily: 'Tajawal, sans-serif',
+            opacity: '0',
+            transition: 'all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275)',
+            direction: 'rtl',
+            pointerEvents: 'none'
+        });
+
+        popup.innerHTML = `
+            <div style="margin-bottom: 10px;">
+                <i class="fas ${icon}" style="color: ${color}; font-size: 32px; text-shadow: 0 0 10px ${color}4d;"></i>
+            </div>
+            <div style="font-size: 16px; font-weight: 600;">${message}</div>
+        `;
+
+        document.body.appendChild(popup);
+
+        // Animation in
+        setTimeout(() => {
+            popup.style.opacity = '1';
+            popup.style.transform = 'translate(-50%, -50%) scale(1)';
+        }, 10);
+
+        // Animation out & cleanup
+        setTimeout(() => {
+            popup.style.opacity = '0';
+            popup.style.transform = 'translate(-50%, -40%) scale(0.9)';
+            setTimeout(() => popup.remove(), 400);
+        }, 2000);
     }
 
     static async confirm(message, callback) {

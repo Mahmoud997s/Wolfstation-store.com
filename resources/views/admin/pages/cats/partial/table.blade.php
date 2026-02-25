@@ -33,13 +33,10 @@
                 </a>
             </td>
             <td class="text-center">
-                @if ($cat->is_active)
-                    <span class="badge bg-success status-badge" style="cursor: pointer;" data-id="{{ $cat->cat_id }}"
-                        data-status="1">نشط</span>
-                @else
-                    <span class="badge bg-secondary status-badge" style="cursor: pointer;"
-                        data-id="{{ $cat->cat_id }}" data-status="0">غير نشط</span>
-                @endif
+                <label class="salla-switch" title="حالة القسم">
+                    <input class="status-toggle" type="checkbox" data-id="{{ $cat->cat_id }}" {{ $cat->is_active ? 'checked' : '' }}>
+                    <span class="salla-slider"></span>
+                </label>
             </td>
             <td>
                 <div class="d-flex gap-2 justify-content-center">

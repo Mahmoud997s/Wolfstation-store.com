@@ -17,9 +17,9 @@
                 <span class="badge bg-info">{{ $typeLabels[$postOption->type] ?? $postOption->type }}</span>
             </td>
             <td class="text-center" style="vertical-align: middle;">
-                <label class="glass-switch" title="حالة الخيار">
+                <label class="salla-switch" title="حالة الخيار">
                     <input class="status-toggle" type="checkbox" data-id="{{ $postOption->id }}" {{ $postOption->is_active ? 'checked' : '' }}>
-                    <span class="glass-slider"></span>
+                    <span class="salla-slider"></span>
                 </label>
             </td>
             <td class="text-center">

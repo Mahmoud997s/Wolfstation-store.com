@@ -101,17 +101,10 @@
                                     </span>
                                 </td>
                                 <td>
-                                    @if ($postOption->is_active)
-                                        <span class="badge salla-status-badge active status-badge" style="cursor: pointer;"
-                                            data-id="{{ $postOption->id }}" data-status="1">
-                                            <i class="fas fa-check-circle me-1"></i> نشط
-                                        </span>
-                                    @else
-                                        <span class="badge salla-status-badge inactive status-badge" style="cursor: pointer;"
-                                            data-id="{{ $postOption->id }}" data-status="0">
-                                            <i class="fas fa-times-circle me-1"></i> غير نشط
-                                        </span>
-                                    @endif
+                                    <label class="salla-switch" title="حالة الخيار">
+                                        <input class="status-toggle" type="checkbox" data-id="{{ $postOption->id }}" {{ $postOption->is_active ? 'checked' : '' }}>
+                                        <span class="salla-slider"></span>
+                                    </label>
                                 </td>
                                 <td>
                                     <div class="d-flex gap-2 justify-content-center">
