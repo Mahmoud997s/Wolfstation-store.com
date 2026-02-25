@@ -180,11 +180,6 @@
                     </div>
                 </div>
 
-                {{-- Home Icon --}}
-                <a href="{{ route('index') }}" class="nav-icon-btn position-relative text-decoration-none mobile-hide-icon" title="{{ __('main.home') ?? 'الرئيسية' }}">
-                    <i class="fa-solid fa-house"></i>
-                </a>
-
                 {{-- Search --}}
                 <div class="search-container">
                     <button class="nav-icon-btn" id="searchToggleBtn" type="button">
@@ -252,18 +247,25 @@
                 @endauth
 
                 @guest
-                   {{-- Guest Layout: Login Link + Search/Cart if needed --}}
+                   {{-- Guest Layout: Cart + Login Interface --}}
                    <a href="{{ route('cart.index') }}" class="nav-icon-btn position-relative text-decoration-none">
                         <i class="fa-solid fa-cart-shopping"></i>
                         @if($cart_count > 0)
                             <span class="cart-badge">{{ $cart_count }}</span>
                         @endif
                     </a>
+                    
+                    {{-- Login --}}
                     <a href="{{ route('user.login') }}" class="nav-icon-btn text-decoration-none mobile-hide-icon"
                         title="{{ __('main.login') }}">
                         <i class="fa-solid fa-arrow-right-to-bracket"></i>
                     </a>
                 @endguest
+
+                {{-- Home Icon --}}
+                <a href="{{ route('index') }}" class="nav-icon-btn position-relative text-decoration-none mobile-hide-icon" title="{{ __('main.home') ?? 'الرئيسية' }}">
+                    <i class="fa-solid fa-house"></i>
+                </a>
 
                 {{-- Mobile Menu Toggle REMOVED (Replaced by Universal Hamburger in Zone 1) --}}
             </div>
