@@ -101,17 +101,14 @@ Admin Top Navbar Styles
     border-radius: 50px !important;
     box-shadow: 0 15px 35px rgba(0, 0, 0, 0.6) !important;
     z-index: 1040;
-    padding-top: 35px !important; 
-    padding-bottom: 20px !important;
-    margin-top: 48px !important; /* Explicit 48px offset */
     margin-bottom: 80px !important;
     width: 92% !important;
     max-width: 1100px !important; /* Compact width */
     margin-left: auto !important;
     margin-right: auto !important;
-    top: 48px !important; /* Sticky offset */
     transition: all 0.3s ease;
 }
+
 
 .admin-top-navbar .nav-link {
     color: #e0e0e0 !important;
