@@ -12,7 +12,25 @@ jobs:
       - name: Checkout Code
         uses: actions/checkout@v3
 
-      - name: "Probe 1 - Path Root"
+      - name: Deploy Laravel Core
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.4
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME_CORE }}
+          password: ${{ secrets.FTP_PASSWORD_CORE }}
+          local-dir: ./
+          server-dir: ./
+          state-name: .ftp-deploy-sync-state-v6.json
+          exclude: |
+            **/public/**
+            **/.git*
+            **/.git*/**
+            **/node_modules/**
+            **/vendor/**
+            .env
+            .github/**
+
+      - name: Deploy Public HTML
         uses: SamKirkland/FTP-Deploy-Action@v4.3.4
         with:
           server: ${{ secrets.FTP_SERVER }}
@@ -20,33 +38,8 @@ jobs:
           password: ${{ secrets.FTP_PASSWORD }}
           local-dir: ./public/
           server-dir: ./
-          state-name: .ftp-probe-v1.json
+          state-name: .ftp-deploy-sync-state-public-v6.json
           exclude: |
-            **
-            !path_v1.txt
-
-      - name: "Probe 2 - Path public_html"
-        uses: SamKirkland/FTP-Deploy-Action@v4.3.4
-        with:
-          server: ${{ secrets.FTP_SERVER }}
-          username: ${{ secrets.FTP_USERNAME }}
-          password: ${{ secrets.FTP_PASSWORD }}
-          local-dir: ./public/
-          server-dir: public_html/
-          state-name: .ftp-probe-v2.json
-          exclude: |
-            **
-            !path_v2.txt
-
-      - name: "Probe 3 - Path Domain-specific"
-        uses: SamKirkland/FTP-Deploy-Action@v4.3.4
-        with:
-          server: ${{ secrets.FTP_SERVER }}
-          username: ${{ secrets.FTP_USERNAME }}
-          password: ${{ secrets.FTP_PASSWORD }}
-          local-dir: ./public/
-          server-dir: domains/wolfstation-store.com/public_html/
-          state-name: .ftp-probe-v3.json
-          exclude: |
-            **
-            !path_v3.txt
+            **/.git*
+            **/.git*/**
+            .github/**
