@@ -285,28 +285,52 @@ class AdminPostsController extends Controller
 
     public function changeStatus(Request $request, $id)
     {
-        $post = Post::where('post_id', $id)->first();
-        if ($post) {
-            $post->is_active = !$post->is_active;
+        try {
+            $post = Post::where('post_id', $id)->firstOrFail();
+            $request->validate(['status' => 'required|in:0,1']);
+            
+            $post->is_active = (bool) $request->status;
             $post->save();
+
             if ($request->ajax()) {
-                return response()->json(['success' => true, 'is_active' => $post->is_active]);
+                return response()->json([
+                    'success' => true, 
+                    'is_active' => $post->is_active,
+                    'message' => 'تم تغيير حالة المنتج بنجاح'
+                ]);
             }
+            return back();
+        } catch (\Exception $e) {
+            if ($request->ajax()) {
+                return response()->json(['success' => false, 'message' => 'حدث خطأ']);
+            }
+            return back();
         }
-        return back();
     }
 
     public function changeBestSeller(Request $request, $id)
     {
-        $post = Post::where('post_id', $id)->first();
-        if ($post) {
-            $post->is_best_seller = !$post->is_best_seller;
+        try {
+            $post = Post::where('post_id', $id)->firstOrFail();
+            $request->validate(['status' => 'required|in:0,1']);
+            
+            $post->is_best_seller = (bool) $request->status;
             $post->save();
+
             if ($request->ajax()) {
-                return response()->json(['success' => true, 'is_best_seller' => $post->is_best_seller]);
+                return response()->json([
+                    'success' => true, 
+                    'is_best_seller' => $post->is_best_seller,
+                    'message' => 'تم تحديث حالة الأكثر مبيعاً'
+                ]);
             }
+            return back();
+        } catch (\Exception $e) {
+            if ($request->ajax()) {
+                return response()->json(['success' => false, 'message' => 'حدث خطأ']);
+            }
+            return back();
         }
-        return back();
     }
 
     public function deleteMultiple(Request $request)

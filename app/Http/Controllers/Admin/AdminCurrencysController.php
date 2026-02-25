@@ -124,15 +124,27 @@ class AdminCurrencysController extends Controller {
     }
 
     public function changeStatus(Request $request, $id) {
-        $currency = Currency::where('currencie_id', $id)->first();
-        if ($currency) {
-            $currency->is_active = !$currency->is_active;
+        try {
+            $currency = Currency::findOrFail($id);
+            $request->validate(['status' => 'required|in:0,1']);
+            
+            $currency->is_active = (bool) $request->status;
             $currency->save();
+
             if ($request->ajax()) {
-                return response()->json(['success' => true, 'is_active' => $currency->is_active]);
+                return response()->json([
+                    'success' => true, 
+                    'is_active' => $currency->is_active,
+                    'message' => 'تم تغيير حالة العملة بنجاح'
+                ]);
             }
+            return back();
+        } catch (\Exception $e) {
+            if ($request->ajax()) {
+                return response()->json(['success' => false, 'message' => 'حدث خطأ']);
+            }
+            return back();
         }
-        return back();
     }
 
     public function deleteMultiple(Request $request) {

@@ -110,6 +110,7 @@
         </div>
     </div>
 
+@section('scripts')
     <script src="{{ asset('js/shared/search.js') }}"></script>
     <script src="{{ asset('js/shared/checkAll.js') }}"></script>
     <script src="{{ asset('js/shared/swal.js') }}"></script>

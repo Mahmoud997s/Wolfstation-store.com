@@ -166,15 +166,27 @@ class AdminBabsController extends Controller {
         return redirect()->route('admin.babs.index');
     }
     public function changeStatus(Request $request, $id) {
-        $bab = Bab::where('bab_id', $id)->first();
-        if ($bab) {
-            $bab->is_active = !$bab->is_active;
+        try {
+            $bab = Bab::where('bab_id', $id)->firstOrFail();
+            $request->validate(['status' => 'required|in:0,1']);
+            
+            $bab->is_active = (bool) $request->status;
             $bab->save();
+
             if ($request->ajax()) {
-                return response()->json(['success' => true, 'is_active' => $bab->is_active]);
+                return response()->json([
+                    'success' => true, 
+                    'is_active' => $bab->is_active,
+                    'message' => 'تم تغيير حالة القسم الفرعي بنجاح'
+                ]);
             }
+            return back();
+        } catch (\Exception $e) {
+            if ($request->ajax()) {
+                return response()->json(['success' => false, 'message' => 'حدث خطأ']);
+            }
+            return back();
         }
-        return back();
     }
     public function deleteMultiple(Request $request) {
         $ids = explode(',', $request->ids);

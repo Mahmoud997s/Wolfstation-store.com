@@ -199,15 +199,29 @@ class AdminCatsController extends Controller {
     }
 
     public function changeStatus(Request $request, $id) {
-        $cat = Cat::where('cat_id', $id)->first();
-        if ($cat) {
-            $cat->is_active = !$cat->is_active;
-            $cat->save();
+        try {
+            $cat = Cat::where('cat_id', $id)->firstOrFail();
+            $request->validate([
+                'status' => 'required|in:0,1'
+            ]);
+            
+            $cat->is_active = (bool) $request->status;
+            $babSaved = $cat->save();
+
             if ($request->ajax()) {
-                return response()->json(['success' => true, 'is_active' => $cat->is_active]);
+                return response()->json([
+                    'success' => true, 
+                    'is_active' => $cat->is_active,
+                    'message' => 'تم تغيير حالة القسم بنجاح'
+                ]);
             }
+            return back()->with('success', 'تم تغيير الحالة بنجاح');
+        } catch (\Exception $e) {
+            if ($request->ajax()) {
+                return response()->json(['success' => false, 'message' => 'حدث خطأ أثناء تغيير الحالة']);
+            }
+            return back()->with('error', 'حدث خطأ');
         }
-        return back();
     }
 
     public function deleteMultiple(Request $request) {

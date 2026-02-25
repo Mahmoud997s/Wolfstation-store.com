@@ -71,20 +71,27 @@ class AdminLanguagesController extends Controller {
             ->with('success', 'تم تحديث اللغة بنجاح');
     }
     public function changeStatus(Request $request, $id) {
-        $language = Language::findOrFail($id);
-        $request->validate([
-            'status' => 'required|in:0,1'
-        ]);
-        $newStatus = $request->status;
-        $language->is_active = $newStatus;
-        $language->save();
+        try {
+            $lang = Language::findOrFail($id);
+            $request->validate(['status' => 'required|in:0,1']);
+            
+            $lang->is_active = (bool) $request->status;
+            $lang->save();
 
-        $statusText = $newStatus == 1 ? 'نشط' : 'غير نشط';
-        return response()->json([
-            'success' => true,
-            'message' => "تم تغيير حالة اللغة إلى '{$statusText}' بنجاح",
-            'is_active' => $newStatus
-        ]);
+            if ($request->ajax()) {
+                return response()->json([
+                    'success' => true, 
+                    'is_active' => $lang->is_active,
+                    'message' => 'تم تغيير حالة اللغة بنجاح'
+                ]);
+            }
+            return back();
+        } catch (\Exception $e) {
+            if ($request->ajax()) {
+                return response()->json(['success' => false, 'message' => 'حدث خطأ']);
+            }
+            return back();
+        }
     }
     public function destroy($id) {
         Language::destroy($id);

@@ -6,36 +6,36 @@ $(document).ready(function () {
         const checkbox = $(this);
         const id = checkbox.data("id");
         const isChecked = checkbox.prop("checked");
-        const newStatus = isChecked ? 1 : 0;
+        const statusValue = isChecked ? 1 : 0;
 
-        // إيقاف السويتش مؤقتاً لمنع النقر المتعدد
+        // إيقاف السويتش مؤقتاً لمنع النقر المتكرر
         checkbox.prop("disabled", true);
 
-        // إرسال طلب AJAX
         $.ajax({
             url: `/admin/bannars/${id}/change-status`,
             type: "POST",
             data: {
                 _token: csrfToken,
-                status: newStatus,
+                status: statusValue
             },
             success: function (response) {
                 if (response.success) {
-                    SweetAlertHelper.success(response.message, true);
+                    SweetAlertHelper.success(response.message || "تم تغيير حالة البانر بنجاح", true);
                 } else {
-                    // إرجاع الحالة الأصلية لو فشل
+                    // إرجاع السويتش لحالته الأصلية في حالة فشل السيرفر
                     checkbox.prop("checked", !isChecked);
                     SweetAlertHelper.error(response.message || "حدث خطأ أثناء تغيير الحالة");
                 }
             },
             error: function () {
-                // إرجاع الحالة الأصلية لو حصل خطأ في الاتصال
+                // إرجاع السويتش لحالته الأصلية في حالة خطأ الاتصال
                 checkbox.prop("checked", !isChecked);
                 SweetAlertHelper.error("حدث خطأ في الاتصال بالخادم");
             },
             complete: function () {
+                // إعادة تفعيل السويتش
                 checkbox.prop("disabled", false);
-            },
+            }
         });
     });
 });

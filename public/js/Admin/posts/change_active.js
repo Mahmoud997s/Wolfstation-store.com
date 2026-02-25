@@ -6,10 +6,12 @@ $(document).ready(function () {
         const checkbox = $(this);
         const id = checkbox.data("id");
         const isChecked = checkbox.prop("checked");
-        const isStatus = checkbox.hasClass("status-toggle");
+        const statusValue = isChecked ? 1 : 0;
         
-        // اختيار الرابط بناءً على نوع التوجيل
-        const url = isStatus ? `/admin/posts/${id}/change-status` : `/admin/posts/${id}/change-best-seller`;
+        const isStatusToggle = checkbox.hasClass("status-toggle");
+        const url = isStatusToggle 
+            ? `/admin/posts/${id}/change-status` 
+            : `/admin/posts/${id}/change-best-seller`;
 
         // إيقاف السويتش مؤقتاً
         checkbox.prop("disabled", true);
@@ -19,14 +21,14 @@ $(document).ready(function () {
             type: "POST",
             data: {
                 _token: csrfToken,
-                status: isChecked ? 1 : 0
+                status: statusValue
             },
             success: function (response) {
                 if (response.success) {
-                    SweetAlertHelper.success(response.message || "تمت العملية بنجاح", true);
+                    SweetAlertHelper.success(response.message || "تم التحديث بنجاح", true);
                 } else {
                     checkbox.prop("checked", !isChecked);
-                    SweetAlertHelper.error(response.message || "حدث خطأ");
+                    SweetAlertHelper.error("حدث خطأ أثناء التحديث");
                 }
             },
             error: function () {

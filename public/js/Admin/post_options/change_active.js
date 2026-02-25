@@ -7,6 +7,7 @@ $(document).ready(function () {
         const checkbox = $(this);
         const id = checkbox.data("id");
         const isChecked = checkbox.prop("checked");
+        const statusValue = isChecked ? 1 : 0;
 
         if (!postId) {
             SweetAlertHelper.error("خطأ في البيانات: لم يتم العثور على المنتج");
@@ -22,13 +23,14 @@ $(document).ready(function () {
             type: "POST",
             data: {
                 _token: csrfToken,
+                status: statusValue
             },
             success: function (response) {
                 if (response.success) {
-                    SweetAlertHelper.success("تم تغيير الحالة بنجاح", true);
+                    SweetAlertHelper.success("تم تغيير حالة الخيار بنجاح", true);
                 } else {
                     checkbox.prop("checked", !isChecked);
-                    SweetAlertHelper.error(response.message || "حدث خطأ أثناء تغيير الحالة");
+                    SweetAlertHelper.error("حدث خطأ أثناء تغيير الحالة");
                 }
             },
             error: function () {

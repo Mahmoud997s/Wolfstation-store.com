@@ -60,18 +60,27 @@ class AdminPostPriceFilterController extends Controller {
     }
 
     public function changeStatus(Request $request, $post_id, $id) {
-        $price = Price::where('price_id', $id)->where('post_id', $post_id)->first();
-
-        if ($price) {
-            $price->is_active = !$price->is_active;
+        try {
+            $price = Price::findOrFail($id);
+            $request->validate(['status' => 'required|in:0,1']);
+            
+            $price->is_active = (bool) $request->status;
             $price->save();
 
             if ($request->ajax()) {
-                return response()->json(['success' => true, 'is_active' => $price->is_active]);
+                return response()->json([
+                    'success' => true, 
+                    'is_active' => $price->is_active,
+                    'message' => 'تم تغيير حالة السعر بنجاح'
+                ]);
             }
+            return back();
+        } catch (\Exception $e) {
+            if ($request->ajax()) {
+                return response()->json(['success' => false, 'message' => 'حدث خطأ']);
+            }
+            return back();
         }
-
-        return back();
     }
 
     public function destroy($post_id, $id, Request $request) {

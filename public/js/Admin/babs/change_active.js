@@ -5,6 +5,7 @@ $(document).ready(function () {
         const checkbox = $(this);
         const id = checkbox.data("id");
         const isChecked = checkbox.prop("checked");
+        const statusValue = isChecked ? 1 : 0;
 
         // إيقاف السويتش مؤقتاً
         checkbox.prop("disabled", true);
@@ -14,13 +15,14 @@ $(document).ready(function () {
             type: "POST",
             data: {
                 _token: csrfToken,
+                status: statusValue
             },
             success: function (response) {
                 if (response.success) {
-                    SweetAlertHelper.success("تمت العملية بنجاح", true);
+                    SweetAlertHelper.success("تم تغيير حالة القسم الفرعي بنجاح", true);
                 } else {
                     checkbox.prop("checked", !isChecked);
-                    SweetAlertHelper.error(response.message || "حدث خطأ أثناء تغيير الحالة");
+                    SweetAlertHelper.error("حدث خطأ أثناء تغيير الحالة");
                 }
             },
             error: function () {

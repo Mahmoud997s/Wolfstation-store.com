@@ -134,15 +134,27 @@ class AdminCollectionsController extends Controller {
     }
 
     public function changeStatus(Request $request, $id) {
-        $collection = Collection::where('collection_id', $id)->first();
-        if ($collection) {
-            $collection->is_active = !$collection->is_active;
+        try {
+            $collection = Collection::where('collection_id', $id)->firstOrFail();
+            $request->validate(['status' => 'required|in:0,1']);
+            
+            $collection->is_active = (bool) $request->status;
             $collection->save();
+
             if ($request->ajax()) {
-                return response()->json(['success' => true, 'is_active' => $collection->is_active]);
+                return response()->json([
+                    'success' => true, 
+                    'is_active' => $collection->is_active,
+                    'message' => 'تم تغيير حالة المجموعة بنجاح'
+                ]);
             }
+            return back();
+        } catch (\Exception $e) {
+            if ($request->ajax()) {
+                return response()->json(['success' => false, 'message' => 'حدث خطأ']);
+            }
+            return back();
         }
-        return back();
     }
 
     public function deleteMultiple(Request $request) {

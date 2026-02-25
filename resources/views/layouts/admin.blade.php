@@ -19,7 +19,6 @@
     <link rel="stylesheet" href="{{ url('admincss/css/admin-components.css') }}">
     <link rel="stylesheet" href="{{ url('admincss/css/admin-phase-x.css') }}">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
-    <script src="{{ url('admincss/ajax/jquery.min.js') }}"></script>
     <meta name="csrf-token" content="{{ csrf_token() }}">
     @yield('head')
 </head>
@@ -33,11 +32,13 @@
         @yield('app')
     </div>
 
-    <script src="{{ url('admincss/js/2.JS') }}"></script>
-    <script src="{{ url('admincss/vendor/jquery/dist/jquery.min.js') }}"></script>
+    <!-- JQuery First -->
+    <script src="{{ url('admincss/ajax/jquery.min.js') }}"></script>
+    <script src="{{ url('admincss/js/bootstrap.bundle.min.js') }}"></script>
+    
+    <!-- Vendor & Core Scripts -->
     <script src="{{ url('admincss/assets/js/main.js') }}"></script>
     <script src="{{ url('admincss/js/all.min.js') }}"></script>
-    <script src="{{ url('admincss/js/bootstrap.bundle.min.js') }}"></script>
     <script src="{{ url('admincss/js/main.js') }}"></script>
     <script src="{{ url('admincss/js/datatables-simple-demo.js') }}"></script>
 

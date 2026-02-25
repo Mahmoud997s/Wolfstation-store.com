@@ -26,13 +26,14 @@ $(document).ready(function () {
             type: "POST",
             data: {
                 _token: csrfToken,
+                status: statusValue
             },
             success: function (response) {
                 if (response.success) {
-                    SweetAlertHelper.success("تم تغيير الحالة بنجاح", true);
+                    SweetAlertHelper.success("تم تغيير حالة السعر بنجاح", true);
                 } else {
                     checkbox.prop("checked", !isChecked);
-                    SweetAlertHelper.error(response.message || "حدث خطأ أثناء تغيير الحالة");
+                    SweetAlertHelper.error("حدث خطأ أثناء تغيير الحالة");
                 }
             },
             error: function () {

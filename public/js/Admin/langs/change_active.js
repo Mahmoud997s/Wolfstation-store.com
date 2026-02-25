@@ -7,22 +7,22 @@ $(document).ready(function () {
         const checkbox = $(this);
         const id = checkbox.data("id");
         const isChecked = checkbox.prop("checked");
-        const newStatus = isChecked ? 1 : 0;
+        const statusValue = isChecked ? 1 : 0;
 
         // إيقاف السويتش مؤقتاً
         checkbox.prop("disabled", true);
 
         // إرسال طلب AJAX
         $.ajax({
-            url: `/admin/languages/${id}/change-status`,
+            url: `/admin/langs/${id}/change-status`,
             type: "POST",
             data: {
                 _token: csrfToken,
-                status: newStatus,
+                status: statusValue,
             },
             success: function (response) {
                 if (response.success) {
-                    SweetAlertHelper.success(response.message, true);
+                    SweetAlertHelper.success(response.message || "تم تغيير حالة اللغة بنجاح", true);
                 } else {
                     checkbox.prop("checked", !isChecked);
                     SweetAlertHelper.error(response.message || "حدث خطأ أثناء تغيير الحالة");
