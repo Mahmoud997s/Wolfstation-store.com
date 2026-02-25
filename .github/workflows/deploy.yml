@@ -20,7 +20,7 @@ jobs:
           password: ${{ secrets.FTP_PASSWORD_CORE }}
           local-dir: ./
           server-dir: ./
-          state-name: .ftp-deploy-sync-state-v3.json
+          state-name: .ftp-deploy-sync-state-v4.json
           exclude: |
             **/public/**
             **/.git*
@@ -37,8 +37,8 @@ jobs:
           username: ${{ secrets.FTP_USERNAME }}
           password: ${{ secrets.FTP_PASSWORD }}
           local-dir: ./public/
-          server-dir: ./
-          state-name: .ftp-deploy-sync-state-public-v3.json
+          server-dir: public_html/
+          state-name: .ftp-deploy-sync-state-public-v4.json
           exclude: |
             **/.git*
             **/.git*/**
