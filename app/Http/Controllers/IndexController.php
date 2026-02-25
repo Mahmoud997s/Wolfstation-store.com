@@ -41,136 +41,30 @@ class IndexController extends Controller
 {
     public function deleteUnusedcat()
     {
-
-        // المسار الذي يحتوي على صور القطط
-        $imagePath = imgs_path('cats');
-
-        // التأكد من أن المجلد يحتوي على صور
-        if (!File::exists($imagePath)) {
-            return redirect()->back()->with('error', 'المجلد غير موجود.');
-        }
-
-        // الحصول على جميع الصور في المجلد
-        $allImages = File::allFiles($imagePath);
-
-        // الحصول على أسماء الصور المستخدمة في قاعدة البيانات
-        $usedImages = Cat::whereNotNull('img')->pluck('img')->toArray();
-
-        // التحرك عبر جميع الصور في المجلد
-        foreach ($allImages as $image) {
-            // اسم الصورة
-            $imageName = $image->getFilename();
-
-            // التحقق مما إذا كانت الصورة غير موجودة في قاعدة البيانات
-            if (!in_array($imageName, $usedImages)) {
-                // حذف الصورة الغير مستخدمة
-                File::delete($image->getPathname());
-            }
-        }
-
-        return redirect()->back()->with('success', 'تم حذف الصور غير المستخدمة بنجاح.');
+        // تم تعطيل هذه الدالة مؤقتاً لتجنب إرهاق السيرفر (DoS hazard).
+        // يجب إعادة بناء هذه الميزة باستخدام Job & Queue.
+        return redirect()->back()->with('warning', 'تم إيقاف ميزة الحذف الجماعي للصور مؤقتاً لأسباب تتعلق بأداء النظام.');
     }
     public function deleteUnusedpost()
     {
-
-        // المسار الذي يحتوي على صور القطط
-        $imagePath = imgs_path('posts');
-
-        // التأكد من أن المجلد يحتوي على صور
-        if (!File::exists($imagePath)) {
-            return redirect()->back()->with('error', 'المجلد غير موجود.');
-        }
-
-        // الحصول على جميع الصور في المجلد
-        $allImages = File::allFiles($imagePath);
-
-        // الحصول على أسماء الصور المستخدمة في قاعدة البيانات
-        $usedImages = Post::whereNotNull('img')->pluck('img')->toArray();
-
-        // التحرك عبر جميع الصور في المجلد
-        foreach ($allImages as $image) {
-            // اسم الصورة
-            $imageName = $image->getFilename();
-
-            // التحقق مما إذا كانت الصورة غير موجودة في قاعدة البيانات
-            if (!in_array($imageName, $usedImages)) {
-                // حذف الصورة الغير مستخدمة
-                File::delete($image->getPathname());
-            }
-        }
-
-        return redirect()->back()->with('success', 'تم حذف الصور غير المستخدمة بنجاح.');
+        // تم تعطيل هذه الدالة مؤقتاً لتجنب إرهاق السيرفر (DoS hazard).
+        return redirect()->back()->with('warning', 'تم إيقاف ميزة الحذف الجماعي للصور مؤقتاً لأسباب تتعلق بأداء النظام.');
     }
     public function deleteUnusedbab()
     {
-
-        // المسار الذي يحتوي على صور القطط
-        $imagePath = imgs_path('babs');
-
-        // التأكد من أن المجلد يحتوي على صور
-        if (!File::exists($imagePath)) {
-            return redirect()->back()->with('error', 'المجلد غير موجود.');
-        }
-
-        // الحصول على جميع الصور في المجلد
-        $allImages = File::allFiles($imagePath);
-
-        // الحصول على أسماء الصور المستخدمة في قاعدة البيانات
-        $usedImages = Bab::whereNotNull('img')->pluck('img')->toArray();
-
-        // التحرك عبر جميع الصور في المجلد
-        foreach ($allImages as $image) {
-            // اسم الصورة
-            $imageName = $image->getFilename();
-
-            // التحقق مما إذا كانت الصورة غير موجودة في قاعدة البيانات
-            if (!in_array($imageName, $usedImages)) {
-                // حذف الصورة الغير مستخدمة
-                File::delete($image->getPathname());
-            }
-        }
-
-        return redirect()->back()->with('success', 'تم حذف الصور غير المستخدمة بنجاح.');
+        // تم تعطيل هذه الدالة مؤقتاً لتجنب إرهاق السيرفر (DoS hazard).
+        return redirect()->back()->with('warning', 'تم إيقاف ميزة الحذف الجماعي للصور مؤقتاً لأسباب تتعلق بأداء النظام.');
     }
     public function deleteUnusedblog()
     {
-
-        // المسار الذي يحتوي على صور القطط
-        $imagePath = imgs_path('blogseos');
-
-        // التأكد من أن المجلد يحتوي على صور
-        if (!File::exists($imagePath)) {
-            return redirect()->back()->with('error', 'المجلد غير موجود.');
-        }
-
-        // الحصول على جميع الصور في المجلد
-        $allImages = File::allFiles($imagePath);
-
-        // الحصول على أسماء الصور المستخدمة في قاعدة البيانات
-        $usedImages = Blogseo::whereNotNull('img')->pluck('img')->toArray();
-
-        // التحرك عبر جميع الصور في المجلد
-        foreach ($allImages as $image) {
-            // اسم الصورة
-            $imageName = $image->getFilename();
-
-            // التحقق مما إذا كانت الصورة غير موجودة في قاعدة البيانات
-            if (!in_array($imageName, $usedImages)) {
-                // حذف الصورة الغير مستخدمة
-                File::delete($image->getPathname());
-            }
-        }
-
-        return redirect()->back()->with('success', 'تم حذف الصور غير المستخدمة بنجاح.');
+        // تم تعطيل هذه الدالة مؤقتاً لتجنب إرهاق السيرفر (DoS hazard).
+        return redirect()->back()->with('warning', 'تم إيقاف ميزة الحذف الجماعي للصور مؤقتاً لأسباب تتعلق بأداء النظام.');
     }
 
     public function toto()
     {
-        $this->deleteUnusedcat();
-        $this->deleteUnusedpost();
-        $this->deleteUnusedblog();
-        $this->deleteUnusedbab();
-        return redirect()->back();
+        // تم تعطيل هذا المسار مؤقتاً (يتسبب بتوقف الخادم)
+        return redirect()->back()->with('warning', 'This bulk action is temporarily disabled.');
     }
     public function change_setting_home(Request $request)
     {
@@ -518,184 +412,21 @@ class IndexController extends Controller
     }
     public function about()
     {
-        if (session('body_css')) {
-        } else {
+        if (!session('body_css')) {
             session()->put('body_css', 'dark_mode');
             session()->put('moon_icon', url('homecss/img/moon.png'));
         }
-        if (session('home_page')) {
-            $langauges = Language::where('id', session('language_id'))->orderByDesc('id')->get();
-            $currencys = Currency::where('is_active', 1)->orderByDesc('updated_at')->get();
-            $homes = Home::where('language_id', session('language_id'))->orderByDesc('updated_at')->get();
-            $home_id = Home::where('language_id', session('language_id'))->first();
-            $all_langauges = Language::orderByDesc('id')->get();
-            $all_currencys = Currency::where('is_active', 1)->orderByDesc('is_active')->get();
-
-            $all_cats = Cat::where('is_active', 1)->where('home_id', $home_id->home_id)->orderByDesc('updated_at')->get();
-            $all_babs = Bab::where('is_active', 1)->orderByDesc('is_active')->get();
-            $all_brands = Brand::where('instok', 1)->orderByDesc('updated_at')->get();
-            $all_posts = Post::where('is_active', 1)->orderByDesc('is_active')->get();
-            $user_id = 0;
-            if (session('user_login') == '1') {
-                $user_id = session('user_id');
-            } elseif (session('user_login') == '0') {
-                $session_id = Session::getId();
-                $user_id = $session_id;
-            }
-            $users = User::get();
-            $carts = Cart::where('user_id', $user_id)->get();
-            $favs = Like::where('user_id', $user_id)->get();
-            $coments = Coment::where('shoo', 1)->get();
-            $all_offars = Offar::where('instok', 1)->orderByDesc('updated_at')->get();
-            $collections = Collection::where('is_active', 1)->orderByDesc('is_active')->get();
-            $collection_cons = Collection_con::where('instok', 1)->orderByDesc('updated_at')->get();
-            $lang_file = session('ramz');
-        } else {
-            session()->put('language_id', 1);
-            session()->put('ramz', 'Ar');
-            $currency = Currency::where('currencie_id', 1)->first();
-            session()->put('currencie_id', $currency->currencie_id);
-            session()->put('currencie_name', $currency->name);
-            session()->put('currencie_cost', $currency->cost);
-            session()->put('currencie_logo', $currency->logo);
-            $langauges = Language::where('id', session('language_id'))->orderByDesc('id')->get();
-            $currencys = Currency::where('is_active', 1)->orderByDesc('is_active')->get();
-            $homes = Home::where('language_id', session('language_id'))->orderByDesc('updated_at')->get();
-            $home_id = Home::where('language_id', session('language_id'))->first();
-            $all_langauges = Language::orderByDesc('id')->get();
-            $all_currencys = Currency::where('is_active', 1)->orderByDesc('is_active')->get();
-
-            $all_cats = Cat::where('is_active', 1)->where('home_id', $home_id->home_id)->orderByDesc('updated_at')->get();
-            $all_babs = Bab::where('is_active', 1)->orderByDesc('is_active')->get();
-            $all_brands = Brand::where('instok', 1)->orderByDesc('updated_at')->get();
-            $all_posts = Post::where('is_active', 1)->orderByDesc('is_active')->get();
-            $users = User::get();
-            $user_id = 0;
-            if (session('user_login') == '1') {
-                $user_id = session('user_id');
-            } elseif (session('user_login') == '0') {
-                $session_id = Session::getId();
-                $user_id = $session_id;
-            }
-            $carts = Cart::where('user_id', $user_id)->get();
-            $favs = Like::where('user_id', $user_id)->get();
-            $coments = Coment::where('shoo', 1)->get();
-            $all_offars = Offar::where('instok', 1)->orderByDesc('updated_at')->get();
-            $collections = Collection::where('is_active', 1)->orderByDesc('is_active')->get();
-            $collection_cons = Collection_con::where('instok', 1)->orderByDesc('updated_at')->get();
-            $lang_file = session('ramz');
-        }
-        return view('home.En.about', compact(
-            'collections',
-            'collection_cons',
-            'langauges',
-            'currencys',
-            'homes',
-            'home_id',
-            'all_langauges',
-            'all_currencys',
-            'all_cats',
-            'all_babs',
-            'all_brands',
-            'all_posts',
-            'all_offars',
-            'coments',
-            'users',
-            'user_id',
-            'carts',
-            'favs'
-        ));
+        $data = $this->getStaticSharedData();
+        return view('home.En.about', $data);
     }
     public function return()
     {
-        if (session('body_css')) {
-        } else {
+        if (!session('body_css')) {
             session()->put('body_css', 'dark_mode');
             session()->put('moon_icon', url('homecss/img/moon.png'));
         }
-        if (session('home_page')) {
-            $langauges = Language::where('id', session('language_id'))->orderByDesc('id')->get();
-            $currencys = Currency::where('is_active', 1)->orderByDesc('is_active')->get();
-            $homes = Home::where('language_id', session('language_id'))->orderByDesc('updated_at')->get();
-            $home_id = Home::where('language_id', session('language_id'))->first();
-            $all_langauges = Language::orderByDesc('id')->get();
-            $all_currencys = Currency::where('is_active', 1)->orderByDesc('is_active')->get();
-
-            $all_cats = Cat::where('is_active', 1)->where('home_id', $home_id->home_id)->orderByDesc('updated_at')->get();
-            $all_babs = Bab::where('is_active', 1)->orderByDesc('is_active')->get();
-            $all_brands = Brand::where('instok', 1)->orderByDesc('updated_at')->get();
-            $all_posts = Post::where('is_active', 1)->orderByDesc('is_active')->get();
-            $user_id = 0;
-            if (session('user_login') == '1') {
-                $user_id = session('user_id');
-            } elseif (session('user_login') == '0') {
-                $session_id = Session::getId();
-                $user_id = $session_id;
-            }
-            $users = User::get();
-            $carts = Cart::where('user_id', $user_id)->get();
-            $favs = Like::where('user_id', $user_id)->get();
-            $coments = Coment::where('shoo', 1)->get();
-            $all_offars = Offar::where('instok', 1)->orderByDesc('updated_at')->get();
-            $collections = Collection::where('is_active', 1)->orderByDesc('is_active')->get();
-            $collection_cons = Collection_con::where('instok', 1)->orderByDesc('updated_at')->get();
-            $lang_file = session('ramz');
-        } else {
-            session()->put('language_id', 1);
-            session()->put('ramz', 'Ar');
-            $currency = Currency::where('currencie_id', 1)->first();
-            session()->put('currencie_id', $currency->currencie_id);
-            session()->put('currencie_name', $currency->name);
-            session()->put('currencie_cost', $currency->cost);
-            session()->put('currencie_logo', $currency->logo);
-            $langauges = Language::where('id', session('language_id'))->orderByDesc('id')->get();
-            $currencys = Currency::where('is_active', 1)->orderByDesc('is_active')->get();
-
-            $homes = Home::where('language_id', session('language_id'))->orderByDesc('updated_at')->get();
-            $home_id = Home::where('language_id', session('language_id'))->first();
-            $all_langauges = Language::orderByDesc('id')->get();
-            $all_currencys = Currency::where('is_active', 1)->orderByDesc('is_active')->get();
-
-            $all_cats = Cat::where('is_active', 1)->where('home_id', $home_id->home_id)->orderByDesc('updated_at')->get();
-            $all_babs = Bab::where('is_active', 1)->orderByDesc('is_active')->get();
-            $all_brands = Brand::where('instok', 1)->orderByDesc('updated_at')->get();
-            $all_posts = Post::where('is_active', 1)->orderByDesc('is_active')->get();
-            $users = User::get();
-            $user_id = 0;
-            if (session('user_login') == '1') {
-                $user_id = session('user_id');
-            } elseif (session('user_login') == '0') {
-                $session_id = Session::getId();
-                $user_id = $session_id;
-            }
-            $carts = Cart::where('user_id', $user_id)->get();
-            $favs = Like::where('user_id', $user_id)->get();
-            $coments = Coment::where('shoo', 1)->get();
-            $all_offars = Offar::where('instok', 1)->orderByDesc('updated_at')->get();
-            $collections = Collection::where('is_active', 1)->orderByDesc('is_active')->get();
-            $collection_cons = Collection_con::where('instok', 1)->orderByDesc('updated_at')->get();
-            $lang_file = session('ramz');
-        }
-        return view('home.En.return_policy', compact(
-            'collections',
-            'collection_cons',
-            'langauges',
-            'currencys',
-            'homes',
-            'home_id',
-            'all_langauges',
-            'all_currencys',
-            'all_cats',
-            'all_babs',
-            'all_brands',
-            'all_posts',
-            'all_offars',
-            'coments',
-            'users',
-            'user_id',
-            'carts',
-            'favs'
-        ));
+        $data = $this->getStaticSharedData();
+        return view('home.En.return_policy', $data);
     }
     public function contact_us()
     {
@@ -703,92 +434,8 @@ class IndexController extends Controller
             session()->put('body_css', 'dark_mode');
             session()->put('moon_icon', url('homecss/img/moon.png'));
         }
-        dd(session('home_page'));
-
-        if (session('home_page')) {
-            $langauges = Language::where('id', session('language_id'))->orderByDesc('id')->get();
-            $currencys = Currency::where('is_active', 1)->orderByDesc('is_active')->get();
-
-            $homes = Home::where('language_id', session('language_id'))->orderByDesc('updated_at')->get();
-            $home_id = Home::where('language_id', session('language_id'))->first();
-            $all_langauges = Language::orderByDesc('id')->get();
-            $all_currencys = Currency::where('is_active', 1)->orderByDesc('is_active')->get();
-
-            $all_cats = Cat::where('is_active', 1)->where('home_id', $home_id->home_id)->orderByDesc('updated_at')->get();
-            $all_babs = Bab::where('is_active', 1)->orderByDesc('is_active')->get();
-            $all_brands = Brand::where('instok', 1)->orderByDesc('updated_at')->get();
-            $all_posts = Post::where('is_active', 1)->orderByDesc('is_active')->get();
-            $user_id = 0;
-            if (session('user_login') == '1') {
-                $user_id = session('user_id');
-            } elseif (session('user_login') == '0') {
-                $session_id = Session::getId();
-                $user_id = $session_id;
-            }
-            $users = User::get();
-            $carts = Cart::where('user_id', $user_id)->get();
-            $favs = Like::where('user_id', $user_id)->get();
-            $coments = Coment::where('shoo', 1)->get();
-            $all_offars = Offar::where('instok', 1)->orderByDesc('updated_at')->get();
-            $collections = Collection::where('is_active', 1)->orderByDesc('is_active')->get();
-            $collection_cons = Collection_con::where('instok', 1)->orderByDesc('updated_at')->get();
-            $lang_file = session('ramz');
-        } else {
-            session()->put('language_id', 1);
-            session()->put('ramz', 'Ar');
-            $currency = Currency::where('currencie_id', 1)->first();
-            session()->put('currencie_id', $currency->currencie_id);
-            session()->put('currencie_name', $currency->name);
-            session()->put('currencie_cost', $currency->cost);
-            session()->put('currencie_logo', $currency->logo);
-            $langauges = Language::where('id', session('language_id'))->orderByDesc('id')->get();
-            $currencys = Currency::where('is_active', 1)->orderByDesc('is_active')->get();
-
-            $homes = Home::where('language_id', session('language_id'))->orderByDesc('updated_at')->get();
-            $home_id = Home::where('language_id', session('language_id'))->first();
-            $all_langauges = Language::orderByDesc('id')->get();
-            $all_currencys = Currency::where('is_active', 1)->orderByDesc('is_active')->get();
-
-            $all_cats = Cat::where('is_active', 1)->where('home_id', $home_id->home_id)->orderByDesc('updated_at')->get();
-            $all_babs = Bab::where('is_active', 1)->orderByDesc('is_active')->get();
-            $all_brands = Brand::where('instok', 1)->orderByDesc('updated_at')->get();
-            $all_posts = Post::where('is_active', 1)->orderByDesc('is_active')->get();
-            $users = User::get();
-            $carts = Cart::where('user_id', $user_id)->get();
-            $favs = Like::where('user_id', $user_id)->get();
-            $user_id = 0;
-            if (session('user_login') == '1') {
-                $user_id = session('user_id');
-            } elseif (session('user_login') == '0') {
-                $session_id = Session::getId();
-                $user_id = $session_id;
-            }
-            $coments = Coment::where('shoo', 1)->get();
-            $all_offars = Offar::where('instok', 1)->orderByDesc('updated_at')->get();
-            $collections = Collection::where('is_active', 1)->orderByDesc('is_active')->get();
-            $collection_cons = Collection_con::where('instok', 1)->orderByDesc('updated_at')->get();
-            $lang_file = session('ramz');
-        }
-        return view('home.' . $lang_file . '.contact_us', compact(
-            'collections',
-            'collection_cons',
-            'langauges',
-            'currencys',
-            'homes',
-            'home_id',
-            'all_langauges',
-            'all_currencys',
-            'all_cats',
-            'all_babs',
-            'all_brands',
-            'all_posts',
-            'all_offars',
-            'coments',
-            'users',
-            'user_id',
-            'carts',
-            'favs'
-        ));
+        $data = $this->getStaticSharedData();
+        return view('home.' . $data['lang_file'] . '.contact_us', $data);
     }
     public function group($bab_id)
     {
@@ -1442,5 +1089,51 @@ class IndexController extends Controller
             return Session::getId();
         }
         return 0;
+    }
+
+    private function getStaticSharedData()
+    {
+        if (!session('home_page')) {
+            session()->put('language_id', 1);
+            session()->put('ramz', 'Ar');
+            $currency = Currency::where('currencie_id', 1)->first();
+            if ($currency) {
+                session()->put('currencie_id', $currency->currencie_id);
+                session()->put('currencie_name', $currency->name);
+                session()->put('currencie_cost', $currency->cost);
+                session()->put('currencie_logo', $currency->logo);
+            }
+        }
+
+        $language_id = session('language_id', 1);
+        $home_id = Home::where('language_id', $language_id)->first();
+        $user_id = 0;
+        if (session('user_login') == '1') {
+            $user_id = session('user_id');
+        } elseif (session('user_login') == '0') {
+            $user_id = Session::getId();
+        }
+
+        return [
+            'langauges' => Language::where('id', $language_id)->orderByDesc('id')->get(),
+            'currencys' => Currency::where('is_active', 1)->orderByDesc('is_active')->get(),
+            'homes' => Home::where('language_id', $language_id)->orderByDesc('updated_at')->get(),
+            'home_id' => $home_id,
+            'all_langauges' => Language::orderByDesc('id')->get(),
+            'all_currencys' => Currency::where('is_active', 1)->orderByDesc('is_active')->get(),
+            'all_cats' => Cat::where('is_active', 1)->where('home_id', $home_id ? $home_id->home_id : 1)->orderByDesc('updated_at')->get(),
+            'all_babs' => Bab::where('is_active', 1)->orderByDesc('is_active')->get(),
+            'all_brands' => Brand::where('instok', 1)->orderByDesc('updated_at')->get(),
+            'all_posts' => Post::where('is_active', 1)->orderByDesc('is_active')->get(),
+            'users' => User::get(),
+            'user_id' => $user_id,
+            'carts' => Cart::where('user_id', $user_id)->get(),
+            'favs' => Like::where('user_id', $user_id)->get(),
+            'coments' => Coment::where('shoo', 1)->get(),
+            'all_offars' => Offar::where('instok', 1)->orderByDesc('updated_at')->get(),
+            'collections' => Collection::where('is_active', 1)->orderByDesc('is_active')->get(),
+            'collection_cons' => Collection_con::where('instok', 1)->orderByDesc('updated_at')->get(),
+            'lang_file' => session('ramz', 'Ar')
+        ];
     }
 }

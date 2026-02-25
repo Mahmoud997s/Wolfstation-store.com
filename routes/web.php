@@ -77,8 +77,8 @@ use App\Http\Controllers\Main\MainProductController;
 |
 */
 
-Route::match(['GET', 'POST'], '/change-language', [MainLocalizationController::class, 'setLocale'])->name('change.language');
-Route::match(['GET', 'POST'], '/change-currency', [MainLocalizationController::class, 'setCurrency'])->name('change.currency');
+Route::get('/change-language', [MainLocalizationController::class, 'setLocale'])->name('change.language');
+Route::get('/change-currency', [MainLocalizationController::class, 'setCurrency'])->name('change.currency');
 
 
 // Route::fallback([IndexController::class, 'error404']);
@@ -108,7 +108,7 @@ Route::prefix('user')->name('user.')->group(function () {
 
     // Route::resource('cart', CartController::class);
     // السماح بـ POST لنفس الـ URL لتجنب 405 لأن بعض الاستدعاءات بتستخدم POST
-    Route::match(['GET', 'POST'], 'addcartpost/{id}', [CartController::class, 'addcartpost'])->name('addcartpost');
+    Route::post('addcartpost/{id}', [CartController::class, 'addcartpost'])->name('addcartpost');
     // Route::get('view_cart/cart', [CartController::class, 'view_cart'])->name('view_cart');
 });
 Route::resource('cart', MainCartController::class);
@@ -118,7 +118,7 @@ Route::resource('fav', MainFavController::class);
 
 // Route::resource('like', LikeController::class);
 // السماح بـ POST لنفس الـ URL لتجنب 405 لأن بعض الاستدعاءات بتستخدم POST
-Route::match(['GET', 'POST'], 'addfavtpost/{id}', [LikeController::class, 'addfavtpost'])->name('addfavtpost');
+Route::post('addfavtpost/{id}', [LikeController::class, 'addfavtpost'])->name('addfavtpost');
 // Route::get('view_fav', [LikeController::class, 'view_fav'])->name('view_fav');
 
 
@@ -373,7 +373,7 @@ Route::get('blogseos/touch/{id}', [BlogseoController::class, 'touch'])->name('bl
 /*orders*/
 Route::resource('orders', OrderController::class);
 Route::get('orderuser', [OrderController::class, 'orderuser'])->name('orderuser');
-Route::match(['get', 'post'], 'addorder/{id}', [OrderController::class, 'addorder'])->name('addorder');
+Route::post('addorder/{id}', [OrderController::class, 'addorder'])->name('addorder');
 Route::get('orders/create_order/{user_id}', [OrderController::class, 'create_order'])->name('orders.create_order');
 Route::get('orders/visible/{id}', [OrderController::class, 'visible'])->name('orders.visible');
 Route::get('orders/hidden/{id}', [OrderController::class, 'hidden'])->name('orders.hidden');

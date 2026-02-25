@@ -6,6 +6,8 @@ use App\Models\Banner;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\File;
 use App\Http\Controllers\Controller;
+use App\Http\Requests\StoreBannarRequest;
+use App\Http\Requests\UpdateBannarRequest;
 
 class AdminBannarsController extends Controller {
     public function index() {
@@ -16,18 +18,8 @@ class AdminBannarsController extends Controller {
     public function create() {
         return view('admin.pages.bannars.create');
     }
-    public function store(Request $request) {
-        $validated = $request->validate([
-            'link' => 'required|string',
-            'describe' => 'nullable|string',
-            'img' => 'required|image',
-        ], [
-            'link.required' => 'حقل الرابط مطلوب',
-            'link.string' => 'يجب أن يكون الرابط نصيًا',
-            'describe.string' => 'يجب أن يكون الوصف نصيًا',
-            'img.required' => 'حقل الصورة مطلوب',
-            'img.image' => 'الملف المرفوع يجب أن يكون صورة',
-        ]);
+    public function store(StoreBannarRequest $request) {
+        $validated = $request->validated();
         if ($request->hasFile('img')) {
             $image = $request->file('img');
             $imageName = time() . '.' . $image->getClientOriginalExtension();
@@ -46,19 +38,9 @@ class AdminBannarsController extends Controller {
         return view('admin.pages.bannars.edit', compact('Bannar'));
     }
 
-    public function update(Request $request, $id) {
+    public function update(UpdateBannarRequest $request, $id) {
         $Bannar = Banner::findOrFail($id);
-        $validated = $request->validate([
-            'link' => 'required|string',
-            'describe' => 'nullable|string',
-            'img' => 'nullable|image',
-        ], [
-            'link.required' => 'حقل الرابط مطلوب',
-            'link.string' => 'يجب أن يكون الرابط نصيًا',
-            'describe.string' => 'يجب أن يكون الوصف نصيًا',
-            'img.required' => 'حقل الصورة مطلوب',
-            'img.image' => 'الملف المرفوع يجب أن يكون صورة',
-        ]);
+        $validated = $request->validated();
 
         if ($request->hasFile('img')) {
             if ($Bannar->img && File::exists(imgs_path('Bannars') . '/' . $Bannar->img)) {

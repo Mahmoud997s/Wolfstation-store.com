@@ -11,6 +11,8 @@ use App\Models\Post;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Session;
+use App\Http\Requests\UploadDeliveryRequest;
+use App\Http\Requests\UpdateOrderItemRequest;
 
 class OrderConController extends Controller
 {
@@ -269,11 +271,9 @@ class OrderConController extends Controller
     }
 
     // ✅ دالة رفع ملف التسليم (Delivery File Upload)
-    public function uploadDelivery(Request $request, $id)
+    public function uploadDelivery(UploadDeliveryRequest $request, $id)
     {
-        $request->validate([
-            'delivery_file' => 'required|file|max:10240', // Max 10MB
-        ]);
+        $validated = $request->validated();
 
         $orderCon = Order_con::findOrFail($id);
 
@@ -297,15 +297,9 @@ class OrderConController extends Controller
     }
 
     // ✅ دالة تحديث عنصر الطلب (Admin Update Item)
-    public function update_item(Request $request, $id)
+    public function update_item(UpdateOrderItemRequest $request, $id)
     {
-        $request->validate([
-            'text_msg' => 'nullable|string',
-            'anser' => 'nullable|string',
-            'title_post' => 'nullable|string',
-            'cost' => 'nullable|numeric',
-            'delivery_file' => 'nullable|file|max:10240', // Max 10MB
-        ]);
+        $validated = $request->validated();
 
         $orderCon = Order_con::findOrFail($id);
 

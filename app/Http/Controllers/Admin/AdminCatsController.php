@@ -6,6 +6,8 @@ use App\Http\Controllers\Controller;
 use App\Models\Home;
 use App\Models\Cat;
 use Illuminate\Http\Request;
+use App\Http\Requests\StoreCatRequest;
+use App\Http\Requests\UpdateCatRequest;
 
 class AdminCatsController extends Controller {
     public function index() {
@@ -32,35 +34,8 @@ class AdminCatsController extends Controller {
         return view('admin.pages.cats.create', compact('homes'));
     }
 
-    public function store(Request $request) {
-        $validated = $request->validate([
-            'home_id' => 'required|exists:homes,id',
-            'title' => 'required|string|max:255',
-            'describe' => 'required|string|max:1000',
-            'kyword' => 'required|string',
-            'name' => 'required|string|max:255',
-            'url' => 'required|string|max:255|unique:cats,url',
-            'text' => 'nullable|string',
-            'img' => 'required|image|mimes:jpeg,png,jpg,gif,webp|max:2048'
-        ], [
-            'home_id.required' => 'حقل الموقع مطلوب',
-            'home_id.exists' => 'الموقع المحدد غير صالح',
-            'title.required' => 'حقل العنوان مطلوب',
-            'title.max' => 'يجب ألا يزيد العنوان عن 255 حرف',
-            'describe.required' => 'حقل الوصف مطلوب',
-            'describe.max' => 'يجب ألا يزيد الوصف عن 1000 حرف',
-            'kyword.required' => 'حقل الكلمات المفتاحية مطلوب',
-            'name.required' => 'حقل اسم القسم مطلوب',
-            'name.max' => 'يجب ألا يزيد اسم القسم عن 255 حرف',
-            'url.required' => 'حقل الرابط مطلوب',
-            'url.max' => 'يجب ألا يزيد الرابط عن 255 حرف',
-            'url.unique' => 'هذا الرابط مستخدم بالفعل',
-            'text.string' => 'يجب أن يكون النص نصيًا',
-            'img.required' => 'صورة القسم مطلوبة',
-            'img.image' => 'يجب أن يكون الملف صورة',
-            'img.mimes' => 'الصيغ المدعومة: JPG, PNG, GIF, WEBP',
-            'img.max' => 'أقصى حجم للصورة 2 ميجابايت'
-        ]);
+    public function store(StoreCatRequest $request) {
+        $validated = $request->validated();
 
         try {
             $cat = new Cat();
@@ -100,34 +75,8 @@ class AdminCatsController extends Controller {
         return view('admin.pages.cats.edit', compact('cat', 'homes'));
     }
 
-    public function update(Request $request, $catid) {
-        $validated = $request->validate([
-            'home_id' => 'required|exists:homes,id',
-            'title' => 'required|string|max:255',
-            'describe' => 'required|string|max:1000',
-            'kyword' => 'required|string',
-            'name' => 'required|string|max:255',
-            'url' => 'required|string|max:255|unique:cats,url,' . $catid . ',cat_id',
-            'text' => 'nullable|string',
-            'img' => 'nullable|image|mimes:jpeg,png,jpg,gif,webp|max:2048'
-        ], [
-            'home_id.required' => 'حقل الموقع مطلوب',
-            'home_id.exists' => 'الموقع المحدد غير صالح',
-            'title.required' => 'حقل العنوان مطلوب',
-            'title.max' => 'يجب ألا يزيد العنوان عن 255 حرف',
-            'describe.required' => 'حقل الوصف مطلوب',
-            'describe.max' => 'يجب ألا يزيد الوصف عن 1000 حرف',
-            'kyword.required' => 'حقل الكلمات المفتاحية مطلوب',
-            'name.required' => 'حقل اسم القسم مطلوب',
-            'name.max' => 'يجب ألا يزيد اسم القسم عن 255 حرف',
-            'url.required' => 'حقل الرابط مطلوب',
-            'url.max' => 'يجب ألا يزيد الرابط عن 255 حرف',
-            'url.unique' => 'هذا الرابط مستخدم بالفعل',
-            'text.string' => 'يجب أن يكون النص نصيًا',
-            'img.image' => 'يجب أن يكون الملف صورة',
-            'img.mimes' => 'الصيغ المدعومة: JPG, PNG, GIF, WEBP',
-            'img.max' => 'أقصى حجم للصورة 2 ميجابايت'
-        ]);
+    public function update(UpdateCatRequest $request, $catid) {
+        $validated = $request->validated();
 
         try {
             $cat = Cat::where('cat_id', $catid)->firstOrFail();

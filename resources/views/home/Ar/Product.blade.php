@@ -465,14 +465,22 @@
                     <script type="text/javascript">
                         function addcart{{ $conid }}() {
                             WolfStation.ajax({
+                                type: 'POST',
                                 url: '{{ route('addcartpost', $conid) }}',
+                                data: {
+                                    _token: '{{ csrf_token() }}'
+                                },
                                 success: (res) => $("#cartnum").text(res.count)
                             });
                         }
 
                         function addfav{{ $conid }}() {
                             WolfStation.ajax({
+                                type: 'POST',
                                 url: '{{ route('addfavtpost', $conid) }}',
+                                data: {
+                                    _token: '{{ csrf_token() }}'
+                                },
                                 success: (res) => $("#favnum").text(res.count)
                             });
                         }
@@ -545,14 +553,22 @@
                                         <script type="text/javascript">
                                             function addcart{{ $conid }}() {
                                                 WolfStation.ajax({
+                                                    type: 'POST',
                                                     url: '{{ route('addcartpost', $conid) }}',
+                                                    data: {
+                                                        _token: '{{ csrf_token() }}'
+                                                    },
                                                     success: (res) => $("#cartnum").text(res.count)
                                                 });
                                             }
 
                                             function addfav{{ $conid }}() {
                                                 WolfStation.ajax({
+                                                    type: 'POST',
                                                     url: '{{ route('addfavtpost', $conid) }}',
+                                                    data: {
+                                                        _token: '{{ csrf_token() }}'
+                                                    },
                                                     success: (res) => $("#favnum").text(res.count)
                                                 });
                                             }

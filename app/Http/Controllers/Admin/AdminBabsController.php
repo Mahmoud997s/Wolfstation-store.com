@@ -6,6 +6,8 @@ use App\Http\Controllers\Controller;
 use App\Models\Bab;
 use App\Models\Cat;
 use Illuminate\Http\Request;
+use App\Http\Requests\StoreBabRequest;
+use App\Http\Requests\UpdateBabRequest;
 
 class AdminBabsController extends Controller {
     public function index() {
@@ -28,35 +30,8 @@ class AdminBabsController extends Controller {
         $cats = Cat::orderByDesc('updated_at')->get();
         return view('admin.pages.babs.create', compact('cats'));
     }
-    public function store(Request $request) {
-        $validated = $request->validate([
-            'cat_id' => 'required|exists:cats,cat_id',
-            'title' => 'required|string|max:255',
-            'describe' => 'required|string|max:1000',
-            'kyword' => 'required|string',
-            'name' => 'required|string|max:255',
-            'url' => 'required|string|max:255|unique:babs,url',
-            'text' => 'nullable|string'
-        ], [
-            'cat_id.required' => 'حقل القسم الرئيسي مطلوب',
-            'cat_id.exists' => 'القسم المحدد غير صالح',
-            'title.required' => 'حقل العنوان مطلوب',
-            'title.string' => 'يجب أن يكون العنوان نصًا',
-            'title.max' => 'يجب ألا يزيد العنوان عن 255 حرفًا',
-            'describe.required' => 'حقل الوصف مطلوب',
-            'describe.string' => 'يجب أن يكون الوصف نصًا',
-            'describe.max' => 'يجب ألا يزيد الوصف عن 1000 حرف',
-            'kyword.required' => 'حقل الكلمات المفتاحية مطلوب',
-            'kyword.string' => 'يجب أن تكون الكلمات المفتاحية نصًا',
-            'name.required' => 'حقل الاسم مطلوب',
-            'name.string' => 'يجب أن يكون الاسم نصًا',
-            'name.max' => 'يجب ألا يزيد الاسم عن 255 حرفًا',
-            'url.required' => 'حقل الرابط مطلوب',
-            'url.string' => 'يجب أن يكون الرابط نصًا',
-            'url.max' => 'يجب ألا يزيد الرابط عن 255 حرفًا',
-            'url.unique' => 'هذا الرابط مستخدم من قبل',
-            'text.string' => 'يجب أن يكون النص نصًا'
-        ]);
+    public function store(StoreBabRequest $request) {
+        $validated = $request->validated();
         try {
             $bab = new Bab();
             $bab->cat_id = $validated['cat_id'];
@@ -82,29 +57,8 @@ class AdminBabsController extends Controller {
         $bab = Bab::where('bab_id', $id)->firstOrFail();
         return view('admin.pages.babs.edit', compact('bab', 'cats'));
     }
-    public function update(Request $request, $id) {
-        $validated = $request->validate([
-            'cat_id' => 'required|exists:cats,cat_id',
-            'title' => 'required|string|max:255',
-            'describe' => 'required|string|max:1000',
-            'kyword' => 'required|string',
-            'name' => 'required|string|max:255',
-            'url' => 'required|string|max:255|unique:babs,url,' . $id . ',bab_id',
-            'text' => 'nullable|string',
-            'img' => 'nullable|image|mimes:jpeg,png,jpg,gif,webp|max:2048'
-        ], [
-            'cat_id.required' => 'حقل القسم الرئيسي مطلوب',
-            'cat_id.exists' => 'القسم المحدد غير صالح',
-            'title.required' => 'حقل العنوان مطلوب',
-            'describe.required' => 'حقل الوصف مطلوب',
-            'kyword.required' => 'حقل الكلمات المفتاحية مطلوب',
-            'name.required' => 'حقل الاسم مطلوب',
-            'url.required' => 'حقل الرابط مطلوب',
-            'url.unique' => 'هذا الرابط مستخدم من قبل',
-            'img.image' => 'يجب أن يكون الملف صورة',
-            'img.mimes' => 'الصيغ المدعومة: JPG, PNG, GIF, WEBP',
-            'img.max' => 'أقصى حجم للصورة 2 ميجابايت'
-        ]);
+    public function update(UpdateBabRequest $request, $id) {
+        $validated = $request->validated();
         try {
             $bab = Bab::where('bab_id', $id)->firstOrFail();
             $bab->cat_id = $validated['cat_id'];

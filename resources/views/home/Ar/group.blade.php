@@ -107,8 +107,11 @@
                                     <script type="text/javascript">
                                         function addcart{{$conid}}() {
                                             $.ajax({
-                                                type: 'get',
+                                                type: 'POST',
                                                 url: '{{route('addcartpost', $conid)}}',
+                                                data: {
+                                                    _token: '{{ csrf_token() }}'
+                                                },
                                                 success: function (data) {
                                                     if (data >= 1) {
                                                         $("#cartnum").text(data);
@@ -119,8 +122,11 @@
 
                                         function addfav{{$conid}}() {
                                             $.ajax({
-                                                type: 'get',
+                                                type: 'POST',
                                                 url: '{{route('addfavtpost', $conid)}}',
+                                                data: {
+                                                    _token: '{{ csrf_token() }}'
+                                                },
                                                 success: function (datae) {
                                                     if (datae >= 1) {
                                                         $("#favnum").text(datae);
