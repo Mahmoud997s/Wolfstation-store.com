@@ -19,7 +19,7 @@ jobs:
           username: ${{ secrets.FTP_USERNAME }}
           password: ${{ secrets.FTP_PASSWORD }}
           local-dir: ./
-          server-dir: /wolfstation_app/
+          server-dir: wolfstation_app/
           exclude: |
             **/public/**
             **/.git*
@@ -36,7 +36,7 @@ jobs:
           username: ${{ secrets.FTP_USERNAME }}
           password: ${{ secrets.FTP_PASSWORD }}
           local-dir: ./public/
-          server-dir: /public_html/
+          server-dir: public_html/
           exclude: |
             **/.git*
             **/.git*/**
