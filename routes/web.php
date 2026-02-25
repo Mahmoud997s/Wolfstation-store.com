@@ -1,6 +1,18 @@
 <?php
 
+use Illuminate\Support\Facades\Artisan;
+
+
+Route::get('/clear-all-cache', function() {
+    Artisan::call('view:clear');
+    Artisan::call('route:clear');
+    Artisan::call('config:clear');
+    Artisan::call('cache:clear');
+    return "✅ Cache Cleared Successfully!";
+})->middleware('web');
+
 use App\Http\Controllers\ChatConController;
+
 use App\Http\Controllers\PriceController;
 use App\Http\Controllers\OptionController;
 use App\Http\Controllers\IndexController;
