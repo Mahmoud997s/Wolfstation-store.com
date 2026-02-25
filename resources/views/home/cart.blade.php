@@ -780,7 +780,7 @@
                                                         تعديل خيارات المنتج:
                                                     </h6>
                                                      @foreach ($options as $option)
-                                                         <div class="option-group mb-3">
+                                                         <div class="option-group mb-3" data-option-id="{{ $option->id }}" data-depends-on="{{ $option->depends_on_option_id }}" data-depends-value="{{ $option->depends_on_value }}">
                                                              <label class="form-label fw-bold text-white small mb-2">{{ $option->name }}:</label>
                                                              
                                                              @if ($option->type == 'options')

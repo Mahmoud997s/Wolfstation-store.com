@@ -254,11 +254,69 @@ function proceedToCheckout() {
     window.location.href = url;
 }
 
+document.addEventListener('DOMContentLoaded', function() {
+    const wrappers = document.querySelectorAll('.cart-options-wrapper');
+    wrappers.forEach(wrapper => {
+        const cartId = wrapper.getAttribute('data-cart-id');
+        if (cartId) {
+            handleConditionalOptions(cartId);
+        }
+    });
+});
+
+function handleConditionalOptions(cartId) {
+    const wrapper = document.getElementById('options-wrapper-' + cartId);
+    if (!wrapper) return;
+
+    const optionGroups = wrapper.querySelectorAll('.option-group');
+    optionGroups.forEach(group => {
+        const dependsOn = group.getAttribute('data-depends-on');
+        const dependsValue = group.getAttribute('data-depends-value');
+
+        if (dependsOn && dependsValue) {
+            // Check if the parent option with the required value is checked (for inputs)
+            let isParentChecked = wrapper.querySelector(`input.cart-option-input:checked[value="${dependsValue}"]`) !== null;
+            
+            // Check selects
+            if (!isParentChecked) {
+                const selects = wrapper.querySelectorAll(`select.cart-option-input`);
+                selects.forEach(sel => {
+                    if (sel.value === dependsValue) {
+                        isParentChecked = true;
+                    }
+                });
+            }
+            
+            if (isParentChecked) {
+                group.style.display = 'block';
+            } else {
+                group.style.display = 'none';
+                
+                // Clear inputs if hidden
+                const childInputs = group.querySelectorAll('.cart-option-input');
+                childInputs.forEach(input => {
+                    if (input.type === 'radio' || input.type === 'checkbox') {
+                        if (input.checked) {
+                            input.checked = false;
+                            const lbl = group.querySelector(`label[for="${input.id}"]`);
+                            if (lbl) lbl.classList.remove('active');
+                        }
+                    } else {
+                        input.value = '';
+                    }
+                });
+            }
+        }
+    });
+}
+
 /**
  * ✅ تحديث خيارات المنتج من السلة عبر أجاكس
  */
 function updateCartOptions(cartId) {
     if (typeof cartConfig === 'undefined') return;
+
+    handleConditionalOptions(cartId);
 
     const wrapper = document.getElementById('options-wrapper-' + cartId);
     if (!wrapper) return;
