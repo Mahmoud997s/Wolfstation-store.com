@@ -19,6 +19,10 @@ body.admin-dashboard {
 }
 
 .admin-dashboard {
+    /* 🚩 DEPLOY_CHECK_CSS_2026_02_25: DELETE THIS AFTER SYNC IS CONFIRMED */
+    outline: 5px solid red !important;
+    outline-offset: -5px;
+
     background-color: var(--salla-bg) !important;
     font-family: 'Cairo', sans-serif !important;
     color: var(--salla-text) !important;
