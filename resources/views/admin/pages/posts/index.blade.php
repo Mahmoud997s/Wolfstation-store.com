@@ -152,7 +152,6 @@
 @section('scripts')
     <script src="{{ asset('js/shared/search.js') }}?v={{ time() }}"></script>
     <script src="{{ asset('js/shared/checkAll.js') }}?v={{ time() }}"></script>
-    
     <script src="{{ asset('js/Admin/posts/delete_one.js') }}?v={{ time() }}"></script>
     <script src="{{ asset('js/Admin/posts/delete_multiple.js') }}?v={{ time() }}"></script>
     <script src="{{ asset('js/Admin/posts/change_active.js') }}?v={{ time() }}"></script>
