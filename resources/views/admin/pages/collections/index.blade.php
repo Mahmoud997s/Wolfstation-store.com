@@ -78,11 +78,11 @@
                                 <td class="text-center">
                                     <label class="salla-switch">
                                         <input type="checkbox" class="status-toggle" 
-                                            {{ $collection->is_active ? 'checked' : '' }}
-                                            data-id="{{ $collection->collection_id }}">
+                                            data-id="{{ $collection->collection_id }}"
+                                            data-model="collection"
+                                            {{ $collection->is_active ? 'checked' : '' }}>
                                         <span class="salla-slider"></span>
                                     </label>
-                                    <span class="status-badge d-none" data-id="{{ $collection->collection_id }}" data-status="{{ $collection->is_active ? '1' : '0' }}"></span>
                                 </td>
                                 <td>
                                     <div class="d-flex justify-content-center gap-2">
@@ -133,7 +133,7 @@
     <script src="{{ asset('js/shared/checkAll.js') }}?v={{ time() }}"></script>
     <script src="{{ asset('js/Admin/collections/delete_one.js') }}?v={{ time() }}"></script>
     <script src="{{ asset('js/Admin/collections/delete_multiple.js') }}?v={{ time() }}"></script>
-    <script src="{{ asset('js/Admin/collections/change_active.js') }}?v={{ time() }}"></script>
+    <script src="{{ asset('js/Admin/admin_status.js') }}?v={{ time() }}"></script>
     <script src="{{ asset('js/Admin/collections/pagination.js') }}?v={{ time() }}"></script>
 @endsection
 

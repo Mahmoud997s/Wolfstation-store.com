@@ -123,77 +123,17 @@
                                             </div>
                                             <div class="col-md-7">
                                                 <div id="shoo{{ $offar->offar_id }}" class="mb-4">
-                                                    @if(!$offar->is_active)
-                                                        <div class="d-flex align-items-center gap-2">
-                                                            <span class="text-white-50">الحالة: محجوب</span>
-                                                            <label class="salla-switch">
-                                                                <input type="checkbox" onchange="shoo{{ $offar->offar_id }}()">
-                                                                <span class="slider round"></span>
-                                                            </label>
-                                                        </div>
-                                                    @else
-                                                        <div class="d-flex align-items-center gap-2">
-                                                            <span class="text-gold">الحالة: منشور</span>
-                                                            <label class="salla-switch">
-                                                                <input type="checkbox" checked onchange="noshoo{{ $offar->offar_id }}()">
-                                                                <span class="slider round"></span>
-                                                            </label>
-                                                        </div>
-                                                    @endif
+                                                    <div class="d-flex align-items-center gap-2">
+                                                        <span class="text-white-50">الحالة:</span>
+                                                        <label class="salla-switch">
+                                                            <input type="checkbox" class="status-toggle" 
+                                                                data-id="{{ $offar->offar_id }}" 
+                                                                data-model="offar" 
+                                                                {{ $offar->is_active ? 'checked' : '' }}>
+                                                            <span class="salla-slider"></span>
+                                                        </label>
+                                                    </div>
                                                 </div>
-                                                
-                                                <div class="mb-4 d-flex gap-3 flex-wrap">
-                                                    <a href="{{ route('offars.touch', $offar->offar_id) }}" class="btn-salla-sm py-2 px-3">
-                                                        <i class="fas fa-check me-1"></i> تحديث الترتيب
-                                                    </a>
-                                                    <a href="{{ route('offars.edit', $offar->offar_id) }}" class="btn-salla-sm py-2 px-3">
-                                                        <i class="fas fa-edit me-1"></i> تعديل البيانات
-                                                    </a>
-                                                </div>
-
-                                                <div class="small text-white-50">
-                                                    <div class="mb-1"><i class="far fa-calendar-alt me-2 text-gold"></i> تاريخ النشر: {{ $offar->created_at }}</div>
-                                                    <div><i class="far fa-clock me-2 text-gold"></i> آخر تحديث: {{ $offar->updated_at }}</div>
-                                                </div>
-                                            </div>
-                                        </div>
-                                        
-                                        <hr class="border-gold-soft opacity-25 my-4">
-                                        
-                                        <div class="text-white">
-                                            <h6 class="text-gold mb-3"><i class="fas fa-align-right me-2"></i> المحتوى والوصف:</h6>
-                                            <div class="mb-3" style="line-height: 1.8; opacity: 0.9;">
-                                                {!! $offar->text !!}
-                                            </div>
-                                            @if($offar->describe)
-                                                <div class="p-3 bg-dark border border-gold-soft rounded small text-white-50">
-                                                    <strong>وصف SEO:</strong> {{ $offar->describe }}
-                                                </div>
-                                            @endif
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-
-                        <script>
-                            function shoo{{ $offar->offar_id }}() {
-                                const xhttp = new XMLHttpRequest();
-                                xhttp.onload = function () {
-                                    document.getElementById("shoo{{ $offar->offar_id }}").innerHTML = this.responseText;
-                                }
-                                xhttp.open("GET", "{{ route('offars.visible', $offar->offar_id) }}");
-                                xhttp.send();
-                            }
-                            function noshoo{{ $offar->offar_id }}() {
-                                const xhttp = new XMLHttpRequest();
-                                xhttp.onload = function () {
-                                    document.getElementById("shoo{{ $offar->offar_id }}").innerHTML = this.responseText;
-                                }
-                                xhttp.open("GET", "{{ route('offars.hidden', $offar->offar_id) }}");
-                                xhttp.send();
-                            }
-                        </script>
 
                         {{-- Delete Modal --}}
                         <div class="modal fade" id="deleteModal{{ $offar->offar_id }}" tabindex="-1" aria-hidden="true">
@@ -222,4 +162,9 @@
             </table>
         </div>
     </div>
+@endsection
+
+@section('scripts')
+    <script src="{{ asset('js/Admin/admin_status.js') }}?v={{ time() }}"></script>
+    <script src="{{ asset('js/shared/checkAll.js') }}?v={{ time() }}"></script>
 @endsection

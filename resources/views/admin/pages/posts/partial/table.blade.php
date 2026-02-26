@@ -22,13 +22,21 @@
             </td>
             <td class="text-center" style="vertical-align: middle;">
                 <label class="salla-switch" title="حالة المنتج">
-                    <input class="status-toggle" type="checkbox" data-id="{{ $post->post_id }}" {{ $post->is_active ? 'checked' : '' }}>
+                    <input class="status-toggle" type="checkbox" 
+                        data-id="{{ $post->post_id }}" 
+                        data-model="post" 
+                        data-column="is_active"
+                        {{ $post->is_active ? 'checked' : '' }}>
                     <span class="salla-slider"></span>
                 </label>
             </td>
             <td class="text-center" style="vertical-align: middle;">
                 <label class="salla-switch" title="الأكثر مبيعاً">
-                    <input class="best-seller-toggle" type="checkbox" data-id="{{ $post->post_id }}" {{ $post->is_best_seller ? 'checked' : '' }}>
+                    <input class="status-toggle" type="checkbox" 
+                        data-id="{{ $post->post_id }}" 
+                        data-model="post" 
+                        data-column="is_best_seller"
+                        {{ $post->is_best_seller ? 'checked' : '' }}>
                     <span class="salla-slider"></span>
                 </label>
             </td>

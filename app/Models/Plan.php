@@ -8,4 +8,6 @@ use Illuminate\Database\Eloquent\Model;
 class plan extends Model
 {
     use HasFactory;
+    protected $table = 'plans';
+    protected $primaryKey = 'plan_id';
 }

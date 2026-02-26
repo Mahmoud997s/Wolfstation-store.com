@@ -33,7 +33,7 @@ body.dark_mode .product-card:hover {
 .product-image {
     position: relative;
     display: block;
-    height: 250px;
+    height: auto;
     overflow: hidden;
     flex-shrink: 0;
     background: #f8f9fa;
@@ -342,7 +342,7 @@ body.dark_mode .product-button-disabled {
         max-width: 25%;
     }
     .product-image {
-        height: 220px;
+        height: auto;
     }
 }
 
@@ -352,7 +352,7 @@ body.dark_mode .product-button-disabled {
         max-width: 33.333%;
     }
     .product-image {
-        height: 200px;
+        height: auto;
     }
     .product-title {
         height: 44px;
@@ -366,7 +366,7 @@ body.dark_mode .product-button-disabled {
         max-width: 50%;
     }
     .product-image {
-        height: 180px;
+        height: auto;
         padding: 15px;
     }
     .sold_out {
@@ -401,7 +401,7 @@ body.dark_mode .product-button-disabled {
         max-width: 100%;
     }
     .product-image {
-        height: 220px;
+        height: auto;
     }
     .product-actions {
         flex-direction: column;

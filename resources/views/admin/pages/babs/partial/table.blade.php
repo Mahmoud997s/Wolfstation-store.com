@@ -24,7 +24,11 @@
             </td>
             <td class="text-center">
                 <label class="salla-switch" title="حالة القسم الفرعي">
-                    <input class="status-toggle" type="checkbox" data-id="{{ $bab->bab_id }}" {{ $bab->is_active ? 'checked' : '' }}>
+                    <input class="status-toggle" type="checkbox" 
+                        data-id="{{ $bab->bab_id }}" 
+                        data-model="bab" 
+                        data-column="is_active"
+                        {{ $bab->is_active ? 'checked' : '' }}>
                     <span class="salla-slider"></span>
                 </label>
             </td>

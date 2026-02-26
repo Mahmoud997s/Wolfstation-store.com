@@ -64,7 +64,7 @@ class AdminPostPriceFilterController extends Controller {
             $price = Price::findOrFail($id);
             $request->validate(['status' => 'required|in:0,1']);
             
-            $price->is_active = (bool) $request->status;
+            $price->is_active = (int) $request->status;
             $price->save();
 
             if ($request->ajax()) {

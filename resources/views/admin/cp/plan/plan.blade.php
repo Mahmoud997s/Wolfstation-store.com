@@ -72,59 +72,24 @@
                                 <td class="text-center">
                                     <div class="d-flex flex-column gap-1 align-items-center">
                                         {{-- Status 1: Stock --}}
-                                        <div id="instok{{ $plan->plan_id }}">
-                                            <label class="salla-switch" title="{{ $plan->instok ? 'غير متاح' : 'متاح' }}">
-                                                <input type="checkbox" class="status-toggle" 
-                                                    {{ $plan->instok ? 'checked' : '' }}
-                                                    onchange="{{ $plan->instok ? 'noinstok'.$plan->plan_id.'()' : 'instok'.$plan->plan_id.'()' }}">
-                                                <span class="salla-slider"></span>
-                                            </label>
-                                        </div>
+                                        <label class="salla-switch" title="حالة التوفر">
+                                            <input type="checkbox" class="status-toggle" 
+                                                data-id="{{ $plan->plan_id }}" 
+                                                data-model="plan" 
+                                                data-column="instok"
+                                                {{ $plan->instok ? 'checked' : '' }}>
+                                            <span class="salla-slider"></span>
+                                        </label>
                                         {{-- Status 2: Visibility --}}
-                                        <div id="shoo{{ $plan->plan_id }}">
-                                            <label class="salla-switch" title="{{ $plan->shoo ? 'إلغاء النشر' : 'نشر' }}">
-                                                <input type="checkbox" class="status-toggle" 
-                                                    {{ $plan->shoo ? 'checked' : '' }}
-                                                    onchange="{{ $plan->shoo ? 'noshoo'.$plan->plan_id.'()' : 'shoo'.$plan->plan_id.'()' }}">
-                                                <span class="salla-slider" style="border-color: rgba(0, 255, 0, 0.2);"></span>
-                                            </label>
-                                        </div>
+                                        <label class="salla-switch" title="حالة النشر">
+                                            <input type="checkbox" class="status-toggle" 
+                                                data-id="{{ $plan->plan_id }}" 
+                                                data-model="plan" 
+                                                data-column="shoo"
+                                                {{ $plan->shoo ? 'checked' : '' }}>
+                                            <span class="salla-slider" style="border-color: rgba(0, 255, 0, 0.2);"></span>
+                                        </label>
                                     </div>
-
-                                    <script>
-                                        function instok{{ $plan->plan_id }}() {
-                                            const xhttp = new XMLHttpRequest();
-                                            xhttp.onload = function() {
-                                                document.getElementById("instok{{ $plan->plan_id }}").innerHTML = this.responseText;
-                                            }
-                                            xhttp.open("GET", "{{ route('plans.in_stock', $plan->plan_id) }}");
-                                            xhttp.send();
-                                        }
-                                        function noinstok{{ $plan->plan_id }}() {
-                                            const xhttp = new XMLHttpRequest();
-                                            xhttp.onload = function() {
-                                                document.getElementById("instok{{ $plan->plan_id }}").innerHTML = this.responseText;
-                                            }
-                                            xhttp.open("GET", "{{ route('plans.out_of_stock', $plan->plan_id) }}");
-                                            xhttp.send();
-                                        }
-                                        function shoo{{ $plan->plan_id }}() {
-                                            const xhttp = new XMLHttpRequest();
-                                            xhttp.onload = function() {
-                                                document.getElementById("shoo{{ $plan->plan_id }}").innerHTML = this.responseText;
-                                            }
-                                            xhttp.open("GET", "{{ route('plans.visible', $plan->plan_id) }}");
-                                            xhttp.send();
-                                        }
-                                        function noshoo{{ $plan->plan_id }}() {
-                                            const xhttp = new XMLHttpRequest();
-                                            xhttp.onload = function() {
-                                                document.getElementById("shoo{{ $plan->plan_id }}").innerHTML = this.responseText;
-                                            }
-                                            xhttp.open("GET", "{{ route('plans.hidden', $plan->plan_id) }}");
-                                            xhttp.send();
-                                        }
-                                    </script>
                                 </td>
                                 <td>
                                     <div class="d-flex justify-content-center gap-2">
@@ -240,6 +205,10 @@
             @include('admin.shared.pagination', ['items' => $plans])
         </div>
     </div>
+@endsection
+
+@section('scripts')
+    <script src="{{ asset('js/Admin/admin_status.js') }}?v={{ time() }}"></script>
 @endsection
 
 

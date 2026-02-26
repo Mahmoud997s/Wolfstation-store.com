@@ -12,17 +12,7 @@
     --salla-text-muted: rgba(255, 255, 255, 0.7); /* Improved Readability */
 }
 
-/* 🚩 DEPLOY_CHECK_CSS_2026_02_25: DELETE THIS AFTER SYNC IS CONFIRMED */
-body.admin-dashboard {
-    outline: 5px solid red !important;
-    outline-offset: -5px;
-}
-
 .admin-dashboard {
-    /* 🚩 DEPLOY_CHECK_CSS_2026_02_25: DELETE THIS AFTER SYNC IS CONFIRMED */
-    outline: 5px solid red !important;
-    outline-offset: -5px;
-
     background-color: var(--salla-bg) !important;
     font-family: 'Cairo', sans-serif !important;
     color: var(--salla-text) !important;
@@ -53,8 +43,8 @@ body.admin-dashboard {
     border: 1px solid rgba(246, 177, 122, 0.2);
     border-radius: 12px;
     overflow: hidden;
-    padding: 1.5rem;
-    margin-bottom: 2rem;
+    padding: 1.25rem;
+    margin-bottom: 1.5rem;
     box-shadow: 0 8px 32px rgba(0, 0, 0, 0.37);
 }
 
@@ -219,9 +209,22 @@ body.admin-dashboard {
 .admin-dashboard .salla-table-wrap {
     border: 1px solid rgba(246, 177, 122, 0.2);
     border-radius: 12px;
-    overflow: auto;
+    overflow-x: auto !important;
+    overflow-y: hidden;
+    background: rgba(13, 13, 13, 0.4);
+    width: 100%;
+    margin-bottom: 1rem;
+    position: relative;
+    scrollbar-width: thin;
+    scrollbar-color: var(--salla-gold) transparent;
+}
 
-    background: transparent;
+.admin-dashboard .salla-table-wrap::-webkit-scrollbar {
+    height: 6px;
+}
+.admin-dashboard .salla-table-wrap::-webkit-scrollbar-thumb {
+    background: var(--salla-gold);
+    border-radius: 10px;
 }
 
 .admin-dashboard .salla-table {

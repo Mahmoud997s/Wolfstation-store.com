@@ -1,4 +1,5 @@
-﻿$(document).ready(function () {
+﻿jQuery(function ($) {
+    "use strict";
     const csrfToken = $('meta[name="csrf-token"]').attr("content");
 
     $("#tableBulkDelete").on("click", function (e) {
@@ -13,8 +14,12 @@
 
         if (ids.length === 0) return;
 
-        const currentPage = getCurrentPage();
-        const perPage = getPerPage();
+        const activePage = $(".pagination .page-item.active .page-link").text();
+        const currentPage = activePage ? parseInt(activePage) : 1;
+
+        const perPageText = $(".dropdown-toggle").text();
+        const match = perPageText.match(/\d+/);
+        const perPage = match ? parseInt(match[0]) : 10;
 
         SweetAlertHelper.confirm(
             `هل أنت متأكد من حذف ${ids.length} قسم؟`,
@@ -40,10 +45,10 @@
                                 `تم حذف ${ids.length} قسم بنجاح`
                             );
 
-                            updateBulkDeleteButton();
-                            attachPaginationEvents();
-                            attachPerPageEvents();
-                            updateURL(response.current_page, perPage);
+                            if (window.updateBulkDeleteButton) window.updateBulkDeleteButton();
+                            if (window.attachPaginationEvents) window.attachPaginationEvents();
+                            if (window.attachPerPageEvents) window.attachPerPageEvents();
+                            if (window.updateURL) window.updateURL(response.current_page, perPage);
                         }
                     },
                     error: function () {
@@ -53,15 +58,4 @@
             }
         );
     });
-
-    function getCurrentPage() {
-        const activePage = $(".pagination .page-item.active .page-link").text();
-        return activePage ? parseInt(activePage) : 1;
-    }
-
-    function getPerPage() {
-        const perPageText = $(".dropdown-toggle").text();
-        const match = perPageText.match(/\d+/);
-        return match ? parseInt(match[0]) : 10;
-    }
 });

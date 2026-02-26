@@ -31,7 +31,10 @@
                         <td class="text-center"><span class="text-gold fw-bold">{{ number_format($price->cost, 2) }}</span></td>
                         <td class="text-center" style="vertical-align: middle;">
                             <label class="salla-switch" title="حالة السعر">
-                                <input class="status-toggle" type="checkbox" data-id="{{ $price->price_id }}" {{ $price->is_active ? 'checked' : '' }}>
+                                <input class="status-toggle" type="checkbox" 
+                                    data-id="{{ $price->price_id }}" 
+                                    data-model="price"
+                                    {{ $price->is_active ? 'checked' : '' }}>
                                 <span class="salla-slider"></span>
                             </label>
                         </td>

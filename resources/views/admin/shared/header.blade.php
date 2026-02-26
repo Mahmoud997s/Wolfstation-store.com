@@ -97,18 +97,28 @@ Admin Top Navbar Styles
 .admin-top-navbar {
     background: #0b0b0b !important;
     background: linear-gradient(180deg, #0b0b0b 0%, #151515 100%) !important;
-    border: 1px solid rgba(212, 175, 55, 0.45) !important;
-    border-radius: 50px !important;
-    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.6) !important;
+    border-bottom: 1px solid rgba(212, 175, 55, 0.45) !important;
+    border-radius: 0 !important;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.6) !important;
     z-index: 1040;
-    margin-bottom: 80px !important;
-    width: 92% !important;
-    max-width: 1100px !important; /* Compact width */
-    margin-left: auto !important;
-    margin-right: auto !important;
+    margin-bottom: 25px !important;
+    width: 100% !important;
+    left: 0 !important;
+    right: 0 !important;
     transition: all 0.3s ease;
+    overflow: visible !important; /* Restore floating logo */
+    padding-top: 25px !important;   /* Space for floating logo - reduced for better fit */
 }
 
+/* Adjust container to not restrict width of navbar background */
+.admin-top-navbar .container-fluid {
+    width: 100% !important;
+    max-width: 100% !important;
+}
+
+.admin-top-navbar .container-fluid {
+    overflow: visible !important; /* Allow logo to hang */
+}
 
 .admin-top-navbar .nav-link {
     color: #e0e0e0 !important;

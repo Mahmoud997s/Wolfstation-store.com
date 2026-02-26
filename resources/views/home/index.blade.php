@@ -6,9 +6,6 @@
     <link rel="stylesheet" href="{{ asset('css/main/home/products_slider.css') }}">
     <link rel="stylesheet" href="{{ asset('css/main/home/home_sections.css') }}">
 @endsection
-@section('styles')
-    <link rel="stylesheet" href="{{ asset('css/main/home/products_slider.css') }}">
-@endsection
 
 @section('content')
     {{-- main slider --}}
@@ -61,7 +58,7 @@
                                 <a href="{{ route('category', $urlcat) }}" class="text-decoration-none">
                                     {{-- تطبيق ستايل كروت المنتجات (Dark/Gold) على الأقسام --}}
                                     <div class="product-card-login-style h-100">
-                                        <div class="product-img-wrapper" style="height: 220px;">
+                                        <div class="product-img-wrapper">
                                             <!-- [تعليق عربي] تحميل الصور الكسول للأقسام السفلية (Safe Optimization) -->
                                             @if($all_cat->img)
                                                 <img src="{{ url('imgs/cats', $all_cat->img) }}" alt="{{ $all_cat->name ?? __('home.category_alt') }}"

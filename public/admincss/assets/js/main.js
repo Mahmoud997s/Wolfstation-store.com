@@ -1,4 +1,4 @@
-$.noConflict();
+// Removed $.noConflict() to allow global access to $ for other scripts
 
 jQuery(document).ready(function ($) {
     "use strict";

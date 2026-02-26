@@ -147,29 +147,65 @@ class AdminCatsController extends Controller {
         return redirect('cats');
     }
 
-    public function changeStatus(Request $request, $id) {
-        try {
-            $cat = Cat::where('cat_id', $id)->firstOrFail();
-            $request->validate([
-                'status' => 'required|in:0,1'
-            ]);
-            
-            $cat->is_active = (bool) $request->status;
-            $babSaved = $cat->save();
+    public function changeStatus(Request $request) {
+        $modelName = $request->model;
+        $id = $request->id;
+        $column = $request->column ?? 'is_active';
+        $status = $request->status;
 
-            if ($request->ajax()) {
-                return response()->json([
-                    'success' => true, 
-                    'is_active' => $cat->is_active,
-                    'message' => 'تم تغيير حالة القسم بنجاح'
-                ]);
+        $models = [
+            'cat' => \App\Models\Cat::class,
+            'coupon' => \App\Models\Coupon::class,
+            'plan' => \App\Models\plan::class,
+            'order' => \App\Models\Order::class,
+            'bab' => \App\Models\Bab::class,
+            'post' => \App\Models\Post::class,
+            'collection' => \App\Models\Collection::class,
+            'option' => \App\Models\option::class,
+            'language' => \App\Models\Language::class,
+            'bannar' => \App\Models\Bannar::class,
+            'currency' => \App\Models\Currency::class,
+            'offar' => \App\Models\Offar::class,
+            'brand' => \App\Models\Brand::class,
+            'promotion' => \App\Models\Promotion::class,
+        ];
+
+        if (!isset($models[$modelName])) {
+            return response()->json(['success' => false, 'message' => 'Invalid model: ' . $modelName]);
+        }
+
+        $modelClass = $models[$modelName];
+        $primaryKey = (new $modelClass)->getKeyName();
+
+        try {
+            $item = $modelClass::where($primaryKey, $id)->firstOrFail();
+            
+            // Handle status value based on request or toggle
+            // If status is provided, use it. Otherwise toggle.
+            if ($request->has('status')) {
+                $val = (int)$status;
+            } else {
+                // Toggle logic if status not provided
+                $current = $item->$column;
+                $val = ($current == 1 || $current == '1') ? 0 : 1;
             }
-            return back()->with('success', 'تم تغيير الحالة بنجاح');
+
+            // Special handling for varchar(255) fields in this database
+            // Some use '1'/null, some use 1/0
+            if (in_array($column, ['shoo', 'instok'])) {
+                $val = ($val == 1) ? '1' : null;
+            }
+
+            $item->$column = $val;
+            $item->save();
+
+            return response()->json([
+                'success' => true,
+                'status' => $val,
+                'message' => 'تم التحديث بنجاح'
+            ]);
         } catch (\Exception $e) {
-            if ($request->ajax()) {
-                return response()->json(['success' => false, 'message' => 'حدث خطأ أثناء تغيير الحالة']);
-            }
-            return back()->with('error', 'حدث خطأ');
+            return response()->json(['success' => false, 'message' => 'Error: ' . $e->getMessage()]);
         }
     }
 

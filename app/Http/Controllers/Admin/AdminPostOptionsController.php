@@ -197,15 +197,27 @@ class AdminPostOptionsController extends Controller {
     }
 
     public function changeStatus(Request $request, Post $post, $id) {
-        $postOption = PostOption::where('id', $id)->where('post_id', $post->post_id)->first();
-        if ($postOption) {
-            $postOption->is_active = !$postOption->is_active;
+        try {
+            $postOption = PostOption::where('id', $id)->where('post_id', $post->post_id)->firstOrFail();
+            $request->validate(['status' => 'required|in:0,1']);
+            
+            $postOption->is_active = (int) $request->status;
             $postOption->save();
+
             if ($request->ajax()) {
-                return response()->json(['success' => true, 'is_active' => $postOption->is_active]);
+                return response()->json([
+                    'success' => true, 
+                    'is_active' => $postOption->is_active,
+                    'message' => 'تم تغيير حالة الخيار بنجاح'
+                ]);
             }
+            return back();
+        } catch (\Exception $e) {
+            if ($request->ajax()) {
+                return response()->json(['success' => false, 'message' => 'حدث خطأ']);
+            }
+            return back();
         }
-        return back();
     }
 
     public function destroy(Post $post, $id, Request $request) {

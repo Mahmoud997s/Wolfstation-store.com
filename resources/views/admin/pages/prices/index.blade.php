@@ -74,6 +74,6 @@
     <script src="{{ asset('js/shared/sort.js') }}?v={{ time() }}"></script>
     <script src="{{ asset('js/Admin/prices/delete_one.js') }}?v={{ time() }}"></script>
     <script src="{{ asset('js/Admin/prices/delete_multiple.js') }}?v={{ time() }}"></script>
-    <script src="{{ asset('js/Admin/prices/change_active.js') }}?v={{ time() }}"></script>
+    <script src="{{ asset('js/Admin/admin_status.js') }}?v={{ time() }}"></script>
     <script src="{{ asset('js/Admin/prices/pagination.js') }}?v={{ time() }}"></script>
 @endsection

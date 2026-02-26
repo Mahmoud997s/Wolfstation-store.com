@@ -141,7 +141,7 @@ class AdminCollectionsController extends Controller {
             $collection = Collection::where('collection_id', $id)->firstOrFail();
             $request->validate(['status' => 'required|in:0,1']);
             
-            $collection->is_active = (bool) $request->status;
+            $collection->is_active = (int) $request->status;
             $collection->save();
 
             if ($request->ajax()) {

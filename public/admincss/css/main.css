@@ -15,6 +15,13 @@
   --glass_border: 1px solid rgba(212, 175, 55, 0.15);
   --main_borderColor: 1px solid rgba(212, 175, 55, 0.4);
 }
+
+/* Override for admin dashboard to prevent side offset */
+.admin-dashboard .content {
+    padding-right: 20px !important;
+    padding-left: 20px !important;
+    margin: 0 auto !important;
+}
 ::selection {
   color: rgb(255, 255, 255);
   background: var(--body_bgColor);

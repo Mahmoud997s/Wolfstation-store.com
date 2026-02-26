@@ -8,4 +8,6 @@ use Illuminate\Database\Eloquent\Model;
 class Coupon extends Model
 {
     use HasFactory;
+    protected $table = 'coupons';
+    protected $primaryKey = 'coupon_id';
 }

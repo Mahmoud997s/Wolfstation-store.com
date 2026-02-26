@@ -124,7 +124,7 @@
     <script src="{{ asset('js/shared/sort.js') }}?v={{ time() }}"></script>
     <script src="{{ asset('js/Admin/post-prices-filter/delete_one.js') }}?v={{ time() }}"></script>
     <script src="{{ asset('js/Admin/post-prices-filter/delete_multiple.js') }}?v={{ time() }}"></script>
-    <script src="{{ asset('js/Admin/post-prices-filter/change_active.js') }}?v={{ time() }}"></script>
+    <script src="{{ asset('js/Admin/admin_status.js') }}?v={{ time() }}"></script>
     <script src="{{ asset('js/Admin/post-prices-filter/pagination.js') }}?v={{ time() }}"></script>
 
     <script>

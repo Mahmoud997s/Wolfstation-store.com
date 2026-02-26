@@ -75,7 +75,7 @@ class AdminLanguagesController extends Controller {
             $lang = Language::findOrFail($id);
             $request->validate(['status' => 'required|in:0,1']);
             
-            $lang->is_active = (bool) $request->status;
+            $lang->is_active = (int) $request->status;
             $lang->save();
 
             if ($request->ajax()) {

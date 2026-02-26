@@ -25,10 +25,10 @@
     <!-- SYNC_CHECK_BLADE_2026_02_25_01 -->
 </head>
 
-<body class="admin-dashboard">
+<body class="admin-dashboard" style="overflow-x: hidden;">
     @include('admin.shared.header')
     
-    <div class="content w-100 m-0" id="content" style="padding: 20px; padding-top: 30px; max-width: 1400px; margin-left: auto !important; margin-right: auto !important;">
+    <div class="content w-100" id="content" style="padding: 20px 30px !important; margin: 0 !important; width: 100% !important; max-width: 100% !important; float: none !important;">
 
         <h1 class="h3 mb-3 font-weight-normal">@yield('title')</h1>
         <hr style="padding:1px;margin:0;width:100%; border-color: rgba(170, 131, 24, 0.3);">

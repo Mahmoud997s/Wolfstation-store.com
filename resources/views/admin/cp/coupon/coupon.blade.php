@@ -58,31 +58,15 @@
                                 <td class="text-center text-white-50 small">
                                     {{ $coupon->enddate ?? $coupon->end }}
                                 </td>
-                                <td class="text-center" id="shoo{{ $coupon->coupon_id }}">
-                                    <label class="salla-switch" title="{{ $coupon->shoo ? 'مفعل' : 'مخفي' }}">
+                                <td class="text-center">
+                                    <label class="salla-switch" title="حالة الكوبون">
                                         <input type="checkbox" class="status-toggle" 
-                                            {{ $coupon->shoo ? 'checked' : '' }}
-                                            onchange="{{ $coupon->shoo ? 'noshoo'.$coupon->coupon_id.'()' : 'shoo'.$coupon->coupon_id.'()' }}">
+                                            data-id="{{ $coupon->coupon_id }}" 
+                                            data-model="coupon" 
+                                            data-column="shoo"
+                                            {{ $coupon->shoo ? 'checked' : '' }}>
                                         <span class="salla-slider"></span>
                                     </label>
-                                    <script>
-                                        function shoo{{ $coupon->coupon_id }}() {
-                                            const xhttp = new XMLHttpRequest();
-                                            xhttp.onload = function() {
-                                                document.getElementById("shoo{{ $coupon->coupon_id }}").innerHTML = this.responseText;
-                                            }
-                                            xhttp.open("GET", "{{ route('coupons.visible', $coupon->coupon_id) }}");
-                                            xhttp.send();
-                                        }
-                                        function noshoo{{ $coupon->coupon_id }}() {
-                                            const xhttp = new XMLHttpRequest();
-                                            xhttp.onload = function() {
-                                                document.getElementById("shoo{{ $coupon->coupon_id }}").innerHTML = this.responseText;
-                                            }
-                                            xhttp.open("GET", "{{ route('coupons.hidden', $coupon->coupon_id) }}");
-                                            xhttp.send();
-                                        }
-                                    </script>
                                 </td>
                                 <td>
                                     <div class="d-flex justify-content-center gap-2">
@@ -165,4 +149,8 @@
             @include('admin.shared.pagination', ['items' => $coupons])
         </div>
     </div>
+@endsection
+
+@section('scripts')
+    <script src="{{ asset('js/Admin/admin_status.js') }}?v={{ time() }}"></script>
 @endsection

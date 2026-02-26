@@ -68,31 +68,14 @@
                                     <span class="text-white fw-bold">{{ $brand->name }}</span>
                                 </div>
                             </td>
-                            <td class="text-center" id="shoo{{ $brand->brand_id }}">
-                                <label class="salla-switch" title="{{ $brand->is_active ? 'إلغاء النشر' : 'نشر' }}">
+                            <td class="text-center">
+                                <label class="salla-switch">
                                     <input type="checkbox" class="status-toggle" 
-                                        {{ $brand->is_active ? 'checked' : '' }}
-                                        onchange="{{ $brand->is_active ? 'noshoo'.$brand->brand_id.'()' : 'shoo'.$brand->brand_id.'()' }}">
+                                        data-id="{{ $brand->brand_id }}" 
+                                        data-model="brand" 
+                                        {{ $brand->is_active ? 'checked' : '' }}>
                                     <span class="salla-slider"></span>
                                 </label>
-                                <script>
-                                    function shoo{{ $brand->brand_id }}() {
-                                        const xhttp = new XMLHttpRequest();
-                                        xhttp.onload = function () {
-                                            document.getElementById("shoo{{ $brand->brand_id }}").innerHTML = this.responseText;
-                                        }
-                                        xhttp.open("GET", "{{ route('brands.visible', $brand->brand_id) }}");
-                                        xhttp.send();
-                                    }
-                                    function noshoo{{ $brand->brand_id }}() {
-                                        const xhttp = new XMLHttpRequest();
-                                        xhttp.onload = function () {
-                                            document.getElementById("shoo{{ $brand->brand_id }}").innerHTML = this.responseText;
-                                        }
-                                        xhttp.open("GET", "{{ route('brands.hidden', $brand->brand_id) }}");
-                                        xhttp.send();
-                                    }
-                                </script>
                             </td>
                             <td>
                                 <div class="d-flex justify-content-center gap-2">
@@ -180,5 +163,7 @@
     </div>
 @endsection
 
-
+@section('scripts')
+    <script src="{{ asset('js/Admin/admin_status.js') }}?v={{ time() }}"></script>
+    <script src="{{ asset('js/shared/checkAll.js') }}?v={{ time() }}"></script>
 @endsection

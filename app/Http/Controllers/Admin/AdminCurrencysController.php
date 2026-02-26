@@ -128,7 +128,7 @@ class AdminCurrencysController extends Controller {
             $currency = Currency::findOrFail($id);
             $request->validate(['status' => 'required|in:0,1']);
             
-            $currency->is_active = (bool) $request->status;
+            $currency->is_active = (int) $request->status;
             $currency->save();
 
             if ($request->ajax()) {

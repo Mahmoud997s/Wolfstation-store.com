@@ -75,7 +75,10 @@
                         {{-- الحالة — .status-switch مطلوب من change_active.js --}}
                         <td>
                             <label class="salla-switch" title="حالة السعر">
-                                <input class="status-toggle" type="checkbox" data-id="{{ $price->price_id }}" {{ $price->is_active ? 'checked' : '' }}>
+                                <input class="status-toggle" type="checkbox" 
+                                    data-id="{{ $price->price_id }}" 
+                                    data-model="price"
+                                    {{ $price->is_active ? 'checked' : '' }}>
                                 <span class="salla-slider"></span>
                             </label>
                         </td>

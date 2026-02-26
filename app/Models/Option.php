@@ -8,4 +8,6 @@ use Illuminate\Database\Eloquent\Model;
 class option extends Model
 {
     use HasFactory;
+    protected $table = 'options';
+    protected $primaryKey = 'option_id';
 }

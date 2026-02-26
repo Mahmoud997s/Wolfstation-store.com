@@ -233,7 +233,7 @@ class AdminPostsController extends Controller
             $post = Post::where('post_id', $id)->firstOrFail();
             $request->validate(['status' => 'required|in:0,1']);
             
-            $post->is_active = (bool) $request->status;
+            $post->is_active = (int) $request->status;
             $post->save();
 
             if ($request->ajax()) {
@@ -258,7 +258,7 @@ class AdminPostsController extends Controller
             $post = Post::where('post_id', $id)->firstOrFail();
             $request->validate(['status' => 'required|in:0,1']);
             
-            $post->is_best_seller = (bool) $request->status;
+            $post->is_best_seller = (int) $request->status;
             $post->save();
 
             if ($request->ajax()) {

@@ -103,24 +103,18 @@
                                                 @endif
                                             </div>
                                             <div class="col-md-7">
-                                                <div id="shoo{{ $Bannar->Bannar_id }}" class="mb-4">
-                                                    @if (!$Bannar->is_active)
-                                                        <div class="d-flex align-items-center gap-2">
-                                                            <span class="text-white-50">الحالة: محجوب (مخفي)</span>
-                                                            <label class="salla-switch">
-                                                                <input type="checkbox" onchange="shoo{{ $Bannar->Bannar_id }}()">
-                                                                <span class="slider round"></span>
-                                                            </label>
-                                                        </div>
-                                                    @else
-                                                        <div class="d-flex align-items-center gap-2">
-                                                            <span class="text-gold">الحالة: منشور (نشط)</span>
-                                                            <label class="salla-switch">
-                                                                <input type="checkbox" checked onchange="noshoo{{ $Bannar->Bannar_id }}()">
-                                                                <span class="slider round"></span>
-                                                            </label>
-                                                        </div>
-                                                    @endif
+                                                <div class="mb-4">
+                                                    <div class="d-flex align-items-center gap-2">
+                                                        <span class="text-white-50">الحالة:</span>
+                                                        <label class="salla-switch">
+                                                            <input type="checkbox" class="status-toggle" 
+                                                                data-id="{{ $Bannar->Bannar_id }}" 
+                                                                data-model="bannar" 
+                                                                data-column="is_active"
+                                                                {{ $Bannar->is_active ? 'checked' : '' }}>
+                                                            <span class="salla-slider"></span>
+                                                        </label>
+                                                    </div>
                                                 </div>
 
                                                 <div class="mb-4">
@@ -151,25 +145,6 @@
                             </div>
                         </div>
 
-                        <script>
-                            function shoo{{ $Bannar->Bannar_id }}() {
-                                const xhttp = new XMLHttpRequest();
-                                xhttp.onload = function () {
-                                    document.getElementById("shoo{{ $Bannar->Bannar_id }}").innerHTML = this.responseText;
-                                }
-                                xhttp.open("GET", "{{ route('bannars.visible', $Bannar->Bannar_id) }}");
-                                xhttp.send();
-                            }
-                            function noshoo{{ $Bannar->Bannar_id }}() {
-                                const xhttp = new XMLHttpRequest();
-                                xhttp.onload = function () {
-                                    document.getElementById("shoo{{ $Bannar->Bannar_id }}").innerHTML = this.responseText;
-                                }
-                                xhttp.open("GET", "{{ route('bannars.hidden', $Bannar->Bannar_id) }}");
-                                xhttp.send();
-                            }
-                        </script>
-
                         {{-- Delete Modal --}}
                         <div class="modal fade" id="deleteModal{{ $Bannar->Bannar_id }}" tabindex="-1" aria-hidden="true">
                             <div class="modal-dialog modal-dialog-centered">
@@ -197,4 +172,9 @@
             </table>
         </div>
     </div>
+@endsection
+
+@section('scripts')
+    <script src="{{ asset('js/Admin/admin_status.js') }}?v={{ time() }}"></script>
+    <script src="{{ asset('js/shared/checkAll.js') }}?v={{ time() }}"></script>
 @endsection

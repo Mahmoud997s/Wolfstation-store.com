@@ -1,7 +1,8 @@
-$(document).ready(function () {
+jQuery(function ($) {
+    "use strict";
+
     attachPaginationEvents();
     attachPerPageEvents();
-
     updateURL();
 
     function attachPaginationEvents() {
@@ -13,7 +14,6 @@ $(document).ready(function () {
                 const perPage = getPerPage();
 
                 loadPage(page, perPage);
-
                 updateURL(page, perPage);
             });
     }
@@ -27,7 +27,6 @@ $(document).ready(function () {
                 const currentPage = 1;
 
                 loadPage(currentPage, perPage);
-
                 updateURL(currentPage, perPage);
             });
     }
@@ -53,7 +52,7 @@ $(document).ready(function () {
 
                     $("#perPageToggle").text(perPage + " لكل صفحة");
 
-                    updateBulkDeleteButton();
+                    if (window.updateBulkDeleteButton) window.updateBulkDeleteButton();
                     attachPaginationEvents();
                     attachPerPageEvents();
                 }
@@ -64,11 +63,6 @@ $(document).ready(function () {
         });
     }
 
-    function getCurrentPage() {
-        const activePage = $(".pagination .page-item.active .page-link").text();
-        return activePage ? parseInt(activePage) : 1;
-    }
-
     function getPerPage() {
         const perPageText = $(".dropdown-toggle").text();
         const match = perPageText.match(/\d+/);
@@ -76,7 +70,8 @@ $(document).ready(function () {
     }
 
     function updateURL(page = null, perPage = null) {
-        const currentPage = page || getCurrentPage();
+        const activePage = $(".pagination .page-item.active .page-link").text();
+        const currentPage = page || (activePage ? parseInt(activePage) : 1);
         const currentPerPage = perPage || getPerPage();
 
         const url = new URL(window.location);
@@ -96,13 +91,16 @@ $(document).ready(function () {
         window.history.pushState({}, "", url.toString());
     }
 
+    window.attachPaginationEvents = attachPaginationEvents;
+    window.attachPerPageEvents = attachPerPageEvents;
+    window.updateURL = updateURL;
+
     $(window).on("popstate", function (e) {
         const urlParams = new URLSearchParams(window.location.search);
         const page = urlParams.get("page") || 1;
         const perPage = urlParams.get("per_page") || 10;
 
         loadPage(parseInt(page), parseInt(perPage));
-
         $("#perPageToggle").text(perPage + " لكل صفحة");
     });
 });

@@ -1,25 +1,45 @@
 /* Global fix to ensure images fit cards without cropping */
 /* تعليق عربي: إجبار الصور على الظهور بالكامل داخل الكروت مع إضافة مساحة داخلية */
 
-.product-img, 
-.category-img, 
-.box-item-image,
+/* CATEGORY IMAGES - Full Fill (Cover) - High Specificity Override */
+.box.item .box-item-image-container .box-item-image,
+.box.item .category-img,
+.category-img-container .category-img {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover !important; /* Force Full Fill for categories */
+    object-position: center !important;
+    padding: 0 !important; /* No gaps allowed */
+    background: transparent !important;
+    display: block !important;
+}
+
+/* PRODUCT IMAGES - Fit Not Crop (Contain) */
+.product-card .product-img,
+.product-card-login-style .product-img,
 .all-products-swiper .product-img {
     width: 100% !important;
     height: 100% !important;
-    object-fit: contain !important; /* Force FIT instead of CROP */
-    padding: 12px !important; /* Space away from edges */
-    background: transparent !important; /* Don't hide card background */
+    object-fit: contain !important; /* Prevent cropping for products */
+    object-position: center !important;
+    padding: 8px !important; /* Keep product details safe */
+    background: transparent !important;
     display: block !important;
     margin: 0 auto !important;
 }
 
-/* Ensure wrappers don't force a background that clashes */
-.product-img-wrapper,
-.category-img-container,
-.box-item-image-container {
+/* GLOBAL CARD WRAPPERS - 16/9 Aspect Ratio - High Specificity */
+.box.item .box-item-image-container,
+.product-card .product-image,
+.product-card-login-style .product-img-wrapper,
+.category-img-container {
+    width: 100% !important;
+    aspect-ratio: 16 / 9 !important;
+    height: auto !important;
     background: rgba(0, 0, 0, 0.05) !important;
     display: flex !important;
     align-items: center !important;
     justify-content: center !important;
+    overflow: hidden !important;
+    padding: 0 !important;
 }

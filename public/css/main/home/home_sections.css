@@ -175,11 +175,11 @@
         width: 50% !important;
     }
     
-    /* [تعليق عربي] تصغير ارتفاع صور الكروت لتتناسب مع العرض الجديد في الهوم فقط */
+    /* [تعليق عربي] تم حذف الارتفاع الثابت لصالح aspect-ratio في image_fit.css */
     section.mt-5.mb-5 .product-img-wrapper, 
     .S4_home .product-img-wrapper, 
     .all-products-section .product-img-wrapper {
-        height: 160px !important;
+        height: auto !important;
     }
     
     /* [تعليق عربي] تقليم المسافات داخل الكارت لتناسب حجم الموبايل */
@@ -213,11 +213,11 @@
 }
 
 @media (max-width: 390px) {
-    /* [تعليق عربي] تعديلات إضافية ميكروسكوبية للشاشات الأصغر من 390px */
+    /* [تعليق عربي] تم حذف الارتفاع الثابت لصالح aspect-ratio في image_fit.css */
     section.mt-5.mb-5 .product-img-wrapper, 
     .S4_home .product-img-wrapper, 
     .all-products-section .product-img-wrapper {
-        height: 140px !important;
+        height: auto !important;
     }
     .section-title {
         font-size: 20px !important;

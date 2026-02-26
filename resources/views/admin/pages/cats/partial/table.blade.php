@@ -34,7 +34,7 @@
             </td>
             <td class="text-center">
                 <label class="salla-switch" title="حالة القسم">
-                    <input class="status-toggle" type="checkbox" data-id="{{ $cat->cat_id }}" {{ $cat->is_active ? 'checked' : '' }}>
+                    <input class="status-toggle" type="checkbox" data-id="{{ $cat->cat_id }}" data-model="cat" {{ $cat->is_active ? 'checked' : '' }}>
                     <span class="salla-slider"></span>
                 </label>
             </td>

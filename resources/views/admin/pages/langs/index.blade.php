@@ -72,7 +72,8 @@
                                     <label class="salla-switch">
                                         <input type="checkbox" class="status-toggle" 
                                             {{ $language->is_active ? 'checked' : '' }}
-                                            data-id="{{ $language->id }}">
+                                            data-id="{{ $language->id }}"
+                                            data-model="language">
                                         <span class="salla-slider"></span>
                                     </label>
                                 </td>
@@ -115,5 +116,5 @@
     <script src="{{ asset('js/shared/checkAll.js') }}?v={{ time() }}"></script>
     <script src="{{ asset('js/Admin/langs/delete_one.js') }}?v={{ time() }}"></script>
     <script src="{{ asset('js/Admin/langs/delete_multiple.js') }}?v={{ time() }}"></script>
-    <script src="{{ asset('js/Admin/langs/change_active.js') }}?v={{ time() }}"></script>
+    <script src="{{ asset('js/Admin/admin_status.js') }}?v={{ time() }}"></script>
 @endsection

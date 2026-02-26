@@ -79,7 +79,8 @@
                                     <label class="salla-switch">
                                         <input type="checkbox" class="status-toggle" 
                                             {{ $Bannar->is_active ? 'checked' : '' }}
-                                            data-id="{{ $Bannar->Bannar_id }}">
+                                            data-id="{{ $Bannar->Bannar_id }}"
+                                            data-model="bannar">
                                         <span class="salla-slider"></span>
                                     </label>
                                 </td>
@@ -122,5 +123,5 @@
     <script src="{{ asset('js/shared/checkAll.js') }}?v={{ time() }}"></script>
     <script src="{{ asset('js/Admin/bannars/delete_one.js') }}?v={{ time() }}"></script>
     <script src="{{ asset('js/Admin/bannars/delete_multiple.js') }}?v={{ time() }}"></script>
-    <script src="{{ asset('js/Admin/bannars/change_active.js') }}?v={{ time() }}"></script>
+    <script src="{{ asset('js/Admin/admin_status.js') }}?v={{ time() }}"></script>
 @endsection

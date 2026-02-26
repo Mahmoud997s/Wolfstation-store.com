@@ -99,6 +99,6 @@
     <script src="{{ asset('js/shared/checkAll.js') }}?v={{ time() }}"></script>
     <script src="{{ asset('js/Admin/babs/delete_one.js') }}?v={{ time() }}"></script>
     <script src="{{ asset('js/Admin/babs/delete_multiple.js') }}?v={{ time() }}"></script>
-    <script src="{{ asset('js/Admin/babs/change_active.js') }}?v={{ time() }}"></script>
+    <script src="{{ asset('js/Admin/admin_status.js') }}?v={{ time() }}"></script>
     <script src="{{ asset('js/Admin/babs/pagination.js') }}?v={{ time() }}"></script>
 @endsection

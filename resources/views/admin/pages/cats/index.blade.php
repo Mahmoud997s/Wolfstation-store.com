@@ -99,7 +99,7 @@
                                 </td>
                                 <td class="text-center">
                                     <label class="salla-switch" title="حالة القسم">
-                                        <input class="status-toggle" type="checkbox" data-id="{{ $cat->cat_id }}" {{ $cat->is_active ? 'checked' : '' }}>
+                                        <input class="status-toggle" type="checkbox" data-id="{{ $cat->cat_id }}" data-model="cat" {{ $cat->is_active ? 'checked' : '' }}>
                                         <span class="salla-slider"></span>
                                     </label>
                                 </td>
@@ -152,6 +152,6 @@
     <script src="{{ asset('js/shared/checkAll.js') }}?v={{ time() }}"></script>
     <script src="{{ asset('js/Admin/cats/delete_one.js') }}?v={{ time() }}"></script>
     <script src="{{ asset('js/Admin/cats/delete_multiple.js') }}?v={{ time() }}"></script>
-    <script src="{{ asset('js/Admin/cats/change_active.js') }}?v={{ time() }}"></script>
+    <script src="{{ asset('js/Admin/admin_status.js') }}?v={{ time() }}"></script>
     <script src="{{ asset('js/Admin/cats/pagination.js') }}?v={{ time() }}"></script>
 @endsection

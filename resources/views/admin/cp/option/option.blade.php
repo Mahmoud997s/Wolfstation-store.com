@@ -22,6 +22,7 @@
                         <th>id</th>
                         <th>اسم الخيار</th>
                         <th>النوع</th>
+                        <th>الحالة</th>
                         <th>معاينه </th>
                         <th>تعديل</th>
                         <th>مسح</th>
@@ -38,6 +39,16 @@
                             <td>{{ $option->option_id }}</td>
                             <td>{{ $option->name }}</td>
                             <td>{{ $option->type }}</td>
+                            <td>
+                                <label class="salla-switch">
+                                    <input type="checkbox" class="status-toggle" 
+                                        data-id="{{ $option->option_id }}" 
+                                        data-model="option" 
+                                        data-column="shoo"
+                                        {{ $option->shoo ? 'checked' : '' }}>
+                                    <span class="salla-slider"></span>
+                                </label>
+                            </td>
                             <td><button onclick="Preview{{ $option->option_id }}()" style="background-color: green;"><i style="color: aliceblue;" class="fa-solid fa-magnifying-glass"></i></button></td>
                             <td><button style="background-color: rgb(192, 192, 10);">
                                     <a style="color: aliceblue;" href="{{ route('options.edit', $option->option_id) }}"><i class="fa-solid fa-pen-nib"></i> </a> </button></td>
@@ -86,4 +97,9 @@
             </table>
         </div>
     </div>
+@endsection
+
+@section('scripts')
+    <script src="{{ asset('js/Admin/admin_status.js') }}?v={{ time() }}"></script>
+    <script src="{{ asset('js/shared/checkAll.js') }}?v={{ time() }}"></script>
 @endsection

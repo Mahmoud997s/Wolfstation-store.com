@@ -61,7 +61,7 @@ class AdminBannarsController extends Controller {
         $request->validate([
             'status' => 'required|in:0,1'
         ]);
-        $newStatus = $request->status;
+        $newStatus = (int) $request->status;
         $Bannar->is_active = $newStatus;
         $Bannar->save();
 

@@ -102,7 +102,10 @@
                                 </td>
                                 <td>
                                     <label class="salla-switch" title="حالة الخيار">
-                                        <input class="status-toggle" type="checkbox" data-id="{{ $postOption->id }}" {{ $postOption->is_active ? 'checked' : '' }}>
+                                        <input class="status-toggle" type="checkbox" 
+                                            data-id="{{ $postOption->id }}" 
+                                            data-model="option"
+                                            {{ $postOption->is_active ? 'checked' : '' }}>
                                         <span class="salla-slider"></span>
                                     </label>
                                 </td>
@@ -170,6 +173,6 @@
     <script src="{{ asset('js/shared/sort.js') }}?v={{ time() }}"></script>
     <script src="{{ asset('js/Admin/post_options/delete_one.js') }}?v={{ time() }}"></script>
     <script src="{{ asset('js/Admin/post_options/delete_multiple.js') }}?v={{ time() }}"></script>
-    <script src="{{ asset('js/Admin/post_options/change_active.js') }}?v={{ time() }}"></script>
+    <script src="{{ asset('js/Admin/admin_status.js') }}?v={{ time() }}"></script>
     <script src="{{ asset('js/Admin/post_options/pagination.js') }}?v={{ time() }}"></script>
 @endsection

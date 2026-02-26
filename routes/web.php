@@ -175,38 +175,31 @@ Route::resource('massage', MassageController::class);
 Route::resource('settings', SettingController::class);
 /*currencys*/
 Route::resource('currencys', CurrencyController::class);
-Route::get('currencys/visible/{id}', [CurrencyController::class, 'visible'])->name('currencys.visible');
-Route::get('currencys/hidden/{id}', [CurrencyController::class, 'hidden'])->name('currencys.hidden');
-Route::get('currencys/in_stock/{id}', [CurrencyController::class, 'in_stock'])->name('currencys.in_stock');
-Route::get('currencys/out_of_stock/{id}', [CurrencyController::class, 'out_of_stock'])->name('currencys.out_of_stock');
 Route::get('currencys/touch/{id}', [CurrencyController::class, 'touch'])->name('currencys.touch');
 
 Route::prefix('admin')->name('admin.')->middleware('admin')->group(
     function () {
-        Route::get('/languages/visible/{id}', [AdminLanguagesController::class, 'visible'])->name('languages.visible');
-        Route::get('/languages/hidden/{id}', [AdminLanguagesController::class, 'hidden'])->name('languages.hidden');
+        Route::post('change-status', [AdminCatsController::class, 'changeStatus'])->name('change-status');
         Route::get('/languages/touch/{id}', [AdminLanguagesController::class, 'touch'])->name('languages.touch');
-        Route::post('/languages/{id}/change-status', [AdminLanguagesController::class, 'changeStatus'])->name('languages.change-status');
-                Route::resource('languages', AdminLanguagesController::class);
+        Route::resource('languages', AdminLanguagesController::class);
         Route::post('languages/update_image/{id}', [LanguageController::class, 'img'])->name('languages.update_image');
         Route::post('bannars/update_image/{id}', [BannarController::class, 'img'])->name('bannars.update_image');
         Route::post('dashboard/delete-multiple', [HomeController::class, 'deleteMultiple'])->name('dashboard.delete.multiple');
         Route::resource('dashboard', AdminDashboardController::class);
-        Route::post('/bannars/{id}/change-status', [AdminBannarsController::class, 'changeStatus'])->name('bannars.change-status');
+        Route::post('bannars/delete-multiple', [AdminBannarsController::class, 'deleteMultiple'])->name('bannars.delete.multiple');
         Route::post('bannars/delete-multiple', [AdminBannarsController::class, 'deleteMultiple'])->name('bannars.delete.multiple');
         Route::resource('bannars', AdminBannarsController::class);
-        Route::post('/cats/{id}/change-status', [AdminCatsController::class, 'changeStatus'])->name('cats.change-status');
+        Route::post('cats/delete-multiple', [AdminCatsController::class, 'deleteMultiple'])->name('cats.delete.multiple');
         Route::post('cats/delete-multiple', [AdminCatsController::class, 'deleteMultiple'])->name('cats.delete.multiple');
         Route::resource('cats', AdminCatsController::class);
-        Route::post('/collections/{id}/change-status', [AdminCollectionsController::class, 'changeStatus'])->name('collections.change-status');
+        Route::post('collections/delete-multiple', [AdminCollectionsController::class, 'deleteMultiple'])->name('collections.delete.multiple');
         Route::post('collections/delete-multiple', [AdminCollectionsController::class, 'deleteMultiple'])->name('collections.delete.multiple');
         Route::resource('collections', AdminCollectionsController::class);
-        Route::post('/babs/{id}/change-status', [AdminBabsController::class, 'changeStatus'])->name('babs.change-status');
+        Route::post('babs/delete-multiple', [AdminBabsController::class, 'deleteMultiple'])->name('babs.delete.multiple');
         Route::post('babs/delete-multiple', [AdminBabsController::class, 'deleteMultiple'])->name('babs.delete.multiple');
         Route::resource('babs', AdminBabsController::class);
                 Route::prefix('posts')->name('posts.')->group(function () {
                     // Custom non-resource routes first
-                    Route::post('/{id}/change-status', [AdminPostsController::class, 'changeStatus'])->name('change-status');
                     Route::post('/{id}/change-best-seller', [AdminPostsController::class, 'changeBestSeller'])->name('change-best-seller');
                     Route::post('/delete-multiple', [AdminPostsController::class, 'deleteMultiple'])->name('delete.multiple');
                     
@@ -217,7 +210,6 @@ Route::prefix('admin')->name('admin.')->middleware('admin')->group(
                         Route::post('/', [AdminPostOptionsController::class, 'store'])->name('store');
                         Route::get('/{id}/edit', [AdminPostOptionsController::class, 'edit'])->name('edit');
                         Route::put('/{id}', [AdminPostOptionsController::class, 'update'])->name('update');
-                        Route::post('/{id}/change-status', [AdminPostOptionsController::class, 'changeStatus'])->name('change-status');
                         Route::delete('/{id}', [AdminPostOptionsController::class, 'destroy'])->name('destroy');
                         Route::post('/delete-multiple', [AdminPostOptionsController::class, 'deleteMultiple'])->name('delete-multiple');
                     });
@@ -228,7 +220,6 @@ Route::prefix('admin')->name('admin.')->middleware('admin')->group(
                     Route::prefix('{post_id}/prices')->name('prices.filter.')->group(function () {
                         Route::get('/', [AdminPostPriceFilterController::class, 'index'])->name('index');
                         Route::post('/auto-calculate', [AdminPostPriceFilterController::class, 'autoCalculate'])->name('auto-calculate');
-                        Route::post('/{id}/change-status', [AdminPostPriceFilterController::class, 'changeStatus'])->name('change-status');
                         Route::delete('/{id}', [AdminPostPriceFilterController::class, 'destroy'])->name('destroy');
                         Route::post('/delete-multiple', [AdminPostPriceFilterController::class, 'deleteMultiple'])->name('delete-multiple');
                     });
@@ -237,10 +228,10 @@ Route::prefix('admin')->name('admin.')->middleware('admin')->group(
                 // Main Admin posts resource
                 Route::resource('posts', AdminPostsController::class);
 
-                Route::post('/prices/{id}/change-status', [AdminPricesController::class, 'changeStatus'])->name('prices.change-status');
+                Route::post('prices/delete-multiple', [AdminPricesController::class, 'deleteMultiple'])->name('prices.delete.multiple');
                 Route::post('prices/delete-multiple', [AdminPricesController::class, 'deleteMultiple'])->name('prices.delete.multiple');
                 Route::resource('prices', AdminPricesController::class);
-                Route::post('/currencys/{id}/change-status', [AdminCurrencysController::class, 'changeStatus'])->name('currencys.change-status');
+                Route::post('currencys/delete-multiple', [AdminCurrencysController::class, 'deleteMultiple'])->name('currencys.delete.multiple');
                 Route::post('currencys/delete-multiple', [AdminCurrencysController::class, 'deleteMultiple'])->name('currencys.delete.multiple');
                 Route::resource('currencys', AdminCurrencysController::class);
             }

@@ -124,7 +124,7 @@ class AdminBabsController extends Controller {
             $bab = Bab::where('bab_id', $id)->firstOrFail();
             $request->validate(['status' => 'required|in:0,1']);
             
-            $bab->is_active = (bool) $request->status;
+            $bab->is_active = (int) $request->status;
             $bab->save();
 
             if ($request->ajax()) {

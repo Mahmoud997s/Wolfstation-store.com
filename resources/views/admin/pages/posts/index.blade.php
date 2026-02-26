@@ -85,13 +85,21 @@
                                 </td>
                                 <td>
                                     <label class="salla-switch" title="حالة المنتج">
-                                        <input class="status-toggle" type="checkbox" data-id="{{ $post->post_id }}" {{ $post->is_active ? 'checked' : '' }}>
+                                        <input class="status-toggle" type="checkbox" 
+                                            data-id="{{ $post->post_id }}" 
+                                            data-model="post" 
+                                            data-column="is_active"
+                                            {{ $post->is_active ? 'checked' : '' }}>
                                         <span class="salla-slider"></span>
                                     </label>
                                 </td>
                                 <td>
                                     <label class="salla-switch" title="الأكثر مبيعاً">
-                                        <input class="best-seller-toggle" type="checkbox" data-id="{{ $post->post_id }}" {{ $post->is_best_seller ? 'checked' : '' }}>
+                                        <input class="status-toggle" type="checkbox" 
+                                            data-id="{{ $post->post_id }}" 
+                                            data-model="post" 
+                                            data-column="is_best_seller"
+                                            {{ $post->is_best_seller ? 'checked' : '' }}>
                                         <span class="salla-slider"></span>
                                     </label>
                                 </td>
@@ -154,6 +162,5 @@
     <script src="{{ asset('js/shared/checkAll.js') }}?v={{ time() }}"></script>
     <script src="{{ asset('js/Admin/posts/delete_one.js') }}?v={{ time() }}"></script>
     <script src="{{ asset('js/Admin/posts/delete_multiple.js') }}?v={{ time() }}"></script>
-    <script src="{{ asset('js/Admin/posts/change_active.js') }}?v={{ time() }}"></script>
-    <script src="{{ asset('js/Admin/posts/change_best_seller.js') }}?v={{ time() }}"></script>
+    <script src="{{ asset('js/Admin/admin_status.js') }}?v={{ time() }}"></script>
 @endsection

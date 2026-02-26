@@ -82,7 +82,8 @@
                                     <label class="salla-switch">
                                         <input type="checkbox" class="status-toggle" 
                                             {{ $currency->is_active ? 'checked' : '' }}
-                                            data-id="{{ $currency->currencie_id }}">
+                                            data-id="{{ $currency->currencie_id }}"
+                                            data-model="currency">
                                         <span class="salla-slider"></span>
                                     </label>
                                 </td>
@@ -126,6 +127,6 @@
     <script src="{{ asset('js/shared/checkAll.js') }}?v={{ time() }}"></script>
     <script src="{{ asset('js/Admin/currencys/delete_one.js') }}?v={{ time() }}"></script>
     <script src="{{ asset('js/Admin/currencys/delete_multiple.js') }}?v={{ time() }}"></script>
-    <script src="{{ asset('js/Admin/currencys/change_active.js') }}?v={{ time() }}"></script>
+    <script src="{{ asset('js/Admin/admin_status.js') }}?v={{ time() }}"></script>
     <script src="{{ asset('js/Admin/currencys/pagination.js') }}?v={{ time() }}"></script>
 @endsection
