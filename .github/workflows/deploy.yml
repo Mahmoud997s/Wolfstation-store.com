@@ -1,4 +1,4 @@
-name: Deploy to Hostinger
+name: Deploy Website to Hostinger
 
 on:
   push:
@@ -6,40 +6,37 @@ on:
       - main
 
 jobs:
-  deploy:
+  web-deploy:
+    name: 🚀 Deploy
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout Code
-        uses: actions/checkout@v3
+    - name: 🚚 Get latest code
+      uses: actions/checkout@v3
 
-      - name: Deploy Laravel Core
-        uses: SamKirkland/FTP-Deploy-Action@v4.3.4
-        with:
-          server: ${{ secrets.FTP_SERVER }}
-          username: ${{ secrets.FTP_USERNAME_CORE }}
-          password: ${{ secrets.FTP_PASSWORD_CORE }}
-          local-dir: ./
-          server-dir: ./
-          state-name: .ftp-deploy-sync-state-v9.json
-          exclude: |
-            **/public/**
-            **/.git*
-            **/.git*/**
-            **/node_modules/**
-            **/vendor/**
-            .env
-            .github/**
+    # Step 1: Deploy Core Files to Wolf_core
+    - name: 📂 Sync Core Files
+      uses: SamKirkland/FTP-Deploy-Action@v4.3.4
+      with:
+        server: ${{ secrets.FTP_SERVER }}
+        username: ${{ secrets.FTP_USERNAME }}
+        password: ${{ secrets.FTP_PASSWORD }}
+        local-dir: ./
+        server-dir: ./Wolf_core/
+        exclude: |
+          **/.git*
+          **/.git*/**
+          **/node_modules/**
+          **/vendor/**
+          public/**
+          .env
+          storage/*.key
 
-      - name: Deploy Public HTML
-        uses: SamKirkland/FTP-Deploy-Action@v4.3.4
-        with:
-          server: ${{ secrets.FTP_SERVER }}
-          username: ${{ secrets.FTP_USERNAME }}
-          password: ${{ secrets.FTP_PASSWORD }}
-          local-dir: ./public/
-          server-dir: ./
-          state-name: .ftp-deploy-sync-state-public-v9.json
-          exclude: |
-            **/.git*
-            **/.git*/**
-            .github/**
+    # Step 2: Deploy Public Assets to public_html
+    - name: 🌐 Sync Public Assets
+      uses: SamKirkland/FTP-Deploy-Action@v4.3.4
+      with:
+        server: ${{ secrets.FTP_SERVER }}
+        username: ${{ secrets.FTP_USERNAME }}
+        password: ${{ secrets.FTP_PASSWORD }}
+        local-dir: ./public/
+        server-dir: ./public_html/
