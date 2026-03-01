@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="csrf-token" content="{{ csrf_token() }}">
 
-    <title> {{$home_id->title }}</title>
+    <title> {{ $home_id->title ?? 'المتجر الرسمي' }}</title>
     <link rel="icon" href="{{url('homecss/img/logo.png')}}" sizes="32x32">
     
     <!-- Shared CSS Assets (Standardized) -->
@@ -23,8 +23,10 @@
     <link rel="stylesheet" href="{{ asset('css/main/shared/settings.css') }}">
     <link rel="stylesheet" href="{{ asset('css/main/home/bannar.css') }}">
     
+    <link rel="stylesheet" href="{{url('homecss/css/owl.carousel.min.css')}}">
+    <link rel="stylesheet" href="{{url('homecss/css/owl.theme.default.min.css')}}">
     <link rel="stylesheet" href="{{url('homecss/css/styles.css')}}">
-    <link rel="stylesheet" href="{{url('homecss/css/main.css')}}">
+    <link rel="stylesheet" href="{{url('homecss/css/main.css')}}?v=1.3">
 
     <script src="{{url('ajax/jquery.min.js')}}"></script>
     <!-- Lucide Icons -->
@@ -63,9 +65,11 @@
         @include('home.shared.settings')
 
         <!-- WhatsApp Link (Preserved) -->
+        @if(isset($home_id->phone))
         <div class="WahtsApp">
             <a href="https://api.whatsapp.com/send?phone={{$home_id->phone }}"><i class="fa-brands fa-whatsapp"></i></a>
         </div>
+        @endif
     </div>
 
     <!-- Shared JS Assets (Standardized) -->
@@ -194,7 +198,6 @@
         new WOW().init();
     </script>
 
-    <script src="{{url('homecss/js/main.js')}}"></script>
 
 
 </body>

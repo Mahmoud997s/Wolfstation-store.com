@@ -1,0 +1,57 @@
+PROMPT جاهز للـ Agent: تدقيق وترتيب Dashboard بالكامل (RTL)
+
+الهدف:
+حل لخبطة صفحة /admin/posts وباقي صفحات الداشبورد، وترتيب كل العناصر (جداول/هيدر/فوتر/بحث/باچينيشن)
+بشكل احترافي ومتسق على الديسكتوب والموبايل، بدون كسر أي منطق أو Routes أو DB.
+
+قيود صارمة (ممنوعات):
+• No browser. اشتغل من الكود فقط.
+• No formatter / no mass reformatting. Minimal diffs فقط.
+• ممنوع تغيير الـ UI layout جذريًا أو إعادة تصميم — المطلوب ترتيب/محاذاة/spacing/Responsive fixes.
+• ممنوع إضافة Routes/Controllers/DB migrations إلا لو ضرورة قصوى وبإثبات.
+• ممنوع لمس الـ business logic. التعديل يكون CSS/Blade markup بسيط/JS UI فقط.
+• أي تعديل لازم فوقه تعليق عربي يشرح WHY.
+• كل Fix لازم يكون معه Evidence قبل/بعد (snippet صغير) + Root Cause واحد فقط لكل مشكلة.
+
+السياق / المشكلة الظاهرة:
+• صفحة /admin/posts فيها عدم اتزان في الجدول: تكدّس، محاذاة أعمدة مش ثابتة، بحث/شيبس/فوتر خارج الشبكة، باچينيشن مش راكب، وتضارب RTL/LTR.
+• ستايل عام (dark + gold) موجود لكنه غير موحّد في كل الصفحات.
+
+Canonical Flow للتدقيق والإصلاح (اتّبع بالترتيب):
+1) Surface Map: استخرج قائمة صفحات الداشبورد (Routes/Views) المرتبطة بالأدمن (posts, cats, babs, orders, users, settings…).
+2) Base Layout Audit: راجع layout الرئيسي (Blade master) + CSS الأساسي (app.css / dashboard.css / custom.css). حدّد مصدر الـ grid/container الأساسي.
+3) RTL System Check: تأكد أن dir=rtl على html/body والكونتينرات الأساسية، وأن مفيش كلاس/ستايل بيجبر LTR على عناصر الجدول/البحث.
+4) Table Standardization: وحّد قواعد CSS للجداول (بدون إعادة تصميم):
+   - عرض ثابت للأعمدة الحساسة (Actions, Toggles, ID)
+   - overflow-x: auto للجدول على الشاشات الصغيرة
+   - table-layout: fixed + widths للأعمدة الصغيرة عند الحاجة
+5) Controls Row: وحّد صف التحكم أعلى الجدول (بحث + فلاتر + عدّاد النتائج) داخل نفس container/grid وبـ flex مناسب RTL.
+6) Pagination: ثبّت مكان الباچينيشن داخل نفس عرض الجدول، وتأكد من محاذاة الأزرار واتجاهها RTL.
+7) Spacing & Typography: وحّد paddings/margins/font-size/line-height داخل الداشبورد.
+8) Regression Check: grep/search لأي selectors مشتركة اتأثرت، وتأكد إن التعديلات مش هتكسر صفحات تانية.
+9) Deliverables: تقرير نهائي + قائمة ملفات + كل التغييرات Minimal diffs.
+
+Checklist لازم يمشي عليها في كل صفحة:
+✅ كل صفحة داخل container واحد ثابت العرض (max-width) ومتمركزة في الشاشة.
+✅ الهيدر/الناڤ/الفوتر ثابتين ومافيش عناصر طالعة برا الـ container.
+✅ الجدول: الأعمدة مصطفّة، ما فيش سطر بيكسّر العرض، والنص الطويل يتقص/يلتف بشكل منطقي.
+✅ Actions متساوية الحجم والمسافات، ومش بتزق الجدول يمين/شمال.
+✅ Toggles: محاذاة وسط الخلية، ومش بتعمل jitter.
+✅ البحث والفلاتر: ارتفاع موحّد، placeholders RTL، وأيقونات داخل input في مكان صحيح.
+✅ الباچينيشن: واضح ومتمركز/مصطف حسب RTL ومتوافق موبايل.
+✅ Responsive: على <= 768px الجدول يبقى horizontal scroll بدل ما يبوّظ التخطيط.
+✅ Contrast/Readability: النص مقروء على الخلفية الداكنة.
+
+صيغة الإخراج المطلوبة من الـ Agent:
+A) Problem List: المشاكل + Root Cause واحد لكل مشكلة.
+B) Fix Plan: خطة إصلاح قصيرة لكل Root Cause.
+C) Files Changed: الملفات + سبب كل تغيير.
+D) Evidence: قبل/بعد snippets صغيرة لكل Fix.
+E) Regression Notes: grep/search/build check للتأكد من عدم حدوث كسر.
+
+ملاحظات تقنية (إرشادية فقط):
+• استخدم .dash-container { max-width: 1200px; margin: 0 auto; padding: 16px; }
+• لفّ الجدول بـ .table-wrap { overflow-x:auto; } وخلي table { width:100%; table-layout: fixed; }
+• للأعمدة الطويلة: ellipsis/nowrap حيث يلزم.
+• ثبّت عرض actions column وخلي الأيقونات داخل flex gap ثابت.
+• راعي اتجاه الأسهم مع RTL خصوصًا في pagination.

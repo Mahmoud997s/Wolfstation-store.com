@@ -10,6 +10,7 @@ use App\Models\User;
 use App\Models\Verify;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Validator;
 use Laravel\Socialite\Facades\Socialite;
@@ -47,11 +48,9 @@ class MainAuthController extends Controller
             return redirect()->back()->withErrors($validator)->withInput();
         }
 
-        $user = User::where('email', $request->email)
-            ->where('pass', sha1($request->password))
-            ->first();
+        $user = User::where('email', $request->email)->first();
 
-        if (!$user) {
+        if (!$user || !$this->checkPassword($request->password, $user)) {
             if ($request->ajax()) {
                 return response()->json([
                     'success' => false,
@@ -109,7 +108,7 @@ class MainAuthController extends Controller
             'name' => $request->input('name'),
             'email' => $request->input('email'),
             'phone' => $request->input('phone'),
-            'pass' => sha1($request->input('password')),
+            'pass' => Hash::make($request->input('password')),
             'onlin' => '1',
             'shoo' => '1',
         ]);
@@ -182,7 +181,7 @@ class MainAuthController extends Controller
                     'name' => $socialUser->getName(),
                     'email' => $socialUser->getEmail(),
                     'phone' => '0000000000', // قيمة افتراضية لأن الهاتف مطلوب
-                    'pass' => sha1(\Illuminate\Support\Str::random(16)), // كلمة مرور عشوائية
+                    'pass' => Hash::make(\Illuminate\Support\Str::random(16)), // كلمة مرور عشوائية
                     'shoo' => '1', // مفعل
                     'onlin' => '1',
                 ]);
@@ -196,5 +195,28 @@ class MainAuthController extends Controller
         } catch (\Exception $e) {
             return redirect()->route('user.login')->with('error', 'فشل تسجيل الدخول بواسطة Google: ' . $e->getMessage());
         }
+    }
+
+    /**
+     * Check password against bcrypt (new) or SHA1 (legacy).
+     * Auto-upgrades SHA1 hashes to bcrypt on successful match.
+     */
+    private function checkPassword(string $plaintext, User $user): bool
+    {
+        $hash = $user->pass;
+
+        // Try bcrypt first (new format)
+        if (Hash::check($plaintext, $hash)) {
+            return true;
+        }
+
+        // Fallback to legacy SHA1
+        if ($hash === sha1($plaintext)) {
+            // Auto-upgrade to bcrypt
+            $user->update(['pass' => Hash::make($plaintext)]);
+            return true;
+        }
+
+        return false;
     }
 }

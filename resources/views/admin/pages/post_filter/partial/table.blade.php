@@ -1,16 +1,16 @@
 @if ($prices->count() > 0)
-    <div class="salla-table-wrap mx-4 mb-4" style="overflow-x: auto; -webkit-overflow-scrolling: touch;">
-        <table id="dataTable" class="salla-table text-center" style="min-width: 800px;"
+    <div class="salla-table-wrap" style="overflow-x: auto; -webkit-overflow-scrolling: touch;">
+        <table id="dataTable" class="salla-table text-center"
             data-select-all="tableSelectAll" data-bulk-delete-btn="tableBulkDelete"
             data-selected-count="tableSelectedCount">
             <thead>
                 <tr>
-                    <th style="width: 40px;"><input type="checkbox" class="px-checkbox" id="tableSelectAll"></th>
-                    <th class="sortable text-center">#</th>
+                    <th class="col-id"><input type="checkbox" class="px-checkbox" id="tableSelectAll"></th>
+                    <th class="sortable text-center" style="width: 60px;">#</th>
                     <th class="sortable text-center">العملة</th>
                     <th class="sortable text-center">السعر</th>
-                    <th class="sortable text-center">الحالة</th>
-                    <th class="text-center">الإجراءات</th>
+                    <th class="sortable text-center col-status">الحالة</th>
+                    <th class="text-center col-actions">الإجراءات</th>
                 </tr>
             </thead>
             <tbody>

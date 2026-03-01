@@ -68,84 +68,12 @@ class OrderController extends Controller
         ));
     }
 
-    /**
-     * Show the form for creating a new resource.
-     */
+    /*
     public function create_order()
     {
-        if (!Auth::check()) {
-            return redirect('/user/login');
-        }
-        $user = Auth::user();
-        $user_id = $user->user_id;
-
-        $all_langauges = Language::where('is_active', 1)->orderByDesc('language_id')->get();
-        $all_currencys = Currency::where('is_active', 1)->orderByDesc('currencie_id')->get();
-        $promotions = Promotion::get();
-        $coupons = Coupon::get();
-        $posts = Post::get();
-        $orders = Order::where('user_id', $user_id)->get();
-        $carts = Cart::where('user_id', $user_id)->get();
-        $user_data = User::where('user_id', $user_id)->first();
-        $favs = Like::where('user_id', $user_id)->get();
-        $plans = Plan::get();
-
-        return view('home.Ar.manual_pay', compact(
-            'all_langauges',
-            'all_currencys',
-            'posts',
-            'favs',
-            'orders',
-            'carts',
-            'user_data',
-            'plans',
-            'promotions',
-            'coupons'
-        ));
+        ... (deprecated)
     }
-
-    /**
-     * Store a newly created resource in storage.
-     */
-    public function addorder(Request $request, $cost_dis)
-    {
-        if (!Auth::check()) {
-            return redirect('/user/login');
-        }
-        $user = Auth::user();
-
-        $order = new Order();
-        $order->user_id = $user->user_id;
-
-        // Capture phone and address from form
-        $order->phone = $request->input('phone');
-        // $order->address = $request->input('address'); // Uncomment if address column exists
-
-        // ✅ تعليق عربي: حفظ الطلب أولاً للحصول على ID
-        $order->order_number = 'TEMP'; // قيمة مؤقتة
-        $order->shoo = 0;
-        $order->track = 1; // تعيين الحالة الأولى: تم الاستلام
-        $order->instok = 0;
-        $order->cost = $cost_dis;
-        $order->total_amount = $cost_dis;
-        $order->le = $cost_dis;
-
-        // Check for applied coupon from request query string
-        $couponCode = $request->query('coupon');
-        if($couponCode && session()->has('applied_coupon')) {
-            $appliedCoupon = session('applied_coupon');
-            if($appliedCoupon['code'] === $couponCode) {
-                $order->text_msg = "[تم استخدام كوبون مبدئي: " . $couponCode . " بقيمة خصم: " . $appliedCoupon['cost'] . "]";
-            }
-        }
-
-        $order->save();
-
-        $order->order_number = Order::generateOrderNumber();
-        $order->save();
-
-        return redirect('/manual_pay');
-    }
+    */
 
     /**
      * Display the specified resource.

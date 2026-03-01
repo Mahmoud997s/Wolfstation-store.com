@@ -187,21 +187,23 @@
                     </button>
                 </div>
 
-                @auth
-                    {{-- Wishlist --}}
-                    <a href="{{ route('fav.index') }}" class="nav-icon-btn position-relative text-decoration-none mobile-hide-icon">
-                        <i class="fa-solid fa-heart"></i>
-                        {{-- [تعليق عربي] إضافة (?? 0) لمنع خطأ undefined variable عند استدعاء الهيدر في صفحات لا تمرر هذه المتغيرات --}}
-                        @if(($fav_count ?? 0) > 0)
-                            <span class="fav-badge">{{ $fav_count ?? 0 }}</span>
-                        @endif
-                    </a>
+                {{-- Wishlist (Universal) --}}
+                <a href="{{ route('fav.index') }}" class="nav-icon-btn position-relative text-decoration-none mobile-hide-icon">
+                    <i class="fa-solid fa-heart"></i>
+                    @php 
+                        $actual_fav_count = $fav_count ?? session('countfav') ?? 0;
+                    @endphp
+                    @if($actual_fav_count > 0)
+                        <span class="fav-badge">{{ $actual_fav_count }}</span>
+                    @endif
+                </a>
 
+                @auth
                     {{-- Cart --}}
                     <a href="{{ route('cart.index') }}" class="nav-icon-btn position-relative text-decoration-none">
                         <i class="fa-solid fa-cart-shopping"></i>
-                        @if(($cart_count ?? 0) > 0)
-                            <span class="cart-badge">{{ $cart_count ?? 0 }}</span>
+                        @if(($cart_count ?? session('countcart') ?? 0) > 0)
+                            <span class="cart-badge">{{ $cart_count ?? session('countcart') ?? 0 }}</span>
                         @endif
                     </a>
 
@@ -211,7 +213,6 @@
                             aria-expanded="false" data-bs-display="static">
                             <i class="fa-solid fa-circle-user"></i>
                         </button>
-                        {{-- [تعليق عربي] تصحيح التموضع: استخدام start بدلاً من end لأن البوتستراب LTR ويسبب إزاحة القائمة خارج الشاشة في الوضع العربي --}}
                         <ul class="dropdown-menu dropdown-menu-start nav-dd-menu dd-open-right" aria-labelledby="profileDropdown">
                             <li>
                                 <a class="dropdown-item" href="{{ route('profile', Auth::id()) }}">
@@ -219,7 +220,6 @@
                                 </a>
                             </li>
                             <li>
-                                {{-- [تعديل] طلباتي لازم تودّي لنفس صفحة الطلبات --}}
                                 <a class="dropdown-item" href="{{ route('orderuser') }}">
                                     <i class="fa-solid fa-clipboard-list me-2"></i> {{ __('main.my_orders') ?? 'طلباتي' }}
                                 </a>
@@ -250,8 +250,8 @@
                    {{-- Guest Layout: Cart + Login Interface --}}
                    <a href="{{ route('cart.index') }}" class="nav-icon-btn position-relative text-decoration-none">
                         <i class="fa-solid fa-cart-shopping"></i>
-                        @if($cart_count > 0)
-                            <span class="cart-badge">{{ $cart_count }}</span>
+                        @if(($cart_count ?? session('countcart') ?? 0) > 0)
+                            <span class="cart-badge">{{ $cart_count ?? session('countcart') ?? 0 }}</span>
                         @endif
                     </a>
                     

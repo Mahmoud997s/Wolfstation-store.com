@@ -52,6 +52,8 @@ class PostController extends Controller {
         $post->iframe = $request->iframe;
         $post->iframe2 = $request->iframe2;
         $post->ask = $request->ask;
+        $post->le = $request->le ?? 0;
+        $post->old_price = $request->old_price;
         $post->is_active = 0;
 
         if ($request->hasFile('img')) {
@@ -96,6 +98,8 @@ class PostController extends Controller {
                 'iframe'        => $request->iframe,
                 'iframe2'       => $request->iframe2,
                 'ask'           => $request->ask,
+                'le'            => $request->le ?? $post->le,
+                'old_price'     => $request->old_price,
                 'sales_count'   => $request->sales_count,
             ]
         );

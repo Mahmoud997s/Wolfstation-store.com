@@ -79,7 +79,84 @@ jQuery(document).ready(function ($) {
             nav_sidebar.classList.toggle("open_nav_sidebar");
         });
     }
+
+    /* =========================================
+        WS OVERLAY SYSTEM - INTELLIGENT HANDLER
+        تعليق عربي: نظام القوائم العائمة الذكي - يتعامل مع التموضع والإغلاق التلقائي
+       ========================================= */
+    const portal = $('#ui-portal');
+
+    $(document).on('click', '[data-overlay-target]', function (e) {
+        e.preventDefault();
+        e.stopPropagation();
+
+        const btn = $(this);
+        const targetId = btn.data('overlay-target');
+        const template = document.getElementById(targetId);
+
+        if (!template) return;
+
+        // Close any existing
+        closeAllOverlays();
+
+        // Create backdrop and card
+        const backdrop = $('<div class="ws-overlay-backdrop"></div>');
+        const card = $('<div class="ws-overlay-card"></div>');
+        
+        card.html(template.innerHTML);
+        portal.append(backdrop).append(card);
+
+        // Calculate Position
+        const rect = btn[0].getBoundingClientRect();
+        const cardWidth = 220; // assumed min-width
+        const spaceBelow = window.innerHeight - rect.bottom;
+        const spaceAbove = rect.top;
+
+        let top = rect.bottom + 8;
+        let left = rect.left + (rect.width / 2) - (cardWidth / 2);
+
+        // Keep inside horizontal bounds
+        if (left < 10) left = 10;
+        if (left + cardWidth > window.innerWidth - 10) {
+            left = window.innerWidth - cardWidth - 10;
+        }
+
+        // Smart Vertical Flipping
+        if (spaceBelow < 250 && spaceAbove > spaceBelow) {
+            top = rect.top - 10;
+            card.css('transform-origin', 'bottom center');
+            card.css('top', 'auto').css('bottom', (window.innerHeight - rect.top + 8) + 'px');
+        } else {
+            card.css('transform-origin', 'top center');
+            card.css('top', top + 'px');
+        }
+
+        card.css('left', left + 'px');
+        card.css('width', cardWidth + 'px');
+
+        // Show with animation
+        setTimeout(() => card.addClass('active'), 10);
+
+        // Bind Close Events
+        backdrop.on('click', closeAllOverlays);
+    });
+
+    $(document).on('keydown', function (e) {
+        if (e.key === 'Escape') closeAllOverlays();
+    });
+
+    function closeAllOverlays() {
+        const overlays = $('.ws-overlay-card');
+        const backdrops = $('.ws-overlay-backdrop');
+
+        overlays.removeClass('active');
+        setTimeout(() => {
+            overlays.remove();
+            backdrops.remove();
+        }, 200);
+    }
 });
+
 
 // Clear Function
 function clearAll() {

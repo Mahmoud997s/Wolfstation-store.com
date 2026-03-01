@@ -25,6 +25,18 @@
                     <h3>{{ __('main.vip') }}</h3>
                     <div class="counter-value" data-count="500">0</div>
                 </div>
+
+                <div class="col-lg-3 box">
+                    <i class="fa-solid fa-shield-halved"></i>
+                    <h3>دفع آمن</h3>
+                    <div class="stat-label">100%</div>
+                </div>
+
+                <div class="col-lg-3 box">
+                    <i class="fa-solid fa-rotate-left"></i>
+                    <h3>ضمان استرداد</h3>
+                    <div class="stat-label">30 يوم</div>
+                </div>
             </div>
         </div>
     </div>

@@ -1,5 +1,5 @@
-@extends('home.Ar.head')
-@section('content')
+﻿@extends('layouts.home')
+@section('styles')
 <style>
     .contact-page-wrapper {
         min-height: 100vh;
@@ -196,6 +196,9 @@
         }
     }
 </style>
+@endsection
+
+@section('content')
 
 <div class="contact-page-wrapper" dir="rtl">
     <div class="glass-contact-card">

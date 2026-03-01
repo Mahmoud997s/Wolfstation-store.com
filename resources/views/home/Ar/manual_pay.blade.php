@@ -334,6 +334,59 @@
         border-color: var(--wolf-gold);
         background: #333;
     }
+
+    /* Phone Input Group */
+    .phone-input-group {
+        display: flex;
+        direction: ltr !important; 
+        background: var(--wolf-dark);
+        border: 1px solid var(--wolf-border) !important;
+        border-radius: 8px !important;
+        overflow: hidden;
+        transition: border-color 0.3s;
+        height: 46px;
+    }
+
+    .phone-input-group:focus-within {
+        border-color: var(--wolf-gold) !important;
+        box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.15);
+    }
+
+    .country-code-select {
+        background: var(--wolf-surface-lighter) !important;
+        border: none !important;
+        border-right: 1px solid var(--wolf-border) !important;
+        border-radius: 0 !important;
+        color: #fff !important;
+        width: 100px !important;
+        min-width: 100px;
+        height: 100% !important;
+        padding: 0 10px !important;
+        font-size: 14px !important;
+        cursor: pointer;
+        text-align: center !important;
+        appearance: none;
+        -webkit-appearance: none;
+    }
+
+    .phone-input {
+        flex: 1;
+        background: transparent !important;
+        border: none !important;
+        border-radius: 0 !important;
+        color: #fff !important;
+        height: 100% !important;
+        padding: 10px 15px !important;
+        font-size: 14px !important;
+        direction: ltr !important;
+        text-align: left !important;
+    }
+
+    .phone-input::placeholder {
+        text-align: right !important;
+        direction: rtl !important;
+        color: var(--wolf-text-muted) !important;
+    }
 </style>
 
 @include('partials.proof_overlay')
@@ -348,7 +401,7 @@
                     بيانات السداد والطلب
                 </h2>
 
-                <form method="POST" action="{{ route('addordercon', $order->order_id ?? 0) }}" id="paymentForm">
+                <form method="POST" action="{{ route('addordercon', 0) }}" id="paymentForm">
                     @csrf
                     
                     <div class="mb-4">
@@ -441,7 +494,24 @@
 
                     <div class="mb-3">
                         <label class="form-label">رقم الهاتف <span style="color:red">*</span></label>
-                        <input name="phone" class="form-control" placeholder="07XXXXXXXX" required type="tel" value="{{ $order->phone ?? '' }}" />
+                        <div class="phone-input-group">
+                            <select id="countryCodeSelect" class="country-code-select">
+                                <option value="+962">🇯🇴 +962</option>
+                                <option value="+20">🇪🇬 +20</option>
+                                <option value="+966">🇸🇦 +966</option>
+                                <option value="+971">🇦🇪 +971</option>
+                                <option value="+965">🇰🇼 +965</option>
+                                <option value="+974">🇶🇦 +974</option>
+                                <option value="+968">🇴🇲 +968</option>
+                                <option value="+973">🇧🇭 +973</option>
+                                <option value="+1">🇺🇸 +1</option>
+                                <option value="+44">🇬🇧 +44</option>
+                                <option value="+90">🇹🇷 +90</option>
+                                <option value="+49">🇩🇪 +49</option>
+                            </select>
+                            <input id="phoneInput" class="phone-input" placeholder="ادخل رقمك هنا..." required type="tel" value="{{ str_replace(['+962', '+20', '+966', '+971', '+965', '+974', '+968', '+973', '+1', '+44', '+90', '+49'], '', $order->phone ?? '') }}" />
+                        </div>
+                        <input type="hidden" name="phone" id="finalPhoneInput" value="{{ $order->phone ?? '' }}">
                     </div>
 
                     <div class="mb-3">
@@ -670,6 +740,26 @@
         });
     });
 
+    // Auto-preselect phone code and number if existing
+    document.addEventListener('DOMContentLoaded', function() {
+        const fullPhone = "{{ $order->phone ?? '' }}";
+        if (fullPhone.startsWith('+')) {
+            const select = document.getElementById('countryCodeSelect');
+            const phoneInput = document.getElementById('phoneInput');
+            
+            // Loop through options to find matching prefix (longest first)
+            const sortedOptions = Array.from(select.options).sort((a, b) => b.value.length - a.value.length);
+            
+            for (let opt of sortedOptions) {
+                if (fullPhone.startsWith(opt.value)) {
+                    select.value = opt.value;
+                    phoneInput.value = fullPhone.substring(opt.value.length);
+                    break;
+                }
+            }
+        }
+    });
+
     // AJAX Handling
     document.getElementById("paymentForm").onsubmit = function(e) {
         e.preventDefault(); 
@@ -688,6 +778,11 @@
         status.innerText = "";
 
         const formData = new FormData(form);
+        
+        // Combine Phone Code and Number
+        const code = document.getElementById('countryCodeSelect').value;
+        const num = document.getElementById('phoneInput').value;
+        formData.set('phone', code + num);
         
         fetch(form.action, {
             method: 'POST',

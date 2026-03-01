@@ -175,6 +175,10 @@ body.dark_mode .option-label {
 
 .option-checkbox-item {
     position: relative;
+    flex: 0 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
 }
 
 .option-checkbox-input {
@@ -183,41 +187,56 @@ body.dark_mode .option-label {
 }
 
 .option-checkbox-label {
-    display: flex;
+    display: inline-flex;
     align-items: center;
+    justify-content: center;
     gap: 8px;
-    padding: 12px 20px;
-    background: #f7fafc;
-    border: 2px solid #e2e8f0;
-    border-radius: 8px;
+    padding: 6px 16px;
+    background: var(--surface-elevated, #f7fafc);
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
     cursor: pointer;
-    transition: all 0.3s ease;
-    font-size: 14px;
-    font-weight: 500;
+    transition: all 0.25s ease;
+    font-size: 13px;
+    font-weight: 600;
+    color: #4a5568;
+    width: auto;
+    white-space: nowrap;
 }
 
 body.dark_mode .option-checkbox-label {
-    background: #2d2d2d;
-    border-color: #4a5568;
-}
-
-.option-checkbox-input:checked+.option-checkbox-label {
-    background: var(--btnColor);
-    border-color: var(--btnColor);
-    color: white;
+    background: var(--surface-elevated, #1a1a1a);
+    border-color: #2a2a2a;
+    color: #a0aec0;
 }
 
 .option-checkbox-label:hover {
-    border-color: var(--btnColor);
+    border-color: rgba(212,175,55,0.4);
+    background: rgba(212,175,55,0.06);
+    transform: translateY(-1px);
+}
+body.dark_mode .option-checkbox-label:hover {
+    color: #e2e8f0;
 }
 
-.option-price {
+.option-checkbox-input:checked+.option-checkbox-label {
+    background: linear-gradient(135deg, var(--gold, #D4AF37) 0%, #c9a020 100%) !important;
+    border-color: var(--gold, #D4AF37) !important;
+    color: #000 !important;
+    font-weight: 800 !important;
+    box-shadow: 0 4px 18px rgba(212, 175, 55, 0.3), inset 0 1px 0 rgba(255,255,255,0.2);
+    transform: translateY(-1px);
+}
+
+.option-price-below {
+    font-size: 11px;
+    color: var(--gold, #D4AF37);
     font-weight: 600;
-    color: var(--btnColor);
-}
-
-.option-checkbox-input:checked+.option-checkbox-label .option-price {
-    color: white;
+    text-align: center;
+    margin-top: 6px;
+    direction: ltr;
+    unicode-bidi: isolate;
+    opacity: 0.9;
 }
 
 .form-input {
@@ -243,21 +262,27 @@ body.dark_mode .form-input {
 }
 
 .price-summary-box {
-    background: linear-gradient(135deg, #f7fafc, #edf2f7);
-    border: 2px solid var(--btnColor);
-    border-radius: 12px;
-    padding: 20px;
-    margin-top: 20px;
+    background: linear-gradient(135deg, rgba(20, 20, 20, 0.75), rgba(30, 30, 30, 0.6));
+    backdrop-filter: blur(25px);
+    -webkit-backdrop-filter: blur(25px);
+    border: 1px solid rgba(212, 175, 55, 0.2);
+    border-radius: 16px;
+    padding: 24px;
+    margin-top: 25px;
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.04);
 }
 
 body.dark_mode .price-summary-box {
-    background: linear-gradient(135deg, #2d2d2d, #1a1a1a);
+    background: linear-gradient(135deg, rgba(20, 20, 20, 0.75), rgba(30, 30, 30, 0.6));
+    border: 1px solid rgba(212, 175, 55, 0.2);
 }
 
 .price-summary-label {
-    font-size: 14px;
-    color: #718096;
+    font-size: 13px;
+    color: #a0aec0;
     margin-bottom: 8px;
+    font-weight: 600;
 }
 
 body.dark_mode .price-summary-label {
@@ -265,39 +290,51 @@ body.dark_mode .price-summary-label {
 }
 
 .price-summary-amount {
-    font-size: 36px;
-    font-weight: 700;
-    color: var(--btnColor);
+    font-size: 32px;
+    font-weight: 900;
+    color: var(--gold, #D4AF37);
+    text-shadow: 0 0 15px rgba(212, 175, 55, 0.3);
+    font-family: 'Fredoka', sans-serif;
+    letter-spacing: -0.5px;
 }
 
 .reserve-button {
     width: 100%;
-    padding: 16px 24px;
-    background: linear-gradient(135deg, var(--btnColor), #2d5aa0);
-    color: white;
-    border: none;
-    border-radius: 8px;
+    padding: 14px 24px;
+    background: rgba(212, 175, 55, 0.08);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    color: var(--gold, #D4AF37);
+    border: 1px solid rgba(212, 175, 55, 0.2);
+    border-radius: 12px;
     font-size: 16px;
-    font-weight: 600;
+    font-weight: 800;
     cursor: pointer;
     transition: all 0.3s ease;
     margin-top: 20px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    display: flex;
+    justify-content: center;
+    align-items: center;
 }
 
 .reserve-button:hover:not(:disabled) {
-    background: linear-gradient(135deg, #166088, #2d5aa0);
+    background: rgba(212, 175, 55, 0.15);
+    border-color: rgba(212, 175, 55, 0.4);
     transform: translateY(-2px);
-    box-shadow: 0 6px 15px rgba(45, 90, 160, 0.3);
+    box-shadow: 0 8px 25px rgba(212, 175, 55, 0.25);
+    color: #e5c158;
 }
 
 .reserve-button:disabled {
-    background: #cbd5e0;
+    background: rgba(255, 255, 255, 0.1);
+    color: #666;
     cursor: not-allowed;
-    opacity: 0.7;
+    box-shadow: none;
 }
 
 body.dark_mode .reserve-button:disabled {
-    background: #4a5568;
+    background: rgba(255, 255, 255, 0.05);
 }
 
 .unavailable-message {

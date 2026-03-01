@@ -11,12 +11,17 @@ class Like extends Model {
 
     protected $fillable = [
         'user_id',
+        'session_id',
+        'post_id',
         'post_con_id'
     ];
     public function user() {
         return $this->belongsTo(User::class, 'user_id', 'user_id');
     }
     public function post() {
-        return $this->belongsTo(Post::class, 'post_con_id', 'post_id');
+        return $this->belongsTo(Post::class, 'post_id', 'post_id');
+    }
+    public function post_con() {
+        return $this->belongsTo(Post_con::class, 'post_con_id', 'post_con_id');
     }
 }

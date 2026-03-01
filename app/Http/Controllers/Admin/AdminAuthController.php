@@ -7,6 +7,7 @@ use App\Models\Admin;
 use App\Models\Setting;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Session;
+use Illuminate\Support\Facades\Hash;
 
 class AdminAuthController extends Controller
 {
@@ -22,11 +23,14 @@ class AdminAuthController extends Controller
             'pass' => 'required|min:6|max:255'
         ]);
 
-        $admin = Admin::where('email', $request->email)
-            ->where('pass', sha1($request->pass))
-            ->first();
+        $admin = Admin::where('email', $request->email)->first();
 
-        if ($admin) {
+        if ($admin && strlen($admin->pass) == 40 && $admin->pass === sha1($request->pass)) {
+            // Auto-upgrade legacy SHA1 to bcrypt
+            $admin->update(['pass' => Hash::make($request->pass)]);
+        }
+
+        if ($admin && Hash::check($request->pass, $admin->pass)) {
             if ($admin->shoo != 1) {
                 return back()->with('error', 'الحساب غير نشط. تواصل مع المسؤول.');
             }

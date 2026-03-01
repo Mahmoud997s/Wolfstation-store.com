@@ -245,7 +245,7 @@ function proceedToCheckout() {
     const absoluteTotal = total * cartConfig.currencyCost;
 
     // Append coupon if applied?
-    let url = `${cartConfig.addOrderUrl}/${absoluteTotal}`;
+    let url = cartConfig.addOrderUrl;
     if (appliedDiscount > 0) {
         const code = document.getElementById('coupon_code').value.trim();
         url += `?coupon=${code}`;
@@ -274,18 +274,22 @@ function handleConditionalOptions(cartId) {
         const dependsValue = group.getAttribute('data-depends-value');
 
         if (dependsOn && dependsValue) {
-            // Check if the parent option with the required value is checked (for inputs)
-            let isParentChecked = wrapper.querySelector(`input.cart-option-input:checked[value="${dependsValue}"]`) !== null;
+            let isParentChecked = false;
             
-            // Check selects
-            if (!isParentChecked) {
-                const selects = wrapper.querySelectorAll(`select.cart-option-input`);
-                selects.forEach(sel => {
-                    if (sel.value === dependsValue) {
+            // تحقق من جميع المدخلات المحددة (سواء كانت radio أو select)
+            const parentElements = wrapper.querySelectorAll(`.cart-option-input`);
+            
+            parentElements.forEach(el => {
+                if(el.tagName.toLowerCase() === 'select') {
+                    if (el.value === dependsValue) isParentChecked = true;
+                } else if (el.type === 'radio' && el.checked) {
+                    if (el.value === dependsValue || el.dataset.name === dependsValue) {
+                        isParentChecked = true;
+                    } else if (el.nextElementSibling && el.nextElementSibling.textContent.trim() === dependsValue) {
                         isParentChecked = true;
                     }
-                });
-            }
+                }
+            });
             
             if (isParentChecked) {
                 group.style.display = 'block';

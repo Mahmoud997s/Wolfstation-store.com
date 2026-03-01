@@ -164,23 +164,17 @@ class MainIndexController extends Controller
                 ->get();
 
             foreach ($suggested_posts as $post) {
-                $post->converted_price = number_format($post->le / session('currencie_cost', 1), 2, '.', '');
-                $is_like = false;
-                if (Auth::check()) {
-                    $is_like = Like::where('user_id', Auth::id())->where('post_id', $post->post_id)->exists();
-                }
-                $post->is_like = $is_like;
+            $post->converted_price = $post->converted_price;
+            $post->converted_old_price = $post->converted_old_price;
+            $post->is_like = Auth::check() ? Like::where('user_id', Auth::id())->where('post_id', $post->post_id)->exists() : false;
             }
         }
 
         // ✅ إضافة البيانات الناقصة لتصميم البطاقات الحديث
         foreach ($all_posts as $post) {
-            $post->converted_price = number_format($post->le / session('currencie_cost', 1), 2, '.', '');
-            $is_like = false;
-            if (Auth::check()) {
-                $is_like = Like::where('user_id', Auth::id())->where('post_id', $post->post_id)->exists();
-            }
-            $post->is_like = $is_like;
+            $post->converted_price = $post->converted_price;
+            $post->converted_old_price = $post->converted_old_price;
+            $post->is_like = Auth::check() ? Like::where('user_id', Auth::id())->where('post_id', $post->post_id)->exists() : false;
         }
 
         $collection_cons = Collection_con::where('instok', 1)->orderByDesc('updated_at')->get();

@@ -29,7 +29,7 @@ class AddToCartAnimation {
      * 2. (url, postId) -> Legacy patterns
      * 3. (postId, redirectAfter) -> Product Detail page
      */
-    async addToCart(arg1, arg2, arg3) {
+    async addToCart(arg1, arg2, arg3, arg4) {
         let postId, imageElement, route, options = null, redirectAfter = null;
 
         // Detect signature
@@ -38,18 +38,20 @@ class AddToCartAnimation {
             route = arg1;
             postId = arg2;
         } else if (arg2 && (arg2 instanceof HTMLElement || arg2.jquery)) {
-            // Signature (postId, imageElement, route)
+            // Signature (postId, imageElement, route, redirectAfter)
             postId = arg1;
             imageElement = arg2.jquery ? arg2[0] : arg2;
             route = arg3;
+            redirectAfter = arg4;
         } else {
             // Signature (postId, redirectAfter) -> Usually Product Detail
             postId = arg1;
             redirectAfter = arg2;
-            // Check for product options if on product detail page
-            if (window.productConfig) {
-                options = this.collectProductOptions();
-            }
+        }
+
+        // Always check for product options if on product detail page
+        if (window.productConfig) {
+            options = this.collectProductOptions();
         }
 
         if (!this.cartIcon) this.init();
@@ -65,7 +67,7 @@ class AddToCartAnimation {
 
         try {
             // 2. Start AJAX Parallel to Animation
-            const ajaxPromise = this.sendAjaxRequest(postId, route, options);
+            const ajaxPromise = this.sendAjaxRequest(postId, options, route, redirectAfter);
 
             /* 3. Trigger "Fly to Cart" if we have an image
             if (imageElement && this.cartIcon && typeof gsap !== 'undefined') {
@@ -114,38 +116,44 @@ class AddToCartAnimation {
             const card = imageElement.closest(".product-card-login-style") || imageElement.closest(".product-card");
             if (card) return card.querySelector("button[onclick*='addToCart']");
         }
-        return document.querySelector(`button[data-post-id="${postId}"]`) || 
+        return document.querySelector(`button[data-post-id="${postId}"]`) ||
                document.querySelector(`button[onclick*="addToCart(${postId}"]`);
     }
 
     collectProductOptions() {
         const options = {};
-        // Pricing options
+
+        // 1. Paid options (Checkboxes with price)
         document.querySelectorAll('.option-price-checkbox:checked').forEach(cb => {
             const optId = cb.id.replace('option-', '');
-            options[`opt_${optId}`] = optId;
+            if (!options[`opt_${optId}`]) options[`opt_${optId}`] = [];
+            options[`opt_${optId}`].push(optId);
         });
-        // Text inputs
+
+        // 2. Custom text inputs
         document.querySelectorAll('.custom-option-input').forEach(input => {
             if (input.value.trim() !== '') {
-                const inputName = input.dataset.inputName || `input_${input.dataset.inputId}`;
-                options[inputName] = input.value;
+                // Try several ways to get the name
+                const name = input.dataset.inputName || input.getAttribute('name') || `input_${input.dataset.inputId}`;
+                options[name] = input.value.trim();
             }
         });
-        // Select groups
+
+        // 3. Selection groups (Selects or other checkboxes)
         document.querySelectorAll('.custom-option-select:checked').forEach(cb => {
-            const optionName = cb.dataset.optionName || `selectGroup_${cb.dataset.optionId}`;
-            if (!options[optionName]) options[optionName] = [];
-            options[optionName].push(cb.dataset.name);
+            const groupName = cb.dataset.optionName || cb.getAttribute('name') || `select_${cb.dataset.optionId}`;
+            if (!options[groupName]) options[groupName] = [];
+            options[groupName].push(cb.dataset.name || cb.value);
         });
-        return options;
+
+        return Object.keys(options).length > 0 ? options : null;
     }
 
     animateFlyToCart(sourceImg) {
         const imgRect = sourceImg.getBoundingClientRect();
         const cartRect = this.cartIcon.getBoundingClientRect();
         const clone = sourceImg.cloneNode(true);
-        
+
         Object.assign(clone.style, {
             position: 'fixed',
             top: `${imgRect.top}px`,
@@ -218,9 +226,18 @@ class AddToCartAnimation {
         });
     }
 
-    async sendAjaxRequest(postId, route, options) {
+    async sendAjaxRequest(postId, options, route, redirectAfter) {
         const token = document.querySelector('meta[name="csrf-token"]')?.content;
-        let url = route || `/user/addcartpost/${postId}`;
+        
+        // Prioritize productConfig.cartStoreRoute if on product page
+        let url = route;
+        if (!url && window.productConfig && window.productConfig.cartStoreRoute) {
+            url = window.productConfig.cartStoreRoute;
+        }
+        
+        if (!url) {
+            url = `/user/addcartpost/${postId}`;
+        }
         
         // Fix URL if it's dynamic
         if (url.includes('addcartpost') && !url.match(/\d+$/)) {
@@ -229,17 +246,24 @@ class AddToCartAnimation {
 
         const body = options ? { post_id: postId, options: options } : { post_id: postId, add: 1 };
 
-        const response = await fetch(url, {
-            method: "POST",
-            headers: {
-                "Content-Type": "application/json",
-                "X-CSRF-TOKEN": token,
-                "X-Requested-With": "XMLHttpRequest",
-                Accept: "application/json",
-            },
-            body: JSON.stringify(body)
+        return new Promise((resolve, reject) => {
+            $.ajax({
+                url: url,
+                type: 'POST',
+                data: body,
+                headers: {
+                    'X-CSRF-TOKEN': window.productConfig?.csrfToken || token,
+                    "X-Requested-With": "XMLHttpRequest",
+                    Accept: "application/json",
+                },
+                success: (response) => {
+                    resolve(response);
+                },
+                error: (jqXHR, textStatus, errorThrown) => {
+                    reject(new Error(jqXHR.responseJSON?.message || errorThrown || "AJAX request failed"));
+                }
+            });
         });
-        return await response.json();
     }
 
     updateCartCount(count) {

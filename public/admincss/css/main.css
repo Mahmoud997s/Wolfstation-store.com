@@ -1506,3 +1506,32 @@ input:checked + .slider:before {
   background-color: rgba(212, 175, 55, 0.2) !important;
   border-color: var(--btnColor) !important;
 }
+
+/* DEBUG */
+html{ outline: 6px solid red !important; }
+
+/* FIX: منع انقلاب ترتيب الأدمن */
+#content, #content-wrapper, .dash-container {
+  display: flex !important;
+  flex-direction: column !important;
+  min-height: 100vh !important;
+}
+
+/* FIX: رجّع الـ topbar فوق بدل ما يبقى تحت/في النص */
+.navbar, .topbar, #nasaaaaa {
+  position: sticky !important;
+  top: 0 !important;
+  bottom: auto !important;
+  z-index: 9999 !important;
+}
+
+/* FIX: خلّي الجدول Responsive ومش “ينفجر” */
+.table-responsive, .table_container {
+  width: 100% !important;
+  overflow-x: auto !important;
+}
+
+/* اختياري لتصغير الجدول لو الخط ضخم */
+table.dataTable, .table {
+  font-size: 14px !important;
+}

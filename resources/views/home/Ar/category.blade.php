@@ -1,4 +1,4 @@
-@extends('home.Ar.head')
+﻿@extends('layouts.home')
 @section('content')
 @foreach ($cats as $cat)
 <?php

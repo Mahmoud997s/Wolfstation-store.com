@@ -77,7 +77,7 @@
             <div class="product-container">
                 @auth
                     <button type="button" class="add-to-cart-btn" style="margin: 20px 0 0 20px;"
-                        onclick="addToCart({{ $post->post_id }})">
+                        onclick="addToCart({{ $post->post_id }}, document.getElementById('main-image-{{ $post->post_id }}'))">
                         <i class="fas fa-cart-plus"></i>
                         إضافة إلى السلة
                     </button>
@@ -139,9 +139,15 @@
                             @endif
 
                             @if ($hasPrices && !$hasOptions)
-                                <div class="product-price-display">
-                                    {{ number_format($post->cost / $currencyCost, 2, '.', '') }}
-                                    {{ $currencyName }}
+                                <div class="product-price-display d-flex align-items-baseline gap-3" dir="ltr">
+                                    <span class="current-price">
+                                        {{ $post->converted_price }} <span class="currency" style="font-size: 0.9em;">{{ session('currencie_name') }}</span>
+                                    </span>
+                                    @if($post->old_price)
+                                        <span class="old-price" style="text-decoration: line-through; color: rgba(212, 175, 55, 0.4); font-size: 1.2rem; font-weight: 500;">
+                                            {{ $post->converted_old_price }} <span class="currency" style="font-size: 0.8em;">{{ session('currencie_name') }}</span>
+                                        </span>
+                                    @endif
                                 </div>
                             @endif
 
@@ -158,16 +164,22 @@
                                                 <div class="option-checkbox-group">
                                                     @foreach ($option->options as $optionItem)
                                                         <div class="option-checkbox-item">
-                                                            <input type="checkbox" class="option-checkbox-input option-price-checkbox"
-                                                                id="option-{{ $optionItem->id }}" data-price="{{ $optionItem->price }}"
-                                                                onchange="calculateTotal()">
+                                                            @if ($option->depends_on_option_id)
+                                                                <input type="checkbox" name="options[{{ $option->name }}][]" class="option-checkbox-input option-price-checkbox"
+                                                                    id="option-{{ $optionItem->id }}" value="{{ $optionItem->name }}" data-price="{{ $optionItem->price }}"
+                                                                    onchange="calculateTotal()">
+                                                            @else
+                                                                <input type="radio" name="options[{{ $option->name }}]" class="option-checkbox-input option-price-checkbox"
+                                                                    id="option-{{ $optionItem->id }}" value="{{ $optionItem->name }}" data-price="{{ $optionItem->price }}"
+                                                                    onchange="calculateTotal()">
+                                                            @endif
                                                             <label class="option-checkbox-label" for="option-{{ $optionItem->id }}">
                                                                 <span>{{ $optionItem->name }}</span>
-                                                                <span class="option-price">
-                                                                    +{{ number_format($optionItem->price / $currencyCost, 2, '.', '') }}
-                                                                    {{ $currencyName }}
-                                                                </span>
                                                             </label>
+                                                            <div class="option-price-below">
+                                                                +{{ number_format($optionItem->price / $currencyCost, 2, '.', '') }}
+                                                                {{ $currencyName }}
+                                                            </div>
                                                         </div>
                                                     @endforeach
                                                 </div>
@@ -181,11 +193,19 @@
                                                 <div class="option-checkbox-group">
                                                     @foreach ($option->selects as $select)
                                                         <div class="option-checkbox-item">
-                                                            <input type="checkbox" class="option-checkbox-input custom-option-select"
-                                                                id="select-{{ $select->id }}" data-option-id="{{ $option->id }}"
-                                                                data-option-name="{{ $option->name }}"
-                                                                data-select-id="{{ $select->id }}" data-name="{{ $select->name }}"
-                                                                name="select_{{ $select->id }}">
+                                                            @if ($option->depends_on_option_id)
+                                                                <input type="checkbox" class="option-checkbox-input custom-option-select"
+                                                                    id="select-{{ $select->id }}" data-option-id="{{ $option->id }}"
+                                                                    data-option-name="{{ $option->name }}"
+                                                                    data-select-id="{{ $select->id }}" data-name="{{ $select->name }}"
+                                                                    name="options[{{ $option->name }}][]" value="{{ $select->name }}">
+                                                            @else
+                                                                <input type="radio" class="option-checkbox-input custom-option-select"
+                                                                    id="select-{{ $select->id }}" data-option-id="{{ $option->id }}"
+                                                                    data-option-name="{{ $option->name }}"
+                                                                    data-select-id="{{ $select->id }}" data-name="{{ $select->name }}"
+                                                                    name="options[{{ $option->name }}]" value="{{ $select->name }}">
+                                                            @endif
                                                             <label class="option-checkbox-label" for="select-{{ $select->id }}">
                                                                 <span>{{ $select->name }}</span>
                                                             </label>
@@ -203,18 +223,19 @@
                                     @endphp
 
                                     @if ($hasPricedOptions)
-                                        <div class="price-summary-box">
-                                            <div class="price-summary-label">السعر الإجمالي:</div>
-                                            <div class="price-summary-amount" id="total-price">
+                                        <div class="d-flex justify-content-between align-items-center mt-4 mb-3 border-top pt-3 price-summary-row" style="border-color: rgba(212, 175, 55, 0.2) !important;">
+                                            <span class="price-summary-label m-0" style="font-size: 1.2rem; font-weight: 700;">الإجمالي:</span>
+                                            <span class="price-summary-amount-luxury" id="total-price" style="color: var(--gold, #D4AF37); font-size: 1.8rem; font-weight: 900; letter-spacing: -0.5px; text-shadow: 0 0 20px rgba(212,175,55,0.3); direction: ltr; display: inline-block; font-family: 'Fredoka', sans-serif;">
                                                 0.00 {{ $currencyName }}
-                                            </div>
+                                            </span>
                                         </div>
                                     @endif
                                 </div>
                             @endif
 
                             @if ($hasPrices || $hasOptions)
-                                <button type="button" class="reserve-button" onclick="addToCart({{ $post->post_id }})">
+                                <button type="button" class="reserve-button" 
+                                    onclick="addToCart({{ $post->post_id }}, document.getElementById('main-image-{{ $post->post_id }}'))">
                                     <i class="fas fa-cart-plus me-2"></i>
                                     إضافة إلى السلة
                                 </button>
@@ -244,7 +265,7 @@
     </section>
 
     <script>
-        const productConfig = {
+        window.productConfig = {
             currencyCost: {{ $currencyCost }},
             currencyName: '{{ $currencyName }}',
             cartStoreRoute: '{{ route('cart.store') }}',
@@ -256,10 +277,11 @@
         // وظيفة "احجز الآن" تقوم بإضافة المنتج للسلة ثم تحويل المستخدم لصفحة الدفع مباشرة
         // [ملاحظة] - تم الاحتفاظ بها هنا لأنها تعتمد على @@auth PHP Directive
         function reserveNow(postId) {
+            const img = document.getElementById('main-image-' + postId);
             @auth
-                addToCart(postId, '{{ route('orders.create_order', Auth::id()) }}');
+                addToCart(postId, img, null, '{{ route('manual_pay') }}');
             @else
-                addToCart(postId, '{{ route('checkout') }}');
+                addToCart(postId, img, null, '{{ route('manual_pay') }}');
             @endauth
             }
     </script>

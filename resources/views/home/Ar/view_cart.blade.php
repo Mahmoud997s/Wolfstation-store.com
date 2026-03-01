@@ -1,4 +1,4 @@
-@extends('home.Ar.head')
+﻿@extends('layouts.home')
 @php
     $user_login = session('user_login');
     if ($user_login == 0) {
@@ -402,7 +402,7 @@
                             @if($KSDAJSA == 1 & $KSDAJSADSD == 1)
                                 <a class="add-to-cart" onclick="myFunction()"> اكمل الطلب </a>
                             @else
-                                <a class="add-to-cart" href="{{ route('addorder', $cost) }}"> اكمل الطلب </a>
+                                <a class="add-to-cart" href="{{ route('manual_pay') }}"> اكمل الطلب </a>
                             @endif
                             <script>
                                 function myFunction() {

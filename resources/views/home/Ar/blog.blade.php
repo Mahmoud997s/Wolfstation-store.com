@@ -1,4 +1,4 @@
-@extends('home.Ar.head')
+﻿@extends('layouts.home')
 @section('content')
 
 <section class="intro_pages_blog" style="background-image:url(homecss/img/s6.jpg)">

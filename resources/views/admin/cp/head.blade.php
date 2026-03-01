@@ -13,10 +13,14 @@
     <title>لوحة التحكم</title>
     <link href="{{ url('admincss/css/dataTable.css') }}" rel="stylesheet" />
     <link href="{{ url('admincss/css/styles.css') }}" rel="stylesheet" />
-    <link rel="stylesheet" href="{{ url('admincss/css/main.css') }}">
+    <link rel="stylesheet" href="{{ url('admincss/css/main.css') }}?v={{ time() }}">
+    <!-- DEBUG_HEAD_BLADE_LOADED -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
     <script src="{{ url('admincss/ajax/jquery.min.js') }}"></script>
     <style>
+        /* DEBUG (INLINE - NO CACHE) */
+        body { outline: 6px solid red !important; }
+
         .dropdown-toggle::after {
             display: none !important;
         }
@@ -153,7 +157,7 @@
                         </a>
                     </li>
                     <li>
-                        <a class="dropdown-item text-danger" href="{{ route('logaute') }}">
+                        <a class="dropdown-item text-danger" href="{{ route('admin.logout') }}">
                             <i class="fas fa-sign-out-alt"></i> تسجيل خروج
                         </a>
                     </li>
@@ -201,7 +205,7 @@
         </ul>
     </section>
 
-    <div class="content" id="content">
+    <div class="content dash-container" id="content">
         <h1 class="h3 mb-3 font-weight-normal">@yield('title')</h1>
         <hr style="background-color:#d4af37;padding:1px;margin:0;width:100%; opacity: 0.5;">
         @yield('app')

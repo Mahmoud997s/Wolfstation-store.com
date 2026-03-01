@@ -1,6 +1,6 @@
 @props(['products'])
 
-<section class="all-products-section py-5" dir="rtl">
+<section class="home-best-sellers all-products-section py-5" dir="rtl">
     <div class="container">
         <!-- Section Header -->
         <div class="row align-items-center mb-4 centered-header-row position-relative">
@@ -38,34 +38,76 @@
                             $titel = $product->name;
                             $urlpost = str_replace($amrwaae, '-', $titel);
                             $urlpost = $urlpost . '.html';
+                            
+                            // Check for keywords that indicate vertical/book covers
+                            $containKeywords = ['كتاب', 'كورس', 'pdf', 'poster', 'cover', 'screenshot', 'أسرار', 'دليل', 'استراتيجية'];
+                            $isContain = false;
+                            foreach($containKeywords as $keyword) {
+                                if (mb_stripos($product->name, $keyword) !== false) {
+                                    $isContain = true;
+                                    break;
+                                }
+                            }
                         @endphp
                         <div class="swiper-slide h-auto">
                             <div class="product-card-login-style h-100 d-flex flex-column">
                                 <!-- Image Container -->
-                                <a href="{{ route('product', $urlpost) }}"
-                                    class="product-img-wrapper position-relative d-block overflow-hidden">
-                                    <!-- [تعليق عربي] إضافة فك التشفير غير المتزامن (Safe Optimization) -->
-                                    <img src="{{ url('imgs/posts', $product->img) }}" alt="{{ $product->name }}"
-                                        class="product-img" loading="lazy" decoding="async">
+                                <div class="product-img-wrapper {{ $isContain ? 'is-contain' : '' }} position-relative d-block overflow-hidden">
+                                    <a href="{{ route('product', $urlpost) }}" class="d-block w-100 h-100">
+                                        <img src="{{ url('imgs/posts', $product->img) }}" alt="{{ $product->name }}"
+                                            class="product-img w-100 h-100" loading="lazy" decoding="async">
+                                    </a>
+
+                                    <!-- Quick Actions -->
+                                    <div class="quick-actions">
+                                        <button class="quick-action-btn {{ $product->is_like ? 'active' : '' }}" 
+                                                onclick="addToFav('{{ route('user.addfavtpost', $product->post_id) }}', {{ $product->post_id }})"
+                                                title="إضافة للمفضلة">
+                                            <i class="{{ $product->is_like ? 'fa-solid' : 'fa-regular' }} fa-heart"></i>
+                                        </button>
+                                        <button class="quick-action-btn" 
+                                                onclick="addToCart('{{ route('user.addcartpost', $product->post_id) }}', {{ $product->post_id }})"
+                                                title="أضف للسلة">
+                                            <i class="fa-solid fa-cart-plus"></i>
+                                        </button>
+                                    </div>
 
                                     @if ($product->shoo != 1)
                                         <div class="badge-overlay">
                                             {{ __('home.sold_out') }}
                                         </div>
                                     @endif
-                                </a>
+                                </div>
 
                                 <!-- Content -->
-                                <div class="product-content p-4 d-flex flex-column flex-grow-1">
+                                <div class="product-content p-3 d-flex flex-column flex-grow-1">
 
                                     <h3 class="product-title mb-2 text-center">
-                                        <a href="{{ route('product', $urlpost) }}" class="text-decoration-none text-white">
+                                        <a href="{{ route('product', $urlpost) }}" class="text-white">
                                             {{ $product->name }}
                                         </a>
                                     </h3>
 
-                                    <div class="price-tag text-center mb-4">
-                                        <span dir="ltr">{{ number_format($product->le) }} {{ session('currencie_name') }}</span>
+                                    @if(!empty($product->ask))
+                                        <div class="product-subtitle text-center">
+                                            {{ $product->ask }}
+                                        </div>
+                                    @endif
+
+                                    <!-- Sales Count -->
+                                    @if ($product->sales_count > 0)
+                                        <div class="text-center mb-2" style="font-size: 11px; color: #FFA500; font-weight: bold;">
+                                            <i class="fa-solid fa-fire me-1"></i>
+                                            <span>تم الشراء {{ $product->sales_count }} مرة</span>
+                                        </div>
+                                    @endif
+
+                                    <div class="price-tag d-flex align-items-center justify-content-center gap-1" dir="ltr">
+                                        <span class="price-amount">{{ $product->converted_price }}</span>
+                                        <span class="currency" style="font-size: 0.8em;">{{ session('currencie_name') }}</span>
+                                        @if ($product->old_price)
+                                            <span class="old-price ms-2">{{ $product->converted_old_price }} {{ session('currencie_name') }}</span>
+                                        @endif
                                     </div>
 
                                     <div class="mt-auto">

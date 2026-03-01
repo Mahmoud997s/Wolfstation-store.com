@@ -1,5 +1,61 @@
 @extends('home.Ar.head')
 @section('content')
+<style>
+    /* NUCLEAR IMAGE FIT FIX - ENGLISH */
+    .S2_home .box, .S2_home .all_catt, .S2_home .sm_box, .S2_home .big_box, .S2_home a {
+        padding: 0 !important;
+        margin: 0 !important;
+        overflow: hidden !important;
+        display: block !important;
+        border: none !important;
+    }
+    .S2_home .box img {
+        width: 100% !important;
+        height: 420px !important; 
+        object-fit: cover !important;
+        display: block !important;
+        border-radius: 15px !important;
+    }
+    .S4_home .item {
+        padding: 0 !important;
+        margin: 10px !important;
+        overflow: hidden !important;
+        display: flex !important;
+        flex-direction: column !important;
+        border: 2px solid var(--btnColor) !important;
+        background: #1a1a1a !important;
+        border-radius: 15px !important;
+    }
+    .S4_home .item a, .S4_home .item .box {
+        padding: 0 !important;
+        margin: 0 !important;
+        display: block !important;
+        width: 100% !important;
+    }
+    .S4_home .item img {
+        width: 100% !important;
+        height: 380px !important; 
+        object-fit: cover !important;
+        display: block !important;
+        border-radius: 0 !important;
+        margin: 0 !important;
+    }
+    .S4_home .item .add-to-cart {
+        width: 100% !important;
+        margin-top: auto !important;
+        border-radius: 0 0 12px 12px !important;
+        padding: 18px !important;
+        background: var(--btnColor) !important;
+        color: #000 !important;
+        font-weight: 900 !important;
+        font-size: 18px !important;
+        border: none !important;
+        display: block !important;
+    }
+    .S4_home .item h3, .S4_home .item span {
+        padding: 5px 15px !important;
+    }
+</style>
     <!-- S1home -->
     <section class="S1_home ">
 
@@ -100,7 +156,7 @@
                                                         $urlpost = str_replace($amrwaae, '-', $titel);
                                                         $urlpost = $all_post->post_id . '-' . $urlpost . '.html';
                                     ?>
-                                                    <a href="{{route('Product', $urlpost)}}"><img style="width:;height:150px;"
+                                                    <a href="{{route('product', $urlpost)}}"><img
                                                             src="{{url('imgs/posts', $all_post->img)}}" alt=""></a>
                                                     @if($all_post->shoo != 1)
                                                         <div class="sold_out">
@@ -113,7 +169,7 @@
                                                             <span>{{$all_cat->name}}</span>
                                                         @endif
                                                     @endforeach
-                                                    <h3> <a href="{{route('Product', $urlpost)}}">{{$all_post->name}}</a> </h3>
+                                                    <h3> <a href="{{route('product', $urlpost)}}">{{$all_post->name}}</a> </h3>
                                                     <?php                    $tre = 0; ?>
                                                     @foreach ($post_cons as $post_con)
                                                         @if($post_con->post_id == $all_post->post_id & $tre == 0)
@@ -123,10 +179,7 @@
                                                             <?php                            $conid = $post_con->post_con_id;
                                                                         $tre = 1; ?>
                                                             @if($post_con->post_id == $all_post->post_id)
-                                                                <button onclick="addcart{{$conid}}()" class="link_button add-to-cart">اضف السله </button>
-
-                                                                <button onclick="addfav{{$conid}}()" class="link_button heart"> <i class="fa-regular fa-heart"></i>
-                                                                </button>
+                                                                <button onclick="addcart{{$conid}}()" class="add-to-cart">اضف السله </button>
                                                             @endif
 
                                                         @endif

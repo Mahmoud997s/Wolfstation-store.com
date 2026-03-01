@@ -31,6 +31,7 @@ use App\Models\Language;
 use Stevebauman\Location\Facades\Location;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Hash;
 
 class UserController extends Controller {
     /**
@@ -278,7 +279,7 @@ class UserController extends Controller {
         $user->email = $request->email;
         $user->name = $request->name;
         $user->phone = $request->phone;
-        $user->pass = sha1($request->pass);
+        $user->pass = Hash::make($request->pass);
         $user->save();
 
         return back();
@@ -318,13 +319,11 @@ class UserController extends Controller {
         }
 
         $email = $request->input('email');
-        $password = sha1($request->input('pass'));
+        $plainPassword = $request->input('pass');
 
-        $user = User::where('email', $email)
-            ->where('pass', $password)
-            ->first();
+        $user = User::where('email', $email)->first();
 
-        if (!$user) {
+        if (!$user || !$this->checkUserPassword($plainPassword, $user)) {
             if ($request->ajax()) {
                 return response()->json([
                     'success' => false,
@@ -356,6 +355,10 @@ class UserController extends Controller {
             Like::where('user_id', $old_user_id)->update(['user_id' => $user->user_id]);
         }
 
+        // نقل البيانات المرتبطة برقم الجلسة الحالي
+        Cart::where('session_id', $session_id)->update(['user_id' => $user->user_id]);
+        Like::where('session_id', $session_id)->update(['user_id' => $user->user_id]);
+
         // تحديث حالة المستخدم
         $user->update(['onlin' => '1']);
 
@@ -382,7 +385,7 @@ class UserController extends Controller {
         return redirect('/');
     }
 
-    public function logaute_user() {
+    public function logout_user() {
         $id = session('user_id');
         $userdhds = User::where('user_id', $id);
         $userdhds->update(['onlin' => '0']);
@@ -480,7 +483,7 @@ class UserController extends Controller {
                 'name' => $request->name,
                 'phone' => $request->phone,
                 'email' => $request->email,
-                'pass' => sha1($request->pass)
+                'pass' => Hash::make($request->pass)
             ]);
             session()->put('email', $request->email);
             session()->put('phone', $request->phone);
@@ -527,5 +530,28 @@ class UserController extends Controller {
 
         ]);
         return back();
+    }
+
+    /**
+     * Check password against bcrypt (new) or SHA1 (legacy).
+     * Auto-upgrades SHA1 hashes to bcrypt on successful match.
+     */
+    private function checkUserPassword(string $plaintext, User $user): bool
+    {
+        $hash = $user->pass;
+
+        // Try bcrypt first (new format)
+        if (Hash::check($plaintext, $hash)) {
+            return true;
+        }
+
+        // Fallback to legacy SHA1
+        if ($hash === sha1($plaintext)) {
+            // Auto-upgrade to bcrypt
+            $user->update(['pass' => Hash::make($plaintext)]);
+            return true;
+        }
+
+        return false;
     }
 }

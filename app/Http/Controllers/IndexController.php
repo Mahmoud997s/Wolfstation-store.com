@@ -417,7 +417,7 @@ class IndexController extends Controller
             session()->put('moon_icon', url('homecss/img/moon.png'));
         }
         $data = $this->getStaticSharedData();
-        return view('home.En.about', $data);
+        return view('home.' . $data['lang_file'] . '.about', $data);
     }
     public function return()
     {
@@ -426,7 +426,7 @@ class IndexController extends Controller
             session()->put('moon_icon', url('homecss/img/moon.png'));
         }
         $data = $this->getStaticSharedData();
-        return view('home.En.return_policy', $data);
+        return view('home.' . $data['lang_file'] . '.return_policy', $data);
     }
     public function contact_us()
     {
@@ -810,105 +810,12 @@ class IndexController extends Controller
     }
 
 
+    /*
     public function checkout()
     {
-        if (session('body_css')) {
-        } else {
-            session()->put('body_css', 'root');
-            session()->put('moon_icon', url('homecss/img/sun.png'));
-        }
-
-        // توجيه الزائر للاختيار بين التسجيل أو الإكمال كضيف
-        if (session('user_login') != '1' && session('guest_token') != 'active') {
-            $lang_code = session('ramz') ?? 'Ar';
-            // Fallback to Ar if En file doesn't exist yet, but assuming structure implies Ar is primary
-            return view('home.Ar.login_or_guest');
-        }
-
-        if (session('home_page')) {
-            $langauges = Language::where('id', session('language_id'))->orderByDesc('id')->get();
-            $currencys = Currency::where('is_active', 1)->orderByDesc('is_active')->get();
-
-            $homes = Home::where('language_id', session('language_id'))->orderByDesc('updated_at')->get();
-            $home_id = Home::where('language_id', session('language_id'))->first();
-            $user_id = 0;
-            if (session('user_login') == '1') {
-                $user_id = session('user_id');
-            } elseif (session('user_login') == '0') {
-                $session_id = Session::getId();
-                $user_id = $session_id;
-            }
-            $all_langauges = Language::orderByDesc('id')->get();
-            $all_currencys = Currency::where('is_active', 1)->orderByDesc('is_active')->get();
-
-            $all_cats = Cat::orderByDesc('updated_at')->get();
-            $carts = Cart::where('user_id', $user_id)->get();
-            $favs = Like::where('user_id', $user_id)->get();
-            $all_posts = Post::where('is_active', 1)->orderByDesc('is_active')->get();
-            $users = User::get();
-            $coments = Coment::where('shoo', 1)->get();
-            $collections = Collection::where('is_active', 1)->orderByDesc('is_active')->get();
-            $collection_cons = Collection_con::where('instok', 1)->orderByDesc('updated_at')->get();
-            $plans = Plan::get();
-            $coupons = Coupon::get();
-
-            $lang_file = session('ramz');
-        } else {
-            session()->put('language_id', 1);
-            session()->put('ramz', 'Ar');
-            $currency = Currency::where('currencie_id', 1)->first();
-            session()->put('currencie_id', $currency->currencie_id);
-            session()->put('currencie_name', $currency->name);
-            session()->put('currencie_cost', $currency->cost);
-            session()->put('currencie_logo', $currency->logo);
-            $langauges = Language::where('id', session('language_id'))->orderByDesc('id')->get();
-            $user_id = 0;
-            if (session('user_login') == '1') {
-                $user_id = session('user_id');
-            } elseif (session('user_login') == '0') {
-                $session_id = Session::getId();
-                $user_id = $session_id;
-            }
-            $currencys = Currency::where('is_active', 1)->orderByDesc('is_active')->get();
-
-            $homes = Home::where('language_id', session('language_id'))->orderByDesc('updated_at')->get();
-            $home_id = Home::where('language_id', session('language_id'))->first();
-            $all_langauges = Language::orderByDesc('id')->get();
-            $all_currencys = Currency::where('is_active', 1)->orderByDesc('is_active')->get();
-
-            $all_cats = Cat::orderByDesc('updated_at')->get();
-            $all_posts = Post::where('is_active', 1)->orderByDesc('is_active')->get();
-            $carts = Cart::where('user_id', $user_id)->get();
-            $favs = Like::where('user_id', $user_id)->get();
-            $users = User::get();
-            $coments = Coment::where('shoo', 1)->get();
-            $collections = Collection::where('is_active', 1)->orderByDesc('is_active')->get();
-            $collection_cons = Collection_con::where('instok', 1)->orderByDesc('updated_at')->get();
-            $plans = Plan::get();
-            $coupons = Coupon::get();
-
-            $lang_file = session('ramz');
-        }
-        return view('user.checkout', compact(
-            'collections',
-            'collection_cons',
-            'langauges',
-            'currencys',
-            'homes',
-            'home_id',
-            'all_langauges',
-            'all_currencys',
-            'all_cats',
-            'all_posts',
-            'coments',
-            'users',
-            'user_id',
-            'carts',
-            'favs',
-            'plans',
-            'coupons'
-        ));
+        ... (deprecated)
     }
+    */
 
 
     public function ajax($id)
@@ -1037,6 +944,7 @@ class IndexController extends Controller
 
         return view('home.' . $lang_file . '.upload_proof', compact('order'));
     }
+    /*
     public function wolf_station_full_final()
     {
         session()->put('language_id', 1);
@@ -1045,6 +953,7 @@ class IndexController extends Controller
 
         return view('home.' . $lang_file . '.wolf_station_full_final');
     }
+    */
 
     public function final_linked_invoice_fully_linked($order_id)
     {

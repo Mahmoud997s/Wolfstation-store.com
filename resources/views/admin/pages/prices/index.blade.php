@@ -66,8 +66,8 @@
             @include('admin.pages.prices.partial.info')
         </div>
     </div>
+@endsection
 
-    {{-- Script Files --}}
 @section('scripts')
     <script src="{{ asset('js/shared/search.js') }}?v={{ time() }}"></script>
     <script src="{{ asset('js/shared/checkAll.js') }}?v={{ time() }}"></script>

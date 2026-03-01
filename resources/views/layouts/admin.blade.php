@@ -21,6 +21,11 @@
     <link rel="stylesheet" href="{{ url('admincss/css/admin-phase-x.css') }}?v={{ time() }}">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
     <meta name="csrf-token" content="{{ csrf_token() }}">
+    <style>
+        /* DEBUG (INLINE - NO CACHE) */
+        body { outline: 10px solid green !important; }
+    </style>
+    <!-- DEBUG_LAYOUTS_ADMIN_LOADED -->
     @yield('head')
     <!-- SYNC_CHECK_BLADE_2026_02_25_01 -->
 </head>
@@ -28,12 +33,19 @@
 <body class="admin-dashboard" style="overflow-x: hidden;">
     @include('admin.shared.header')
     
-    <div class="content w-100" id="content" style="padding: 20px 30px !important; margin: 0 !important; width: 100% !important; max-width: 100% !important; float: none !important;">
-
-        <h1 class="h3 mb-3 font-weight-normal">@yield('title')</h1>
-        <hr style="padding:1px;margin:0;width:100%; border-color: rgba(170, 131, 24, 0.3);">
+    <div class="dash-container" id="content">
+        @hasSection('title')
+            <div class="admin-legacy-header px-4 pt-3">
+                <h1 class="h3 font-weight-normal text-gold">@yield('title')</h1>
+                <hr style="border-color: rgba(170, 131, 24, 0.2); margin-top: 10px;">
+            </div>
+        @endif
+        
         @yield('app')
     </div>
+
+    <!-- Portal for Overlay Cards and Floating UI Components -->
+    <div id="ui-portal"></div>
 
     <!-- JQuery First -->
     <script src="{{ url('admincss/ajax/jquery.min.js') }}?v={{ time() }}"></script>

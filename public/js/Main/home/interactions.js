@@ -50,12 +50,17 @@ window.addToFav = function(url, id) {
     }
 
     $.ajax({
-        type: 'post',
+        type: 'get',
         url: url,
         headers: {
             'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
         },
         success: function (data) {
+            // Check if response is HTML (login redirect)
+            if (typeof data === 'string' && data.includes('<html')) {
+                window.location.href = '/user/login';
+                return;
+            }
              if (data.success) {
                 if (data.count !== undefined) {
                     $(".fav-num-badge").text(data.count);

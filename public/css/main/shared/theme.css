@@ -165,3 +165,73 @@ body.dark_mode .theme-toggle-btn:hover {
     background-color: var(--wolf-gold) !important;
     color: #000 !important;
 }
+/* =========================================
+    GLASSMORPHISM UTILITIES
+    تعليق عربي: تعريف أنماط الزجاج (Glassmorphism) للعناصر العائمة
+   ========================================= */
+
+.section-glass {
+    position: relative;
+    z-index: 10;
+    margin-top: -40px; /* Overlap with banner slightly if needed */
+}
+
+.glass-panel {
+    background: rgba(18, 18, 22, 0.75); /* Darker trans for readability */
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(212, 175, 55, 0.15); /* Subtle Gold border */
+    border-radius: 20px;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+    padding: 25px 30px;
+    transition: all 0.3s ease;
+}
+
+.glass-panel:hover {
+    border-color: rgba(212, 175, 55, 0.3);
+    box-shadow: 0 20px 45px rgba(0, 0, 0, 0.6);
+}
+
+.glass-panel--center {
+    max-width: 1100px;
+    margin: 20px auto;
+}
+
+/* Typography Inside Glass Panel */
+.glass-panel h1, .glass-panel h2 {
+    color: var(--wolf-gold) !important;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+    margin-bottom: 15px;
+}
+
+.glass-panel .breadcrumb {
+    background: transparent !important;
+    padding: 0 !important;
+    margin: 0 !important;
+}
+
+.glass-panel .breadcrumb-item a {
+    color: #fff !important;
+    opacity: 0.8;
+    transition: opacity 0.2s;
+}
+
+.glass-panel .breadcrumb-item a:hover {
+    opacity: 1;
+    color: var(--wolf-gold) !important;
+}
+
+/* Responsive Glass Panel */
+@media (max-width: 768px) {
+    .glass-panel {
+        padding: 15px 20px;
+        margin: 10px 15px;
+        border-radius: 15px;
+    }
+    .glass-panel h1 {
+        font-size: 1.4rem !important;
+    }
+    .section-glass {
+        margin-top: -20px;
+    }
+}

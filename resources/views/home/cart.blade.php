@@ -257,33 +257,34 @@
             text-transform: uppercase;
         }
 
-        /* ══ OPTIONS GRID — strict 2-column for buttons ══ */
+        /* ══ OPTIONS GRID — Dynamic Flex ══ */
         .option-grid-wrapper {
-            display: grid !important;
-            grid-template-columns: repeat(2, 1fr) !important;
+            display: flex !important;
+            flex-wrap: wrap !important;
             gap: 10px !important;
             max-width: 100% !important;
             width: 100% !important;
         }
-        /* Grid items must not expand beyond container */
+        /* Items shrink to fit content */
         .option-grid-item {
-            min-width: 0 !important;
+            flex: 0 0 auto !important;
             max-width: 100% !important;
+            min-width: 0 !important;
         }
         /* Text inputs always span full width */
         .option-grid-item--full {
-            grid-column: 1 / -1 !important;
+            flex: 1 1 100% !important;
         }
 
         /* ── Option Button ── */
         .option-btn {
-            display: flex !important;
+            display: inline-flex !important;
             align-items: center !important;
             justify-content: center !important;
-            width: 100% !important;
+            width: auto !important;
             max-width: 100% !important;
             min-width: 0 !important;
-            min-height: 44px;
+            min-height: 38px;
             background: var(--surface-elevated);
             border: 1px solid #2a2a2a;
             border-radius: 12px;
@@ -291,13 +292,13 @@
             font-size: 13px;
             font-weight: 600;
             cursor: pointer;
-            padding: 8px 12px;
+            padding: 6px 16px;
             text-align: center;
             transition: all 0.25s var(--transition-smooth);
             margin: 0 !important;
             overflow: hidden !important;
             text-overflow: ellipsis !important;
-            word-break: break-word !important;
+            white-space: nowrap !important;
         }
         .option-btn:hover {
             border-color: rgba(212,175,55,0.4);
@@ -697,8 +698,14 @@
                                 ->with(['options', 'inputs', 'selects'])
                                 ->get();
 
+                            try {
+                                $post_cons = \App\Models\Post_con::where('post_id', $post->post_id)->get();
+                            } catch (\Exception $e) {
+                                $post_cons = collect();
+                            }
+                            
                             $hasPrices = $prices->count() > 0;
-                            $hasOptions = $options->count() > 0;
+                            $hasOptions = $options->count() > 0 || $post_cons->count() > 0;
 
                             $mainImage = $post->img;
                             $hasMainImage = !empty($post->img);
@@ -786,33 +793,43 @@
                                                              @if ($option->type == 'options')
                                                                  <div class="option-grid-wrapper">
                                                                      @foreach ($option->options as $opt)
-                                                                         @php
-                                                                             // التحقق مما إذا كان الخيار المختار عبارة عن مصفوفة (متعدد) أم String واحد
-                                                                             $isSelected = false;
-                                                                             if (isset($cartItem->options_json[$option->name])) {
-                                                                                 $savedOptions = $cartItem->options_json[$option->name];
-                                                                                 // في حالة المصفوفة
-                                                                                 if (is_array($savedOptions)) {
-                                                                                     // قد تكون مصفوفة بخصائص (name, price) أو مصفوفة نصوص
-                                                                                     if (isset($savedOptions['name'])) {
-                                                                                         $isSelected = ($savedOptions['name'] == $opt->name);
-                                                                                     } else {
-                                                                                         $isSelected = in_array($opt->name, array_column((array)$savedOptions, 'name')) || in_array($opt->name, (array)$savedOptions);
-                                                                                     }
-                                                                                 } else {
-                                                                                     $isSelected = ($savedOptions == $opt->name);
-                                                                                 }
-                                                                             }
-                                                                         @endphp
+                                                                          @php
+                                                                              $isSelected = false;
+                                                                              $optionKey = $option->name;
+                                                                              if (isset($cartItem->options_json[$optionKey])) {
+                                                                                  $savedOptions = $cartItem->options_json[$optionKey];
+                                                                                  
+                                                                                  // Convert to array for unified checking
+                                                                                  $savedValues = is_array($savedOptions) ? $savedOptions : [$savedOptions];
+                                                                                  
+                                                                                  foreach($savedValues as $sv) {
+                                                                                      $valToMatch = is_array($sv) && isset($sv['name']) ? $sv['name'] : (string)$sv;
+                                                                                      if (trim(strtolower($valToMatch)) === trim(strtolower($opt->name))) {
+                                                                                          $isSelected = true;
+                                                                                          break;
+                                                                                      }
+                                                                                  }
+                                                                              }
+                                                                          @endphp
                                                                          <div class="option-grid-item">
                                                                              <div class="form-check p-0 m-0">
-                                                                                 <!-- استبدال radio بـ checkbox لاختيار متعدد -->
-                                                                                 <input class="form-check-input d-none cart-option-input" type="checkbox" 
-                                                                                        name="options_{{ $cartItem->cart_id }}[opt_{{ $option->id }}][]" 
-                                                                                        id="opt-{{ $cartItem->cart_id }}-{{ $opt->id }}" 
-                                                                                        value="{{ $opt->id }}"
-                                                                                        {{ $isSelected ? 'checked' : '' }}
-                                                                                        onchange="updateCartOptions({{ $cartItem->cart_id }})">
+                                                                                 @if ($option->depends_on_option_id)
+                                                                                     <input class="form-check-input d-none cart-option-input" type="checkbox" 
+                                                                                            name="options_{{ $cartItem->cart_id }}[opt_{{ $option->id }}][]" 
+                                                                                            id="opt-{{ $cartItem->cart_id }}-{{ $opt->id }}" 
+                                                                                            value="{{ $opt->id }}"
+                                                                                            data-name="{{ $opt->name }}"
+                                                                                            {{ $isSelected ? 'checked' : '' }}
+                                                                                            onchange="updateCartOptions({{ $cartItem->cart_id }})">
+                                                                                 @else
+                                                                                     <input class="form-check-input d-none cart-option-input" type="radio" 
+                                                                                            name="options_{{ $cartItem->cart_id }}[opt_{{ $option->id }}]" 
+                                                                                            id="opt-{{ $cartItem->cart_id }}-{{ $opt->id }}" 
+                                                                                            value="{{ $opt->id }}"
+                                                                                            data-name="{{ $opt->name }}"
+                                                                                            {{ $isSelected ? 'checked' : '' }}
+                                                                                            onchange="updateCartOptions({{ $cartItem->cart_id }})">
+                                                                                 @endif
                                                                                  <label class="option-btn {{ $isSelected ? 'active' : '' }}" 
                                                                                         for="opt-{{ $cartItem->cart_id }}-{{ $opt->id }}">
                                                                                      {{ $opt->name }} 
@@ -838,12 +855,21 @@
                                                                          @endphp
                                                                          <div class="option-grid-item">
                                                                              <div class="form-check p-0 m-0">
-                                                                                 <input class="form-check-input d-none cart-option-input" type="checkbox" 
-                                                                                        name="options_{{ $cartItem->cart_id }}[{{ $option->name }}][]" 
-                                                                                        id="sel-{{ $cartItem->cart_id }}-{{ $loop->index }}" 
-                                                                                        value="{{ $sel->name }}"
-                                                                                        {{ $isSelected ? 'checked' : '' }}
-                                                                                        onchange="updateCartOptions({{ $cartItem->cart_id }})">
+                                                                                 @if ($option->depends_on_option_id)
+                                                                                     <input class="form-check-input d-none cart-option-input" type="checkbox" 
+                                                                                            name="options_{{ $cartItem->cart_id }}[{{ $option->name }}][]" 
+                                                                                            id="sel-{{ $cartItem->cart_id }}-{{ $loop->index }}" 
+                                                                                            value="{{ $sel->name }}"
+                                                                                            {{ $isSelected ? 'checked' : '' }}
+                                                                                            onchange="updateCartOptions({{ $cartItem->cart_id }})">
+                                                                                 @else
+                                                                                     <input class="form-check-input d-none cart-option-input" type="radio" 
+                                                                                            name="options_{{ $cartItem->cart_id }}[{{ $option->name }}]" 
+                                                                                            id="sel-{{ $cartItem->cart_id }}-{{ $loop->index }}" 
+                                                                                            value="{{ $sel->name }}"
+                                                                                            {{ $isSelected ? 'checked' : '' }}
+                                                                                            onchange="updateCartOptions({{ $cartItem->cart_id }})">
+                                                                                 @endif
                                                                                  <label class="option-btn {{ $isSelected ? 'active' : '' }}" 
                                                                                         for="sel-{{ $cartItem->cart_id }}-{{ $loop->index }}">
                                                                                      {{ $sel->name }}
@@ -872,6 +898,36 @@
                                                          </div>
                                                      @endforeach
                                                 </div>{{-- END .cart-options-wrapper --}}
+                                                
+                                                @if($post_cons->count() > 0)
+                                                <div class="cart-legacy-options-wrapper mt-3">
+                                                    <h6 class="text-white extra-small-title fw-bold mb-2">
+                                                        <i class="fas fa-list me-2" style="color:var(--wolf-gold);"></i>
+                                                        خيارات المنتج الأساسية:
+                                                    </h6>
+                                                    @foreach ($post_cons as $post_con)
+                                                        <div class="option-group mb-3 legacy-option-group">
+                                                            <label class="form-label fw-bold text-white small mb-2">{{ $post_con->name }}:</label>
+                                                            <select required name="legacy_options_{{ $cartItem->cart_id }}[{{ $post_con->name }}]" class="form-select cart-option-input cart-legacy-select" onchange="updateCartOptions({{ $cartItem->cart_id }})">
+                                                                <option value="" disabled selected>-- اختر {{ $post_con->name }} --</option>
+                                                                @php
+                                                                    $post_con_ins = \App\Models\Post_con_in::where('post_con_id', $post_con->post_con_id)->get();
+                                                                    $savedLegacy = '';
+                                                                    if (isset($cartItem->options_json[$post_con->name])) {
+                                                                        $savedLegacy = $cartItem->options_json[$post_con->name];
+                                                                    }
+                                                                @endphp
+                                                                @foreach ($post_con_ins as $post_con_in)
+                                                                    <option value="{{ $post_con_in->name }}" {{ $savedLegacy == $post_con_in->name ? 'selected' : '' }}>
+                                                                        {{ $post_con_in->name }}
+                                                                    </option>
+                                                                @endforeach
+                                                            </select>
+                                                        </div>
+                                                    @endforeach
+                                                </div>
+                                                @endif
+
                                              @elseif($cartItem->options_json)
                                                  <label class="option-label" style="font-size: 16px;">الخيارات المختارة:</label>
                                                  <div class="d-flex flex-wrap gap-2">
@@ -1119,7 +1175,7 @@
             currencyCost: {{ $currency ? $currency->cost : 1 }},
             currencyName: '{{ $currency->name }}',
             checkCouponRoute: '{{ route("cart.check_coupon") }}',
-            addOrderUrl: '{{ url("addorder") }}'
+            addOrderUrl: '{{ url("manual_pay") }}'
         };
     </script>
     <script src="{{ asset('js/Main/home/cart.js') }}"></script>

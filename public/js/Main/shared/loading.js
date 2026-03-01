@@ -6,23 +6,29 @@ document.addEventListener("DOMContentLoaded", function () {
         "/imgs/loading/square.png",
     ];
 
-    let shuffledImages = loadingImages.sort(() => Math.random() - 0.5);
     let loadingContainer = document.getElementById("loading-images");
+    if (loadingContainer) {
+        let shuffledImages = loadingImages.sort(() => Math.random() - 0.5);
+        shuffledImages.forEach((src) => {
+            let img = document.createElement("img");
+            img.src = src;
+            loadingContainer.appendChild(img);
+        });
+    }
 
-    shuffledImages.forEach((src) => {
-        let img = document.createElement("img");
-        img.src = src;
-        loadingContainer.appendChild(img);
-    });
-
-    window.addEventListener("load", function () {
+    function hideLoader() {
         let loading = document.getElementById("loading-container");
         let app = document.getElementById("App");
-        app.style.display = "none";
+        if (loading) loading.style.display = "none";
+        if (app) app.style.display = "block";
+    }
 
-        setTimeout(function () {
-            loading.style.display = "none";
-            app.style.display = "block";
-        }, 10);
-    });
+    // If the page is already fully loaded (race condition), hide immediately
+    if (document.readyState === "complete") {
+        hideLoader();
+    } else {
+        window.addEventListener("load", function () {
+            setTimeout(hideLoader, 10);
+        });
+    }
 });

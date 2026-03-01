@@ -65,8 +65,8 @@ class Cart extends Model
         $basePrice = 0;
         if ($this->cost) {
             $basePrice = (float) $this->cost;
-        } elseif ($this->post && $this->post->le) {
-            $basePrice = (float) $this->post->le;
+        } elseif ($this->post) {
+            $basePrice = (float) ($this->post->le ?: ($this->post->cost ?? 0));
         }
 
         return $basePrice + (float) ($this->options_extra ?? 0);

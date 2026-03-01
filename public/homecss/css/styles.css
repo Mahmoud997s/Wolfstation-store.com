@@ -18,6 +18,7 @@ body {
     justify-content: center;
     align-items: center;
     height: 100vh;
+    height: 100dvh;
 }
 
 @keyframes rotationCycle {
@@ -53,4 +54,8 @@ body {
 }
 #container img:nth-child(4) {
     animation-delay: 400ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #container img { animation: none; }
 }

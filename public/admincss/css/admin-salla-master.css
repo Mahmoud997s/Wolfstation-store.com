@@ -18,11 +18,19 @@
     color: var(--salla-text) !important;
 }
 
+/* Standardized Container - Relaxed for Modular UI */
+.dash-container {
+    max-width: 1600px;
+    margin: 0 auto !important;
+    padding: 20px 0; /* Vertical padding only, let internal shells handle horizontal */
+    width: 95%;
+}
+
 /* Master Header */
 .admin-dashboard .salla-header {
     padding: 1.5rem 0;
-    margin-bottom: 2rem;
-    border-bottom: 1px solid var(--salla-gold-light);
+    margin-bottom: 1.5rem;
+    border-bottom: 1px solid rgba(212, 175, 55, 0.3);
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -105,7 +113,9 @@
 .admin-dashboard .btn-salla-sm:hover {
     background-color: var(--salla-gold) !important;
     color: #fff !important;
-    box-shadow: 0 4px 10px rgba(170, 131, 24, 0.3); border-color: var(--salla-gold);
+    box-shadow: 0 4px 10px rgba(170, 131, 24, 0.3); 
+    border-color: var(--salla-gold);
+    transform: translateY(-1px);
 }
 
 .admin-dashboard .btn-salla-danger-sm {
@@ -127,6 +137,11 @@
     background-color: #ff4d4d !important;
     color: #fff !important;
     box-shadow: 0 4px 10px rgba(255, 77, 77, 0.3); border-color: #ff4d4d;
+}
+
+/* Row Actions Alignment Fix */
+.admin-dashboard .salla-table td .d-flex.justify-content-center.gap-2 {
+    gap: 0.5rem !important;
 }
 
 /* Pagination Adjustments for Salla */
@@ -252,9 +267,45 @@
 }
 
 .admin-dashboard .salla-table td {
-    padding: 12px 15px;
+    padding: 14px 15px;
     vertical-align: middle;
     color: var(--salla-text-muted);
+    border: 1px solid rgba(212, 175, 55, 0.08) !important;
+}
+
+.admin-dashboard .salla-table th {
+    border: 1px solid rgba(212, 175, 55, 0.15) !important;
+    white-space: nowrap;
+    font-weight: 600;
+}
+
+.admin-dashboard .salla-input, .admin-dashboard #tableSearch {
+    background: rgba(255, 255, 255, 0.05) !important;
+    color: #fff !important;
+    border: 1px solid rgba(170, 131, 24, 0.2) !important;
+    transition: all 0.3s ease;
+}
+
+.admin-dashboard .salla-input:focus, .admin-dashboard #tableSearch:focus {
+    background: rgba(255, 255, 255, 0.08) !important;
+    border-color: var(--salla-gold) !important;
+    box-shadow: 0 0 12px rgba(170, 131, 24, 0.2) !important;
+}
+
+/* RTL Search Icon Fix */
+.search-icon-rtl {
+    position: absolute;
+    top: 50%;
+    right: 15px; 
+    transform: translateY(-50%);
+    z-index: 10;
+    pointer-events: none;
+}
+
+.admin-dashboard .salla-select {
+    background: rgba(255, 255, 255, 0.05) !important;
+    color: #fff !important;
+    border-radius: 8px;
 }
 
 /* Status Switchers */
@@ -409,4 +460,56 @@
     border: 1px solid rgba(220, 53, 69, 0.3) !important;
     color: #dc3545 !important;
     border-radius: 8px;
+}
+
+/* Standardized Pagination Centering */
+.pagination-container-center {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: 1rem;
+}
+
+/* ========================================================
+   Audit Standardization — Dashboard Components
+   ======================================================== */
+
+/* Table Standardization (Audit Item 4) */
+.admin-dashboard .salla-table {
+    table-layout: fixed !important;
+    width: 100% !important;
+    min-width: 800px;
+}
+
+.admin-dashboard .col-id { width: 60px !important; }
+.admin-dashboard .col-actions { width: 100px !important; }
+.admin-dashboard .col-status { width: 80px !important; }
+
+.admin-dashboard .salla-table td {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* Controls Row / Toolbar (Audit Item 5) */
+.admin-dashboard .salla-toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+    padding: 0 5px;
+}
+
+.admin-dashboard .salla-toolbar .search-box {
+    flex: 0 0 400px;
+    max-width: 100%;
+}
+
+@media (max-width: 768px) {
+    .admin-dashboard .salla-toolbar .search-box {
+        flex: 1 1 100%;
+    }
 }

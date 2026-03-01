@@ -110,6 +110,7 @@
             @include('admin.shared.pagination')
         </div>
     </div>
+@endsection
 
 @section('scripts')
     <script src="{{ asset('js/shared/search.js') }}?v={{ time() }}"></script>

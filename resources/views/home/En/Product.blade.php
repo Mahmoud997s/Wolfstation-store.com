@@ -1,5 +1,44 @@
 @extends('home.En.head')
 @section('content')
+<style>
+    /* NUCLEAR IMAGE FIT FIX - EN PRODUCT RELATED */
+    .S4_home .item {
+        padding: 0 !important;
+        margin: 10px !important;
+        overflow: hidden !important;
+        display: flex !important;
+        flex-direction: column !important;
+        border: 2px solid var(--btnColor) !important;
+        background: #1a1a1a !important;
+        border-radius: 15px !important;
+    }
+    .S4_home .item a, .S4_home .item .box {
+        padding: 0 !important;
+        margin: 0 !important;
+        display: block !important;
+        width: 100% !important;
+    }
+    .S4_home .item img {
+        width: 100% !important;
+        height: 380px !important;
+        object-fit: cover !important;
+        display: block !important;
+        border-radius: 0 !important;
+        margin: 0 !important;
+    }
+    .Ptoducts .item .add-to-cart, .S4_home .item .add-to-cart {
+        width: 100% !important;
+        margin-top: auto !important;
+        border-radius: 0 0 12px 12px !important;
+        padding: 18px !important;
+        background: var(--btnColor) !important;
+        color: #000 !important;
+        font-weight: 900 !important;
+        font-size: 18px !important;
+        border: none !important;
+        display: block !important;
+    }
+</style>
     @foreach ($posts as $post)
         <?php
             $amrwaae = array('%20', ' ');
@@ -45,7 +84,7 @@
                                 @endif
                             @endforeach
                             >>
-                            <li> <a href="{{route('Product', $urlpost)}}">{{$post->name}}</a> </li>
+                            <li> <a href="{{route('product', $urlpost)}}">{{$post->name}}</a> </li>
                         </ul>
                     </div>
                 </div>
@@ -66,7 +105,7 @@
 
 
                             <div class="column">
-                                <img id=featured style="height: 400px" src="{{url('imgs/posts/', $post->img)}}">
+                                <img id=featured src="{{url('imgs/posts/', $post->img)}}">
 
                                 <div id="slide-wrapper">
                                     <img id="slideRight" class="arrow"
@@ -577,7 +616,7 @@
                                                     $urlpost = str_replace($amrwaae, '-', $titel);
                                                     $urlpost = $all_post->post_id . '-' . $urlpost . '.html';
                                                 ?>
-                                            <a href="{{route('Product', $urlpost)}}"><img style="width:;height:150px;"
+                                            <a href="{{route('product', $urlpost)}}"><img
                                                     src="{{url('imgs/posts', $all_post->img)}}" alt=""></a>
                                             @if($all_post->shoo != 1)
                                                 <div class="sold_out">
@@ -590,7 +629,7 @@
                                                     <span>{{$all_cat->name}}</span>
                                                 @endif
                                             @endforeach
-                                            <h3> <a href="{{route('Product', $urlpost)}}">{{$all_post->name}}</a> </h3>
+                                            <h3> <a href="{{route('product', $urlpost)}}">{{$all_post->name}}</a> </h3>
                                             <?php                        $tre = 0; ?>
                                             @foreach ($post_cons as $post_con)
                                                 @if($post_con->post_id == $all_post->post_id & $tre == 0)

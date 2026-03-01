@@ -78,7 +78,8 @@ class MainGroupController extends Controller
             ->paginate(12);
 
         foreach ($all_posts as $post) {
-            $post->converted_price = number_format($post->le / session('currencie_cost', 1), 2, '.', '');
+            $post->converted_price = $post->converted_price;
+            $post->converted_old_price = $post->converted_old_price;
             $post->is_like = $post->userLike ? true : false;
         }
 

@@ -253,7 +253,7 @@
                     <div class="section-separator"></div>
                 @endif
 
-                <form method="POST" action="{{ route('addordercon', $order->order_id ?? 0) }}" enctype="multipart/form-data" id="paymentForm">
+                <form method="POST" action="{{ route('addordercon', 0) }}" enctype="multipart/form-data" id="paymentForm">
                     @csrf
 
                     <!-- Payment Method Selection -->

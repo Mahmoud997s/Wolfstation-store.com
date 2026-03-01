@@ -1,5 +1,4 @@
 @import url(./bootstrap.min.css);
-@import url(./bootstrap.min.css.map);
 @import url(./owl.carousel.min.css);
 @import url(./all.min.css);
 @import url(./svg_icons.css);
@@ -206,7 +205,7 @@ button:hover {
     display: flex;
     align-items: center;
     position: absolute;
-    z-index: 99999999999999912212;
+    z-index: 9999;
     color: var(--bgColor) !important;
 }
 
@@ -298,6 +297,11 @@ button:hover {
 .navbar .nav-links li:hover {
     color: var(--btnColor);
 }
+
+/* --- Namespace Section Spacing Fix --- */
+.home-sections { margin-bottom: 40px; padding-top: 1px; }
+.home-best-sellers { margin-top: 40px; padding-top: 1px; }
+.home-collections { margin-top: 40px; padding-top: 1px; }
 
 .navbar #nav-check {
     display: none;
@@ -512,9 +516,30 @@ button:hover {
     position: relative;
 }
 
-.S2_home .box img {
-    border-radius: 5px;
-    height: 400px;
+.S2_home .sm_box, .S2_home .big_box, .S2_home .all_catt, .S2_home .box, .S2_home a {
+    padding: 0 !important;
+    margin: 0 !important;
+    display: block !important;
+    width: 100% !important;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.S2_home .box img, .S2_home a img {
+    border-radius: 0 !important;
+    height: 400px !important;
+    width: 100% !important;
+    object-fit: cover !important;
+    object-position: center !important;
+    display: block !important;
+    padding: 0 !important;
+    margin: 0 !important;
+}
+
+.S2_home .box h3, .S2_home .box span {
+    padding: 10px;
+    display: block;
+    text-align: center;
 }
 /* S3_home */
 .S3_home {
@@ -530,7 +555,7 @@ button:hover {
     flex-direction: column;
     border-radius: 5px;
     color: var(--textColor);
-    height: 300px;
+    height: 345px; /* +15% from 300px */
 }
 .S3_home .box img {
     width: 100px;
@@ -604,10 +629,38 @@ button:hover {
     margin-right: 5px;
     font-size: 20px !important;
 }
-.S4_home .item img {
-    width: 100% !important  ;
-    border-radius: 5px;
-    height: 100%;
+.S4_home .item, .S4_home .item a, .S4_home .item .box {
+    overflow: hidden !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    background: #1a1a1a;
+    border-radius: 12px;
+    display: flex !important;
+    flex-direction: column !important;
+    width: 100% !important;
+}
+
+.S4_home .item img, .S4_home .item a img {
+    width: 100% !important;
+    border-radius: 0 !important;
+    height: 350px !important;
+    object-fit: cover !important;
+    object-position: center !important;
+    display: block !important;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+.S4_home .item .add-to-cart {
+    width: 100% !important;
+    border-radius: 0 0 10px 10px !important;
+    margin: auto 0 0 0 !important; /* دفع الزرار للقاع */
+    padding: 15px !important;
+    display: block !important;
+    border: none !important;
+    background-color: var(--btnColor) !important;
+    color: #000 !important;
+    font-weight: bold;
 }
 .S4_home .item a {
     color: var(--textColor);
@@ -615,6 +668,23 @@ button:hover {
 }
 .S4_home .item a:hover {
     color: var(--textColor);
+}
+
+/* Featured Product Image Fit */
+#featured {
+    width: 100%;
+    object-fit: cover;
+    object-position: center;
+    border-radius: 8px;
+}
+
+.thumbnail {
+    object-fit: cover;
+    height: 80px !important;
+    width: 80px !important;
+    cursor: pointer;
+    border-radius: 5px;
+    margin: 5px;
 }
 .owl-carousel .owl-dots.disabled,
 .owl-carousel .owl-nav.disabled {
@@ -674,27 +744,49 @@ button:hover {
     color: gold;
 }
 
-/* S6_home */
+/* S6_home — Compact Glassmorphism Stats */
 .S6_home {
-    padding: 70px 0;
+    padding: 30px 0;
     text-align: center;
 }
 
-.S6_home svg {
-    font-size: 50px;
+.S6_home .box {
+    background: rgba(255, 255, 255, 0.03);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(212, 175, 55, 0.1);
+    border-radius: 14px;
+    padding: 16px 10px;
+    transition: all 0.3s ease;
+}
+
+.S6_home .box:hover {
+    background: rgba(212, 175, 55, 0.04);
+    border-color: rgba(212, 175, 55, 0.25);
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3), 0 0 15px rgba(212, 175, 55, 0.08);
+}
+
+.S6_home i {
+    font-size: 24px;
     color: var(--btnColor);
 }
 
 .S6_home h3 {
-    margin: 20px 0;
+    margin: 6px 0 2px;
     color: var(--textColor);
+    font-size: 11px;
+    font-weight: 600;
+    opacity: 0.75;
 }
 
 .S6_home .counter-value {
-    font-size: 40px;
+    font-size: 22px;
     color: var(--pragrafColor);
-    font-weight: 800;
+    font-weight: 900;
+    letter-spacing: -0.5px;
 }
+
 /* S1_serv */
 .S1_serv {
     padding: 70px 0 !important;
@@ -2858,7 +2950,7 @@ button:hover {
     box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
     z-index: 1000;
 }
-#customAlert .fa-x {َ
+#customAlert .fa-x {
     background-color: rgb(245, 107, 107);
     padding: 0px 10px;
     color: rgb(247, 246, 246);

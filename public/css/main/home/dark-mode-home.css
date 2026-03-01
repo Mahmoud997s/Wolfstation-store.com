@@ -164,22 +164,23 @@ body.dark_mode .link_button.heart:hover {
     background-color: var(--home-dark-primary-color) !important;
 }
 
-/* Counter Section */
+/* Counter Section — Glassmorphism Dark Mode */
 body.dark_mode #counter .box {
-    background-color: var(--home-dark-card-bg) !important;
-    border: 1px solid var(--home-dark-border-color) !important;
+    background: rgba(255, 255, 255, 0.03) !important;
+    border: 1px solid rgba(212, 175, 55, 0.1) !important;
 }
 
 body.dark_mode #counter .box i {
-    color: var(--home-dark-primary-color) !important;
+    color: #D4AF37 !important;
 }
 
 body.dark_mode #counter .box h3 {
-    color: var(--home-dark-text-color) !important;
+    color: rgba(255, 255, 255, 0.7) !important;
 }
 
-body.dark_mode #counter .counter-value {
-    color: var(--home-dark-primary-color) !important;
+body.dark_mode #counter .counter-value,
+body.dark_mode #counter .stat-label {
+    color: #D4AF37 !important;
 }
 
 /* Footer Dark Mode */

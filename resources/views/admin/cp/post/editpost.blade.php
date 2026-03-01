@@ -183,11 +183,11 @@
                         <div class="row">
                             <div class="col-md-12 mb-3">
                                 <label class="form-label">العنوان في محرك البحث (Google Title) <span class="text-danger">*</span></label>
-                                <input type="text" name="title" class="form-control" value="{{ $postData->title }}" required minlength="55" maxlength="70" />
+                                <input type="text" name="title" class="form-control" value="{{ $postData->title }}" required maxlength="150" />
                             </div>
                             <div class="col-md-12 mb-3">
                                 <label class="form-label">الوصف في محرك البحث (Meta Description) <span class="text-danger">*</span></label>
-                                <textarea name="describe" required class="form-control" minlength="145" maxlength="165" rows="3">{{ $postData->describe }}</textarea>
+                                <textarea name="describe" required class="form-control" maxlength="1000" rows="3">{{ $postData->describe }}</textarea>
                             </div>
                             <div class="col-md-6 mb-3">
                                 <label class="form-label">الكلمات المفتاحية (Meta Keywords) <span class="text-danger">*</span></label>
@@ -243,6 +243,24 @@
                     </div>
                 </div>
 
+                <!-- Pricing Card -->
+                <div class="card custom-card">
+                    <div class="card-header custom-card-header">
+                        <i class="fas fa-tags me-2"></i> التسعير
+                    </div>
+                    <div class="card-body p-4">
+                        <div class="mb-3">
+                            <label class="form-label">السعر الحالي بالدولار (USD) <span class="text-danger">*</span></label>
+                            <input name="le" type="number" step="0.01" min="0" class="form-control" value="{{ $postData->le }}" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">السعر قبل الخصم (اختياري)</label>
+                            <input name="old_price" type="number" step="0.01" min="0" class="form-control" value="{{ $postData->old_price }}" placeholder="اتركه فارغ لو مفيش خصم">
+                            <small class="text-muted">لو أدخلت قيمة هنا، السعر القديم هيظهر مشطوب عليه في كروت المنتجات</small>
+                        </div>
+                    </div>
+                </div>
+
                 <!-- Extras Card -->
                 <div class="card custom-card">
                     <div class="card-header custom-card-header">
@@ -261,10 +279,8 @@
                             <label class="form-label">عدد مبيعات (وهمي/حقيقي)</label>
                             <input name="sales_count" type="number" class="form-control" value="{{ $postData->sales_count }}" min="0">
                         </div>
-                        <div class="mb-3">
-                            <label class="form-label">الأسئلة الشائعة Ask</label>
-                            <input name="ask" type="text" class="form-control" value="{{ $postData->ask }}">
-                        </div>
+                            <label class="form-label">وصف المنتج للكرت (اختياري)</label>
+                            <input name="ask" type="text" class="form-control" value="{{ $postData->ask }}" placeholder="وصف صغير يظهر تحت اسم المنتج">
                         <input type="hidden" name="nashr" value="{{ $postData->nashr ?? 1 }}">
                     </div>
                 </div>

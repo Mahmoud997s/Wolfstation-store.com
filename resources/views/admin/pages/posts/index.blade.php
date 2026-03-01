@@ -4,7 +4,8 @@
 @endsection
 
 @section('head')
-    <link rel="stylesheet" href="{{ asset('admincss/css/admin-salla-master.css') }}">
+    <!-- سبب التعديل: إضافة ?v=time() لمنع المتصفح من عمل Cache للملف القديم وبالتالي تظهر التعديلات -->
+    <link rel="stylesheet" href="{{ asset('admincss/css/admin-salla-master.css') }}?v={{ time() }}">
 @endsection
 
 @section('app')
@@ -44,20 +45,21 @@
             @include('admin.shared.searchBar')
         </div>
 
-        <div class="salla-table-wrap mx-4 mb-4">
+        <div class="salla-table-wrap">
             <table id="dataTable" class="salla-table text-center"
                 data-select-all="tableSelectAll" data-bulk-delete-btn="tableBulkDelete"
                 data-selected-count="tableSelectedCount">
                 <thead>
                     <tr>
-                        <th style="width: 50px;"><input type="checkbox" class="px-checkbox" id="tableSelectAll"></th>
-                        <th style="width: 80px;">#</th>
+                        <th class="col-id"><input type="checkbox" class="px-checkbox" id="tableSelectAll"></th>
+                        <th style="width: 60px;">#</th>
                         <th>اسم المنتج</th>
+                        <th>وصف الكرت</th>
                         <th>القسم الرئيسي</th>
                         <th>القسم الفرعي</th>
-                        <th style="width: 100px;">الحالة</th>
+                        <th class="col-status">الحالة</th>
                         <th style="width: 120px;">الأكثر مبيعاً</th>
-                        <th style="width: 150px;">الإجراءات</th>
+                        <th class="col-actions">الإجراءات</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -67,9 +69,12 @@
                                 <td>
                                     <input class="px-checkbox table-checkbox" type="checkbox" value="{{ $post->post_id }}">
                                 </td>
-                                <td><span class="text-gold-light">#{{ $post->post_id }}</span></td>
-                                <td class="text-start ps-4">
-                                    <div class="fw-bold text-white">{{ $post->name }}</div>
+                                <td><span class="text-white-50 small">#{{ $post->post_id }}</span></td>
+                                <td class="text-center"><span class="text-white fw-medium">{{ $post->name }}</span></td>
+                                <td class="text-center">
+                                    <span class="text-white-50 small" title="{{ $post->ask }}">
+                                        {{ Str::limit($post->ask, 30) }}
+                                    </span>
                                 </td>
                                 <td>
                                     @php
@@ -105,24 +110,47 @@
                                 </td>
                                 <td>
                                     <div class="d-flex justify-content-center gap-2">
-                                        <div class="dropdown">
-                                            <button class="btn-salla py-1 px-2" type="button" data-bs-toggle="dropdown">
-                                                <i class="fas fa-cog"></i>
-                                            </button>
-                                            <ul class="dropdown-menu dropdown-menu-dark border-gold-light">
-                                                <li><a class="dropdown-item" href="{{ route('admin.posts.edit', $post->post_id) }}"><i class="fas fa-edit text-warning me-2"></i> تعديل</a></li>
-                                                <li><a class="dropdown-item" href="{{ route('admin.posts.options.index', $post->post_id) }}"><i class="fas fa-list text-success me-2"></i> خيارات</a></li>
-                                                <li><a class="dropdown-item" href="{{ route('addnewimg', $post->post_id) }}"><i class="fas fa-images text-info me-2"></i> صور</a></li>
-                                                <li><hr class="dropdown-divider"></li>
-                                                <li>
-                                                    <button class="dropdown-item text-danger table-delete-btn" data-id="{{ $post->post_id }}" data-name="{{ $post->name }}">
-                                                        <i class="fas fa-trash-alt me-2"></i> حذف
-                                                    </button>
-                                                </li>
-                                            </ul>
-                                        </div>
-                                        <a href="{{ route('admin.posts.edit', $post->post_id) }}" class="btn-salla py-1 px-2" title="تعديل">
-                                            <i class="fas fa-pen"></i>
+                                        {{-- 
+                                            تعليق عربي: استبدال الـ dropdown التقليدي بنظام الـ Overlay Card 
+                                            لحل مشكلة نقص القوائم داخل الجداول ولإعطاء شكل جمالي Glassmorphism
+                                        --}}
+                                        <button class="px-btn-icon ws-action-btn" 
+                                                type="button" 
+                                                data-overlay-target="actions-post-{{ $post->post_id }}"
+                                                title="خيارات">
+                                            <i class="fas fa-ellipsis-v"></i>
+                                        </button>
+
+                                        {{-- القالب المخفي للقائمة العائمة --}}
+                                        <template id="actions-post-{{ $post->post_id }}">
+                                            <div class="ws-overlay-card-content">
+                                                <a href="{{ route('admin.posts.edit', $post->post_id) }}" class="ws-overlay-item">
+                                                    <i class="fas fa-edit text-warning"></i>
+                                                    <span>تعديل المنتج</span>
+                                                </a>
+                                                <a href="{{ route('admin.posts.options.index', $post->post_id) }}" class="ws-overlay-item">
+                                                    <i class="fas fa-list text-success"></i>
+                                                    <span>خيارات المنتج</span>
+                                                </a>
+                                                <a href="{{ route('addnewimg', $post->post_id) }}" class="ws-overlay-item">
+                                                    <i class="fas fa-images text-info"></i>
+                                                    <span>معرض الصور</span>
+                                                </a>
+                                                
+                                                <div class="ws-overlay-divider"></div>
+                                                
+                                                <button type="button" 
+                                                        class="ws-overlay-item text-danger table-delete-btn" 
+                                                        data-id="{{ $post->post_id }}" 
+                                                        data-name="{{ $post->name }}">
+                                                    <i class="fas fa-trash-alt"></i>
+                                                    <span>حذف المنتج</span>
+                                                </button>
+                                            </div>
+                                        </template>
+
+                                        <a href="{{ route('admin.posts.edit', $post->post_id) }}" class="px-btn-icon px-btn-icon--edit" title="تعديل سريع">
+                                            <i class="fas fa-pen m-0"></i>
                                         </a>
                                     </div>
                                 </td>
@@ -145,17 +173,15 @@
 
         <div class="px-4 pb-4">
             @if ($posts->count() > 0)
-                <div class="d-flex flex-column justify-content-center align-items-center gap-2 mt-2">
+                <div class="pagination-container-center" id="pagination-container">
                     <div class="px-data-footer border-0 bg-transparent py-0">
                         {{ $posts->links('pagination::bootstrap-5') }}
-                    </div>
-                    <div class="px-data-info d-none">
-                        عرض <strong id="tableShowingFrom">{{ $posts->firstItem() }}</strong> - <strong id="tableShowingTo">{{ $posts->lastItem() }}</strong> من <strong id="tableTotalEntries">{{ $posts->total() }}</strong> منتج
                     </div>
                 </div>
             @endif
         </div>
     </div>
+@endsection
 
 @section('scripts')
     <script src="{{ asset('js/shared/search.js') }}?v={{ time() }}"></script>

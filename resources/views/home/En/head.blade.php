@@ -23,8 +23,10 @@
     <link rel="stylesheet" href="{{ asset('css/main/shared/settings.css') }}">
     <link rel="stylesheet" href="{{ asset('css/main/home/bannar.css') }}">
 
+    <link rel="stylesheet" href="{{url('homecss/css/owl.carousel.min.css')}}">
+    <link rel="stylesheet" href="{{url('homecss/css/owl.theme.default.min.css')}}">
     <link rel="stylesheet" href="{{url('homecss/css/styles.css')}}">
-    <link rel="stylesheet" href="{{url('homecss/css/main.css')}}">
+    <link rel="stylesheet" href="{{url('homecss/css/main.css')}}?v=1.3">
 
     <script src="{{url('ajax/jquery.min.js')}}"></script>
     <!-- Lucide Icons -->

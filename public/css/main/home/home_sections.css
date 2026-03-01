@@ -1,5 +1,3 @@
-/* Home Sections Common Styles */
-
 /* Section Titles */
 .section-title {
     font-family: 'Cairo', sans-serif;
@@ -9,6 +7,14 @@
     font-weight: 800;
     margin-bottom: 0;
     text-transform: uppercase;
+    transition: all 0.3s ease;
+    display: inline-block;
+    cursor: default;
+}
+
+.section-title:hover {
+    text-shadow: 0 0 15px rgba(212, 175, 55, 0.9), 0 0 30px rgba(212, 175, 55, 0.6);
+    transform: scale(1.05); /* Highlight/zoom effect */
 }
 
 /* Categories Section */
@@ -17,33 +23,39 @@
     display: flex;
     flex-direction: column;
     overflow: hidden;
-    background-color: #fff;
-    border: 1px solid #dee2e6;
-    border-radius: 0.25rem;
-    box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075);
+    background-color: transparent !important; /* Transparent for premium look */
+    border: 2px solid transparent !important; /* Hidden border by default */
+    border-radius: 15px; /* Matched to products */
+    transition: all 0.3s ease;
+}
+
+.category-box:hover {
+    border: 2px solid #d4af37 !important; /* Gold Border Hover - Restored */
+    box-shadow: 0 10px 25px rgba(212, 175, 55, 0.2);
+    transform: translateY(-5px);
 }
 
 .category-img-container {
-    height: 220px;
+    height: 368px; /* +15% from 320px */
     width: 100%;
     overflow: hidden;
-    padding: 10px; /* Added padding to show full image */
-    background: #1a1a1a;
+    padding: 0; 
+    background: transparent !important;
 }
 
 .category-img {
     width: 100%;
     height: 100%;
-    object-fit: contain; /* [Fix] Show full image without cropping */
+    object-fit: cover; /* Back to original cover style */
     transition: transform 0.3s ease;
 }
 
 .category-box:hover .category-img {
-    transform: scale(1.05); /* Optional hover effect */
+    transform: scale(1.1); /* Slightly more zoom for premium feel */
 }
 
 .category-title {
-    color: #212529;
+    color: #ffffff !important; /* White text for dark sections */
     margin-bottom: 0;
     font-weight: 700;
     text-align: center;
@@ -230,5 +242,94 @@
     .all-products-section .btn-login-style {
         height: 38px !important;
         font-size: 13px !important;
+    }
+}
+
+/* =========================================
+   Circular Sections Slider (Refinement)
+   ========================================= */
+.sections-slider-wrapper {
+    padding: 20px 10px; /* Equal vertical spacing */
+}
+
+#sections-slider .swiper-slide {
+    width: auto; /* Allow auto sizing for flex centering */
+    display: flex;
+    justify-content: center;
+}
+
+.section-circle-wrapper {
+    transition: all 0.3s ease;
+    padding: 15px; /* Equal horizontal/vertical breathing room */
+}
+
+.section-circle {
+    width: 210px;
+    height: 210px;
+    margin: 0 auto;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 2px solid rgba(212, 175, 55, 0.2);
+    background: #1a1a1a;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    position: relative;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0; /* Remove padding to allow image to fill to the edges */
+}
+
+.section-circle-wrapper:hover .section-circle {
+    border-color: #d4af37;
+    transform: translateY(-8px) scale(1.05);
+    box-shadow: 0 12px 25px rgba(212, 175, 55, 0.3);
+}
+
+.section-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover !important; /* Zoom-in: fills the circle completely without distortion */
+    transition: transform 0.5s ease;
+}
+
+.section-circle-wrapper:hover .section-img {
+    transform: scale(1.1);
+}
+
+.section-placeholder {
+    background: linear-gradient(135deg, #1a1a2e, #16213e);
+    color: rgba(212, 175, 55, 0.4);
+    font-size: 2.5rem;
+}
+
+.section-name {
+    font-family: 'Cairo', sans-serif;
+    font-size: 1rem;
+    margin-top: 10px;
+    transition: color 0.3s ease;
+}
+
+.section-circle-wrapper:hover .section-name {
+    color: #d4af37 !important;
+}
+
+/* Responsive Circles */
+@media (max-width: 768px) {
+    .section-circle {
+        width: 160px;
+        height: 160px;
+        padding: 0;
+    }
+    .section-name {
+        font-size: 0.95rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .section-circle {
+        width: 130px;
+        height: 130px;
+        padding: 0;
     }
 }

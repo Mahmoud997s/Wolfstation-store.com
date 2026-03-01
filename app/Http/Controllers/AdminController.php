@@ -6,6 +6,7 @@ use App\Models\Admin;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Session;
+use Illuminate\Support\Facades\Hash;
 use Stevebauman\Location\Facades\Location;
 class AdminController extends Controller
 {
@@ -49,7 +50,7 @@ class AdminController extends Controller
         $admin->email = $request->email;
         $admin->name = $request->name;
         $admin->phone = $request->phone;
-        $admin->pass = sha1($request->pass);
+        $admin->pass = Hash::make($request->pass);
         $admin->save();
 
         return back();
@@ -78,8 +79,15 @@ class AdminController extends Controller
         $ghjhjk=0;
        $request->validate(['email' => 'required|max:255','pass' => 'min:8|required|max:255']);
         $email=$request->input('email');
-        $admins = Admin::where('email',$email)->where('pass',sha1($request->input('pass')))->get();
-        if($admins==true){
+        $admin = Admin::where('email',$email)->first();
+        
+        if ($admin && strlen($admin->pass) == 40 && $admin->pass === sha1($request->input('pass'))) {
+            // Auto-upgrade legacy SHA1 to bcrypt
+            $admin->update(['pass' => Hash::make($request->input('pass'))]);
+        }
+
+        if ($admin && Hash::check($request->input('pass'), $admin->pass)) {
+            $admins = [$admin]; // Wrap in array to maintain the foreach loop below if needed, or refactor
             foreach ($admins as $admin){
                 if($admin->shoo==1){
                 $admindhds = Admin::where('admin_id',$admin->admin_id);
@@ -120,7 +128,7 @@ class AdminController extends Controller
     {
       return view('admin.cp.index');
     }
-    public function logaute()
+    public function logout()
     {
         $id = session('admin_id') ;
         $admindhds = Admin::where('admin_id',$id);
@@ -159,7 +167,7 @@ class AdminController extends Controller
                 'admin_name' => $request->admin_name,
                 'phone' => $request->phone,
                 'email' => $request->email,
-                'pass' => sha1($request->pass)
+                'pass' => Hash::make($request->pass)
             ]);
             session()->put('email',$request->email);
             session()->put('phone',$request->phone);

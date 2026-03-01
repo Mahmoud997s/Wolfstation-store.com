@@ -21,6 +21,9 @@ class User extends Authenticatable {
         'img'
     ];
 
+    // AUTH NOTE: Password column stores bcrypt (new) or SHA1 (legacy) hashes.
+    // Login flows auto-upgrade SHA1 → bcrypt on successful authentication.
+    // Admin auth (separate Admin model) still uses SHA1 — planned for future migration.
     public function getAuthPassword() {
         return $this->pass;
     }

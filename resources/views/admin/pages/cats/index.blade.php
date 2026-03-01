@@ -4,7 +4,8 @@
 @endsection
 
 @section('head')
-    <link rel="stylesheet" href="{{ asset('admincss/css/admin-salla-master.css') }}">
+    <!-- سبب التعديل: إضافة ?v=time() لمنع المتصفح من عمل Cache للملف القديم وبالتالي تظهر التعديلات -->
+    <link rel="stylesheet" href="{{ asset('admincss/css/admin-salla-master.css') }}?v={{ time() }}">
 @endsection
 
 @section('app')
@@ -58,7 +59,7 @@
             @include('admin.shared.searchBar')
         </div>
 
-        <div class="salla-table-wrap mx-4 mb-4">
+        <div class="salla-table-wrap">
             <table id="dataTable" class="salla-table text-center"
                 data-select-all="tableSelectAll" data-bulk-delete-btn="tableBulkDelete"
                 data-selected-count="tableSelectedCount">
@@ -105,14 +106,56 @@
                                 </td>
                                 <td class="text-center">
                                     <div class="d-flex justify-content-center gap-2">
+                                        {{-- 
+                                            تعليق عربي: توحيد الروابط السريعة والإجراءات في قائمة عائمة واحدة 
+                                            لتحسين تجربة المستخدم ومنع تشوهات الجداول
+                                        --}}
+                                        <button class="px-btn-icon ws-action-btn" 
+                                                type="button" 
+                                                data-overlay-target="actions-cat-{{ $cat->cat_id }}"
+                                                title="خيارات القسم">
+                                            <i class="fas fa-ellipsis-v"></i>
+                                        </button>
+
+                                        {{-- القالب المخفي للقائمة العائمة --}}
+                                        <template id="actions-cat-{{ $cat->cat_id }}">
+                                            <div class="ws-overlay-card-content">
+                                                <div class="px-3 py-2 text-gold-light small fw-bold">الروابط السريعة</div>
+                                                <a href="{{ route('babs.filter', $cat->cat_id) }}" class="ws-overlay-item">
+                                                    <i class="fas fa-folder text-gold"></i>
+                                                    <span>الأقسام الفرعية</span>
+                                                </a>
+                                                <a href="{{ route('brands.filter', $cat->cat_id) }}" class="ws-overlay-item">
+                                                    <i class="fas fa-tags text-gold"></i>
+                                                    <span>البراندات</span>
+                                                </a>
+                                                <a href="{{ route('posts.filter', $cat->cat_id) }}" class="ws-overlay-item">
+                                                    <i class="fas fa-box text-gold"></i>
+                                                    <span>المنتجات</span>
+                                                </a>
+                                                
+                                                <div class="ws-overlay-divider"></div>
+                                                <div class="px-3 py-2 text-gold-light small fw-bold">إدارة القسم</div>
+                                                
+                                                <a href="{{ route('admin.cats.edit', $cat->cat_id) }}" class="ws-overlay-item">
+                                                    <i class="fas fa-edit text-warning"></i>
+                                                    <span>تعديل البيانات</span>
+                                                </a>
+                                                
+                                                <button type="button" 
+                                                        class="ws-overlay-item text-danger table-delete-btn" 
+                                                        data-id="{{ $cat->cat_id }}" 
+                                                        data-name="{{ $cat->name }}">
+                                                    <i class="fas fa-trash-alt"></i>
+                                                    <span>حذف القسم</span>
+                                                </button>
+                                            </div>
+                                        </template>
+
                                         <a href="{{ route('admin.cats.edit', $cat->cat_id) }}" 
                                            class="px-btn-icon px-btn-icon--edit" title="تعديل">
                                             <i class="fas fa-edit m-0"></i>
                                         </a>
-                                        <button class="px-btn-icon px-btn-icon--delete table-delete-btn" 
-                                                data-id="{{ $cat->cat_id }}" data-name="{{ $cat->name }}" title="حذف">
-                                            <i class="fas fa-trash-alt m-0"></i>
-                                        </button>
                                     </div>
                                 </td>
                             </tr>
@@ -134,12 +177,9 @@
 
         <div class="px-4 pb-4">
             @if ($cats->count() > 0)
-                <div class="d-flex flex-column justify-content-center align-items-center gap-2 mt-2" id="pagination-container">
+                <div class="pagination-container-center" id="pagination-container">
                     <div class="px-data-footer border-0 bg-transparent py-0">
                         {{ $cats->appends(request()->query())->links('pagination::bootstrap-5') }}
-                    </div>
-                    <div class="px-data-info d-none">
-                        عرض <strong id="tableShowingFrom">{{ $cats->firstItem() ?? 0 }}</strong> - <strong id="tableShowingTo">{{ $cats->lastItem() ?? 0 }}</strong> من <strong id="tableTotalEntries">{{ $cats->total() }}</strong> قسم
                     </div>
                 </div>
             @endif

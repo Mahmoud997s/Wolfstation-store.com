@@ -80,9 +80,23 @@
                                         <div class="product-img-wrapper position-relative d-block overflow-hidden">
                                             <a href="{{ route('product', $urlpost) }}" class="d-block w-100 h-100">
                                                 <img src="{{ url('imgs/posts', $suggested_post->img) }}" alt="{{ $suggested_post->name }}"
-                                                    loading="lazy" class="product-img w-100 h-100 object-fit-cover"
+                                                    loading="lazy" class="product-img w-100 h-100"
                                                     data-product-id="{{ $suggested_post->post_id }}">
                                             </a>
+
+                                            <!-- Quick Actions -->
+                                            <div class="quick-actions">
+                                                <button class="quick-action-btn {{ $suggested_post->is_like ? 'active' : '' }}" 
+                                                        onclick="addToFav('{{ route('user.addfavtpost', $suggested_post->post_id) }}', {{ $suggested_post->post_id }})"
+                                                        title="إضافة للمفضلة">
+                                                    <i class="{{ $suggested_post->is_like ? 'fa-solid' : 'fa-regular' }} fa-heart"></i>
+                                                </button>
+                                                <button class="quick-action-btn" 
+                                                        onclick="addToCart('{{ route('user.addcartpost', $suggested_post->post_id) }}', {{ $suggested_post->post_id }})"
+                                                        title="أضف للسلة">
+                                                    <i class="fa-solid fa-cart-plus"></i>
+                                                </button>
+                                            </div>
 
                                             <!-- Badges & Overlays -->
                                             @if ($suggested_post->is_active != 1)
@@ -90,34 +104,10 @@
                                                     {{ __('home.sold_out') ?? 'نفذت الكمية' }}
                                                 </div>
                                             @endif
-
-                                            <!-- Favorite Button Overlay -->
-                                            <div class="position-absolute top-0 end-0 m-2 z-2">
-                                                @auth
-                                                    <button data-post-id="{{ $suggested_post->post_id }}"
-                                                        data-is-liked="{{ $suggested_post->is_like ? 'true' : 'false' }}"
-                                                        class="btn btn-sm btn-light rounded-circle shadow-sm favorite-btn heart @if ($suggested_post->is_like) active @endif"
-                                                        title="{{ $suggested_post->is_like ? 'إزالة من المفضلة' : 'إضافة إلى المفضلة' }}"
-                                                        style="width: 32px; height: 32px; display: flex; align-items: center; justify-content: center;">
-                                                        @if ($suggested_post->is_like)
-                                                            <i class="fas fa-heart text-danger"></i>
-                                                        @else
-                                                            <i class="fa-regular fa-heart text-dark"></i>
-                                                        @endif
-                                                    </button>
-                                                @else
-                                                    <button onclick="window.location.href='{{ route('user.login') }}'"
-                                                        class="btn btn-sm btn-light rounded-circle shadow-sm"
-                                                        title="تسجيل الدخول لإضافة المفضلة"
-                                                        style="width: 32px; height: 32px; display: flex; align-items: center; justify-content: center;">
-                                                        <i class="fa-regular fa-heart text-dark"></i>
-                                                    </button>
-                                                @endauth
-                                            </div>
                                         </div>
 
                                         <!-- Content -->
-                                        <div class="product-content p-4 d-flex flex-column flex-grow-1">
+                                        <div class="product-content p-3 d-flex flex-column flex-grow-1">
                                             <!-- Category -->
                                             @if ($suggested_post->category)
                                                 <div class="text-muted small mb-1 text-center">
@@ -132,6 +122,12 @@
                                                 </a>
                                             </h3>
 
+                                            @if(!empty($suggested_post->ask))
+                                                <div class="product-subtitle text-center">
+                                                    {{ $suggested_post->ask }}
+                                                </div>
+                                            @endif
+
                                             <!-- Sales Count-->
                                             @if ($suggested_post->sales_count > 0)
                                                 <div class="text-center mb-2" style="font-size: 11px; color: #FFA500; font-weight: bold;">
@@ -141,9 +137,11 @@
                                             @endif
 
                                             <!-- Price -->
-                                            <div class="price-tag text-center mb-4">
-                                                {{ $suggested_post->converted_price }}
-                                                <span class="currency">{{ session('currencie_name') }}</span>
+                                            <div class="product-price d-flex align-items-center gap-2 justify-content-center" dir="ltr">
+                                                <span class="current-price">{{ $suggested_post->converted_price }} <small>{{ session('currencie_name') }}</small></span>
+                                                @if($suggested_post->old_price)
+                                                    <span class="old-price">{{ $suggested_post->converted_old_price }} <small>{{ session('currencie_name') }}</small></span>
+                                                @endif
                                             </div>
 
                                             <!-- Actions -->
@@ -203,44 +201,32 @@
                                 <div class="product-img-wrapper position-relative d-block overflow-hidden">
                                     <a href="{{ route('product', $urlpost) }}" class="d-block w-100 h-100">
                                         <img src="{{ url('imgs/posts', $all_post->img) }}" alt="{{ $all_post->name }}"
-                                            loading="lazy" class="product-img w-100 h-100 object-fit-cover"
+                                            loading="lazy" class="product-img w-100 h-100"
                                             data-product-id="{{ $all_post->post_id }}">
                                     </a>
 
-                                    <!-- Badges & Overlays -->
-                                    @if ($all_post->is_active != 1)
-                                        <div class="badge-overlay">
-                                            {{ __('home.sold_out') ?? 'نفذت الكمية' }}
-                                        </div>
-                                    @endif
-
-                                    <!-- Favorite Button Overlay -->
-                                    <div class="position-absolute top-0 end-0 m-2 z-2">
-                                        @auth
-                                            <button data-post-id="{{ $all_post->post_id }}"
-                                                data-is-liked="{{ $all_post->is_like ? 'true' : 'false' }}"
-                                                class="btn btn-sm btn-light rounded-circle shadow-sm favorite-btn heart @if ($all_post->is_like) active @endif"
-                                                title="{{ $all_post->is_like ? 'إزالة من المفضلة' : 'إضافة إلى المفضلة' }}"
-                                                style="width: 32px; height: 32px; display: flex; align-items: center; justify-content: center;">
-                                                @if ($all_post->is_like)
-                                                    <i class="fas fa-heart text-danger"></i>
-                                                @else
-                                                    <i class="fa-regular fa-heart text-dark"></i>
-                                                @endif
-                                            </button>
-                                        @else
-                                            <button onclick="window.location.href='{{ route('user.login') }}'"
-                                                class="btn btn-sm btn-light rounded-circle shadow-sm"
-                                                title="تسجيل الدخول لإضافة المفضلة"
-                                                style="width: 32px; height: 32px; display: flex; align-items: center; justify-content: center;">
-                                                <i class="fa-regular fa-heart text-dark"></i>
-                                            </button>
-                                        @endauth
+                                    <!-- Quick Actions -->
+                                    <div class="quick-actions">
+                                        <button class="quick-action-btn {{ $all_post->is_like ? 'active' : '' }}" 
+                                                onclick="addToFav('{{ route('user.addfavtpost', $all_post->post_id) }}', {{ $all_post->post_id }})"
+                                                title="إضافة للمفضلة">
+                                            <i class="{{ $all_post->is_like ? 'fa-solid' : 'fa-regular' }} fa-heart"></i>
+                                        </button>
+                                        <button class="quick-action-btn" 
+                                                onclick="addToCart('{{ route('user.addcartpost', $all_post->post_id) }}', {{ $all_post->post_id }})"
+                                                title="أضف للسلة">
+                                            <i class="fa-solid fa-cart-plus"></i>
+                                        </button>
                                     </div>
+
+                                    <!-- Badges & Overlays -->
+                                    @if ($all_post->shoo != 1)
+                                        <div class="badge-overlay">نفذت الكمية</div>
+                                    @endif
                                 </div>
 
                                 <!-- Content -->
-                                <div class="product-content p-4 d-flex flex-column flex-grow-1">
+                                <div class="product-content p-3 d-flex flex-column flex-grow-1">
                                     <!-- Category -->
                                     @if ($all_post->category)
                                         <div class="text-muted small mb-1 text-center">
@@ -255,6 +241,12 @@
                                         </a>
                                     </h3>
 
+                                    @if(!empty($all_post->ask))
+                                        <div class="product-subtitle text-center">
+                                            {{ $all_post->ask }}
+                                        </div>
+                                    @endif
+
                                     <!-- Sales Count-->
                                     @if ($all_post->sales_count > 0)
                                         <div class="text-center mb-2" style="font-size: 11px; color: #FFA500; font-weight: bold;">
@@ -264,9 +256,11 @@
                                     @endif
 
                                     <!-- Price -->
-                                    <div class="price-tag text-center mb-4">
-                                        {{ $all_post->converted_price }}
-                                        <span class="currency">{{ session('currencie_name') }}</span>
+                                    <div class="product-price d-flex align-items-center gap-2 justify-content-center" dir="ltr">
+                                        <span class="current-price">{{ $all_post->converted_price }} <small>{{ session('currencie_name') }}</small></span>
+                                        @if($all_post->old_price)
+                                            <span class="old-price">{{ $all_post->converted_old_price }} <small>{{ session('currencie_name') }}</small></span>
+                                        @endif
                                     </div>
 
                                     <!-- Actions -->

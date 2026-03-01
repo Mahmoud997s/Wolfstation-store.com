@@ -52,5 +52,6 @@ return [
     'switch_to_light' => 'التحويل للوضع الفاتح',
     'switch_to_dark' => 'التحويل للوضع الليلي',
     'search_results' => 'نتائج البحث عن: :search',
-    'search' => 'البحث'
+    'search' => 'البحث',
+    'suggested_products' => 'منتجات مقترحة لك'
 ];

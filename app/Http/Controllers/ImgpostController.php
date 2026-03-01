@@ -80,6 +80,10 @@ class ImgpostController extends Controller {
      * Remove the specified resource from storage.
      */
     public function destroy(Imgpost $imgpost) {
-        //
+        if ($imgpost) {
+            $imgpost->delete();
+        }
+
+        return back()->with('success', 'تم حذف الصورة بنجاح');
     }
 }

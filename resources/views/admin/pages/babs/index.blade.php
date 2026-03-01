@@ -4,7 +4,8 @@
 @endsection
 
 @section('head')
-    <link rel="stylesheet" href="{{ asset('admincss/css/admin-salla-master.css') }}">
+    <!-- سبب التعديل: إضافة ?v=time() لمنع المتصفح من عمل Cache للملف القديم وبالتالي تظهر التعديلات -->
+    <link rel="stylesheet" href="{{ asset('admincss/css/admin-salla-master.css') }}?v={{ time() }}">
 @endsection
 
 @section('app')
@@ -58,20 +59,20 @@
             @include('admin.shared.searchBar')
         </div>
 
-        <div class="salla-table-wrap mx-4 mb-4">
+        <div class="salla-table-wrap">
             <table id="dataTable" class="salla-table text-center"
                 data-select-all="tableSelectAll" data-bulk-delete-btn="tableBulkDelete"
                 data-selected-count="tableSelectedCount">
                 <thead>
                     <tr>
-                        <th style="width: 50px;"><input type="checkbox" class="px-checkbox" id="tableSelectAll"></th>
-                        <th class="text-center" style="width: 80px;">#</th>
+                        <th class="col-id"><input type="checkbox" class="px-checkbox" id="tableSelectAll"></th>
+                        <th class="text-center" style="width: 60px;">#</th>
                         <th class="text-center">القسم الرئيسي</th>
                         <th class="text-center">اسم القسم الفرعي</th>
-                        <th class="text-center" style="width: 120px;">المنتجات</th>
-                        <th class="text-center" style="width: 120px;">العروض</th>
-                        <th class="text-center" style="width: 100px;">الحالة</th>
-                        <th class="text-center" style="width: 150px;">الإجراءات</th>
+                        <th class="text-center" style="width: 100px;">المنتجات</th>
+                        <th class="text-center" style="width: 100px;">العروض</th>
+                        <th class="text-center col-status">الحالة</th>
+                        <th class="text-center col-actions">الإجراءات</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -82,17 +83,15 @@
 
         <div class="px-4 pb-4">
             @if ($babs->count() > 0)
-                <div class="d-flex flex-column justify-content-center align-items-center gap-2 mt-2" id="pagination-container">
+                <div class="pagination-container-center" id="pagination-container">
                     <div class="px-data-footer border-0 bg-transparent py-0">
                         {{ $babs->appends(request()->query())->links('pagination::bootstrap-5') }}
-                    </div>
-                    <div class="px-data-info d-none">
-                        عرض <strong id="tableShowingFrom">{{ $babs->firstItem() ?? 0 }}</strong> - <strong id="tableShowingTo">{{ $babs->lastItem() ?? 0 }}</strong> من <strong id="tableTotalEntries">{{ $babs->total() }}</strong> قسم فرعي
                     </div>
                 </div>
             @endif
         </div>
     </div>
+@endsection
 
 @section('scripts')
     <script src="{{ asset('js/shared/search.js') }}?v={{ time() }}"></script>

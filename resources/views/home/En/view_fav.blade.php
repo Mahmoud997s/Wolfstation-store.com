@@ -55,7 +55,7 @@
 
                                                             <span> {{  $post->describe }}</span>
                                                             <?php                        $urlpost = $post->post_id; ?>
-                                                            <h3> <a href="{{route('Product', $urlpost)}}"> {{$post_con->name }}</a> </h3>
+                                                            <h3> <a href="{{route('product', $urlpost)}}"> {{$post_con->name }}</a> </h3>
                                                             <span> سعر رهيب </span>
                                                             <span> {{number_format($fhkd[1] / session('currencie_cost'), 2, '.', '')}}
                                                                 {{ session('currencie_name')}} </span>

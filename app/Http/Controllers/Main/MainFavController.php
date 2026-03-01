@@ -18,38 +18,52 @@ use Illuminate\Support\Facades\Session;
 
 class MainFavController extends Controller {
     public function index() {
-        if (!Auth::check()) {
-            return redirect()->route('user.login');
-        }
-        $user = Auth::user();
-        $user_id = $user->user_id;
-        $currencie_id = session::get('currencie_id', 1);
+        $user_id = auth()->id() ?? session('user_id');
+        $session_id = Session::getId();
+
+        $currencie_id = Session::get('currencie_id', 1);
         $currency = Currency::where('currencie_id', $currencie_id)->first();
         $language_id = session('language_id');
         $home_id = Home::where('language_id', $language_id)->first();
         $all_langauges = Language::where('is_active', 1)->orderByDesc('id')->get();
         $all_currencys = Currency::where('is_active', 1)->orderByDesc('currencie_id')->get();
         $current_lang = Language::where('id', $language_id)->first();
-        $posts = Post::whereHas('likes', function ($query) {
-            $user = Auth::user();
-            $user_id = $user->user_id;
-            $query->where('user_id', $user_id);
+        
+        $posts = Post::whereHas('likes', function ($query) use ($user_id, $session_id) {
+            $query->where(function($q) use ($user_id, $session_id) {
+                if ($user_id) {
+                    $q->where('user_id', $user_id);
+                } else {
+                    $q->where('session_id', $session_id);
+                }
+            });
         })
-            ->with(['category', 'userLike']) // إضافة العلاقات المطلوبة
+            ->with(['category', 'userLike'])
             ->get();
-        $orders = order::get();
+
         $homes = Home::where('language_id', session('language_id'))->orderByDesc('updated_at')->get();
-        $cart_count = 0;
-        $fav_count = 0;
-        if (Auth::check()) {
-            $user_id = Auth::id();
-            $cart_count = Cart::where('user_id', $user_id)->count();
-            $fav_count = Like::where('user_id', $user_id)->count();
-        }
+        
+        $cart_count = Cart::where(function($q) use ($user_id, $session_id) {
+            if ($user_id) {
+                $q->where('user_id', $user_id);
+            } else {
+                $q->where('session_id', $session_id);
+            }
+        })->count();
+
+        $fav_count = Like::where(function($q) use ($user_id, $session_id) {
+            if ($user_id) {
+                $q->where('user_id', $user_id);
+            } else {
+                $q->where('session_id', $session_id);
+            }
+        })->count();
+
+        session(['countfav' => $fav_count, 'countcart' => $cart_count]);
+
         return view('home.fav', compact(
             'home_id',
             'posts',
-            'orders',
             'all_langauges',
             'all_currencys',
             'homes',
@@ -61,20 +75,18 @@ class MainFavController extends Controller {
     }
 
     public function store(Request $request) {
-        $user = Auth::user();
-
-        if (!$user) {
-            return response()->json([
-                'success' => false,
-                'message' => 'يجب تسجيل الدخول أولاً',
-                'count' => 0
-            ]);
-        }
-
+        $user_id = auth()->id() ?? session('user_id');
+        $session_id = Session::getId();
         $postId = $request->input('post_id');
 
-        $existing = Like::where('user_id', $user->user_id)
-            ->where('post_con_id', $postId)
+        $existing = Like::where('post_id', $postId)
+            ->where(function ($query) use ($user_id, $session_id) {
+                if ($user_id) {
+                    $query->where('user_id', $user_id);
+                } else {
+                    $query->where('session_id', $session_id);
+                }
+            })
             ->first();
 
         if ($existing) {
@@ -82,43 +94,59 @@ class MainFavController extends Controller {
             $message = 'تم إزالة المنتج من المفضلة';
             $action = 'removed';
         } else {
+            $pc = Post_con::where('post_id', $postId)->first();
             Like::create([
-                'user_id' => $user->user_id,
-                'post_con_id' => $postId
+                'user_id' => $user_id,
+                'session_id' => $session_id,
+                'post_id' => $postId,
+                'post_con_id' => $pc ? $pc->post_con_id : null
             ]);
             $message = 'تم إضافة المنتج إلى المفضلة';
             $action = 'added';
         }
 
-        $count = Like::where('user_id', $user->user_id)->count();
+        $count = Like::where(function ($query) use ($user_id, $session_id) {
+            if ($user_id) {
+                $query->where('user_id', $user_id);
+            } else {
+                $query->where('session_id', $session_id);
+            }
+        })->count();
+        
         session(['countfav' => $count]);
 
         return response()->json([
             'success' => true,
             'message' => $message,
             'count' => $count,
-            'post_id' => $postId,
             'action' => $action
         ]);
     }
 
     public function destroy($id) {
-        $user = Auth::user();
+        $user_id = auth()->id() ?? session('user_id');
+        $session_id = Session::getId();
 
-        if (!$user) {
-            return response()->json([
-                'success' => false,
-                'message' => 'يجب تسجيل الدخول أولاً'
-            ]);
-        }
-
-        $like = Like::where('user_id', $user->user_id)
-            ->where('post_con_id', $id)
+        $like = Like::where('post_id', $id)
+            ->where(function ($query) use ($user_id, $session_id) {
+                if ($user_id) {
+                    $query->where('user_id', $user_id);
+                } else {
+                    $query->where('session_id', $session_id);
+                }
+            })
             ->first();
 
         if ($like) {
             $like->delete();
-            $count = Like::where('user_id', $user->user_id)->count();
+            $count = Like::where(function ($query) use ($user_id, $session_id) {
+                if ($user_id) {
+                    $query->where('user_id', $user_id);
+                } else {
+                    $query->where('session_id', $session_id);
+                }
+            })->count();
+            
             session(['countfav' => $count]);
 
             return response()->json([
@@ -128,9 +156,6 @@ class MainFavController extends Controller {
             ]);
         }
 
-        return response()->json([
-            'success' => false,
-            'message' => 'المنتج غير موجود في المفضلة'
-        ]);
+        return response()->json(['success' => false, 'message' => 'المنتج غير موجود']);
     }
 }

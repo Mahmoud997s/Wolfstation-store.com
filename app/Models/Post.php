@@ -21,11 +21,13 @@ class Post extends Model
         'text',
         'cost',
         'le',
+        'old_price',
         'url',
         'img',
         'imgdes',
         'iframe',
         'iframe2',
+        'ask',
         'is_active',
         'is_best_seller',
         'sales_count'
@@ -35,7 +37,8 @@ class Post extends Model
         'is_like' => 'boolean',
         'is_active' => 'boolean',
         'is_best_seller' => 'boolean',
-        'le' => 'float'
+        'le' => 'float',
+        'old_price' => 'float'
     ];
 
     public function prices()
@@ -61,7 +64,7 @@ class Post extends Model
 
     public function likes()
     {
-        return $this->hasMany(Like::class, 'post_con_id', 'post_id');
+        return $this->hasMany(Like::class, 'post_id', 'post_id');
     }
 
     public function carts()
@@ -93,8 +96,14 @@ class Post extends Model
 
     public function userLike()
     {
-        return $this->hasOne(Like::class, 'post_con_id', 'post_id')
-            ->where('user_id', auth()->id());
+        $user_id = auth()->id() ?? session('user_id');
+        $session_id = \Illuminate\Support\Facades\Session::getId();
+        
+        return $this->hasOne(Like::class, 'post_id', 'post_id')
+            ->where(function($query) use ($user_id, $session_id) {
+                if ($user_id) $query->where('user_id', $user_id);
+                if ($session_id) $query->orWhere('session_id', $session_id);
+            });
     }
 
     public function getIsLikeAttribute()
@@ -111,6 +120,17 @@ class Post extends Model
             return number_format($this->le / session('currencie_cost'), 2, '.', '');
         }
         return $this->le;
+    }
+
+    public function getConvertedOldPriceAttribute()
+    {
+        if (!$this->old_price) {
+            return null;
+        }
+        if (session('currencie_cost')) {
+            return number_format($this->old_price / session('currencie_cost'), 2, '.', '');
+        }
+        return $this->old_price;
     }
 
     public function scopeActive($query)

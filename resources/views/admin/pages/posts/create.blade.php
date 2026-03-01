@@ -91,13 +91,12 @@
                                 <div class="form-text text-white-50 small mt-1">اختر القسم الرئيسي أولاً لظهور الأقسام الفرعية</div>
                             </div>
 
-                            <div class="col-md-6 mb-3">
+                            <div class="col-md-6 mb-3" id="bab_container">
                                 <label for="bab_select" class="salla-label">القسم الفرعي <span class="text-danger">*</span></label>
-                                <select class="salla-select w-100 @error('bab_id') is-invalid @enderror" id="bab_select" name="bab_id" style="display: none;" required>
+                                <select class="salla-select w-100 @error('bab_id') is-invalid @enderror" id="bab_select" name="bab_id" required>
                                     <option value="">اختر القسم الفرعي...</option>
                                     @foreach ($babs as $bab)
                                         <option value="{{ $bab->bab_id }}" data-cat-id="{{ $bab->cat_id }}"
-                                            style="display: none;"
                                             {{ (old('bab_id') == $bab->bab_id || request('bab_id') == $bab->bab_id) ? 'selected' : '' }}>
                                             {{ $bab->name }}
                                         </option>
@@ -170,18 +169,62 @@
                     <div class="p-4" style="background: rgba(170, 131, 24, 0.03); border: 1px solid rgba(170, 131, 24, 0.1); border-radius: 12px;">
                         <h5 class="salla-section-title"><i class="fas fa-file-alt"></i> محتوى المنتج</h5>
                         <div class="row">
-                            <div class="col-md-8 mb-3">
+                            <div class="col-md-6 mb-3">
                                 <label for="name" class="salla-label">اسم المنتج في الموقع <span class="text-danger">*</span></label>
                                 <input type="text" class="salla-input w-100 @error('name') is-invalid @enderror"
                                     id="name" name="name" value="{{ old('name') }}" required
                                     placeholder="أدخل اسم المنتج">
+                                @error('name')
+                                    <div class="invalid-feedback d-block">{{ $message }}</div>
+                                @enderror
                             </div>
 
-                            <div class="col-md-4 mb-3">
-                                <label for="ask" class="salla-label">سؤال شائع (اختياري)</label>
+                            <div class="col-md-3 mb-3">
+                                <label for="old_price" class="salla-label">السعر قبل الخصم ($)</label>
+                                <input type="number" step="0.01" min="0" class="salla-input w-100 @error('old_price') is-invalid @enderror"
+                                    id="old_price" name="old_price" value="{{ old('old_price') }}"
+                                    placeholder="اختياري">
+                                @error('old_price')
+                                    <div class="invalid-feedback d-block">{{ $message }}</div>
+                                @enderror
+                            </div>
+
+                            <div class="col-md-3 mb-3">
+                                <label for="le" class="salla-label">السعر بعد الخصم ($) <span class="text-danger">*</span></label>
+                                <input type="number" step="0.01" min="0" class="salla-input w-100 @error('le') is-invalid @enderror"
+                                    id="le" name="le" value="{{ old('le') }}" required
+                                    placeholder="السعر الحالي">
+                                @error('le')
+                                    <div class="invalid-feedback d-block">{{ $message }}</div>
+                                @enderror
+                            </div>
+
+                            <div class="col-md-3 mb-3">
+                                <label for="ask" class="salla-label">وصف المنتج للكرت (اختياري)</label>
                                 <input type="text" class="salla-input w-100"
                                     id="ask" name="ask" value="{{ old('ask') }}"
-                                    placeholder="سؤال يظهر بجانب المنتج">
+                                    placeholder="وصف صغير يظهر تحت اسم المنتج">
+                            </div>
+
+                            <div class="col-md-3 mb-3">
+                                <label for="sales_count" class="salla-label">عدد مرات الشراء (وهمي)</label>
+                                <input type="number" min="0" class="salla-input w-100"
+                                    id="sales_count" name="sales_count" value="{{ old('sales_count', 0) }}"
+                                    placeholder="مثال: 150">
+                            </div>
+
+                            <div class="col-md-6 mb-3 d-flex align-items-center gap-4 pt-4">
+                                <div class="form-check form-switch custom-switch-salla">
+                                    <input class="form-check-input" type="checkbox" id="is_active" name="is_active" 
+                                        value="1" checked>
+                                    <label class="form-check-label text-white-50" for="is_active">تفعيل المنتج (متاح للبيع)</label>
+                                </div>
+                                
+                                <div class="form-check form-switch custom-switch-salla">
+                                    <input class="form-check-input" type="checkbox" id="is_best_seller" name="is_best_seller" 
+                                        value="1">
+                                    <label class="form-check-label text-white-50" for="is_best_seller">إضافة للمفضلة (الأكثر مبيعاً)</label>
+                                </div>
                             </div>
 
                             <div class="col-12 mb-3">
@@ -287,26 +330,24 @@
             });
 
             // Category Filtering
+            const allBabsJson = @json($babs);
+
             function updateBabs() {
                 const catId = $('#cat_id').val();
                 const babSelect = $('#bab_select');
                 const noBabsMessage = $('#noBabsMessage');
-                const allBabOptions = babSelect.find('option[data-cat-id]');
+                const babContainer = $('#bab_container');
 
-                babSelect.hide();
+                babSelect.hide().find('option:not([value=""])').remove();
                 noBabsMessage.hide();
-                allBabOptions.hide();
 
                 if (catId) {
-                    let hasOptions = false;
-                    allBabOptions.each(function() {
-                        if ($(this).attr('data-cat-id') === catId) {
-                            $(this).show();
-                            hasOptions = true;
-                        }
-                    });
-
-                    if (hasOptions) {
+                    const filteredBabs = allBabsJson.filter(bab => bab.cat_id == catId);
+                    
+                    if (filteredBabs.length > 0) {
+                        filteredBabs.forEach(bab => {
+                            babSelect.append(`<option value="${bab.bab_id}" ${bab.bab_id == ({{ old('bab_id') ?? 'null' }}) ? 'selected' : ''}>${bab.name}</option>`);
+                        });
                         babSelect.show().attr('required', true);
                     } else {
                         noBabsMessage.show();

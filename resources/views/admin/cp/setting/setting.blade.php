@@ -51,7 +51,7 @@
     <td>{{$setting->name_site}}</td>
     <th><button  onclick="Preview()"  style="background-color: green;"><i style="color: aliceblue;" class="fa-solid fa-magnifying-glass"></i></button></th>
     <th><button style="background-color: rgb(192, 192, 10);">
-    <a style="color: aliceblue;" href="{{ route('$settings.edit',$setting->setting_id) }}"><i class="fa-solid fa-pen-nib"></i>  </a> </button></th>
+    <a style="color: aliceblue;" href="{{ route('settings.edit',$setting->setting_id) }}"><i class="fa-solid fa-pen-nib"></i>  </a> </button></th>
     <th>
 
     <button class="" data-bs-target="#exampleModalToggle_search{{$setting->setting_id}}"  data-bs-toggle="modal">

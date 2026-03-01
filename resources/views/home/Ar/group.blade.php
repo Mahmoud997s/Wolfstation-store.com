@@ -1,4 +1,4 @@
-@extends('home.Ar.head')
+﻿@extends('layouts.home')
 @section('content')
     @foreach ($babs as $bab)
         <?php
@@ -42,15 +42,27 @@
             <div class="container">
                 <div class="row">
 
-                    <div class="search">
-                        <input type="text" placeholder=" ابحث عن منتج ">
-                        <select class="form-select" aria-label="Default select example">
-                            <option selected>رتب حسب</option>
-                            <option value="1">السعر</option>
-                            <option value="2">الاكثر مبيع</option>
-                            <option value="3">الاكثر تقيم</option>
-                        </select>
+                <div class="row mb-5 mt-4 justify-content-center">
+                    <div class="col-lg-10">
+                        <div class="products-search-bar-floating d-flex flex-wrap gap-3 align-items-center" style="background: transparent; border: none; padding: 0;">
+                            <div class="search-input-wrapper flex-grow-1 position-relative">
+                                <i class="fa-solid fa-magnifying-glass position-absolute text-gold" style="top:50%; transform:translateY(-50%); right: 15px; color: #d4af37;"></i>
+                                <input type="text" class="products-search-input wolf-input-style"
+                                    placeholder=" ابحث عن منتج " 
+                                    style="padding-right: 45px; background: rgba(30,30,30,0.5); border: 1px solid rgba(212,175,55,0.3); color: #fff; width: 100%; border-radius: 30px; height: 50px;">
+                            </div>
+                            <div class="sort-select-wrapper">
+                                <select class="products-sort-select wolf-select-style" 
+                                    style="background: rgba(30,30,30,0.5); border: 1px solid rgba(212,175,55,0.3); color: #fff; border-radius: 30px; height: 50px; padding: 0 20px;">
+                                    <option selected>رتب حسب</option>
+                                    <option value="1">السعر</option>
+                                    <option value="2">الاكثر مبيع</option>
+                                    <option value="3">الاكثر تقيم</option>
+                                </select>
+                            </div>
+                        </div>
                     </div>
+                </div>
 
 
 
@@ -75,7 +87,7 @@
                                 $urlpost = str_replace($amrwaae, '-', $titel);
                                 $urlpost = $all_post->post_id . '-' . $urlpost . '.html';
                                             ?>
-                                                <a href="{{route('Product', $urlpost)}}"><img style="width:;height:150px;"
+                                                <a href="{{route('product', $urlpost)}}"><img style="width:;height:150px;"
                                                         src="{{url('imgs/posts', $all_post->img)}}" alt=""></a>
                                                 @if($all_post->shoo != 1)
                                                     <div class="sold_out">
@@ -88,7 +100,7 @@
                                                         <span>{{$all_cat->name}}</span>
                                                     @endif
                                                 @endforeach
-                                                <h3> <a href="{{route('Product', $urlpost)}}">{{$all_post->name}}</a> </h3>
+                                                <h3> <a href="{{route('product', $urlpost)}}">{{$all_post->name}}</a> </h3>
                                                 <?php        $tre = 0; ?>
                                                 <span>{{$all_post->name}}</span>
                                                 <span>{{number_format($all_post->le / session('currencie_cost'), 2, '.', '')}}

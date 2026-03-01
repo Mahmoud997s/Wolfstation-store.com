@@ -4,136 +4,37 @@
 @endsection
 
 @section('head')
-    <style>
-        .actions-btn {
-            background: #f8f9fa;
-            border: 1px solid #dee2e6;
-            color: #495057;
-            border-radius: 8px;
-            padding: 6px 12px;
-            transition: all 0.3s;
-        }
-
-        .actions-btn:hover {
-            background: #e2e6ea;
-            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
-        }
-
-        .dropdown-menu-custom {
-            border: none;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
-            border-radius: 12px;
-            padding: 10px;
-        }
-
-        .dropdown-menu-custom .dropdown-item {
-            border-radius: 8px;
-            padding: 8px 15px;
-            margin-bottom: 4px;
-            transition: all 0.2s;
-        }
-
-        .dropdown-menu-custom .dropdown-item:hover {
-            background-color: #f1f3f5;
-            color: #0d6efd;
-        }
-
-        .dropdown-item.text-danger:hover {
-            background-color: #fee2e2;
-            color: #dc3545 !important;
-        }
-
-        /* Modern Glassmorphism Switch */
-        .glass-switch {
-            position: relative;
-            display: inline-block;
-            width: 46px;
-            height: 24px;
-            margin: 0;
-            vertical-align: middle;
-        }
-        
-        .glass-switch input {
-            opacity: 0;
-            width: 0;
-            height: 0;
-        }
-        
-        .glass-slider {
-            position: absolute;
-            cursor: pointer;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background-color: #e9ecef;
-            transition: .4s;
-            border-radius: 34px;
-            box-shadow: inset 0 2px 4px rgba(0,0,0,0.1);
-        }
-        
-        .glass-slider:before {
-            position: absolute;
-            content: "";
-            height: 18px;
-            width: 18px;
-            left: 3px;
-            bottom: 3px;
-            background-color: white;
-            transition: .4s;
-            border-radius: 50%;
-            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
-        }
-        
-        input:checked + .glass-slider {
-            background: linear-gradient(135deg, #10b981, #34d399);
-        }
-
-        input:checked + .glass-slider.warning-bg {
-            background: linear-gradient(135deg, #f59e0b, #fbbf24);
-        }
-        
-        input:checked + .glass-slider:before {
-            transform: translateX(22px);
-        }
-
-        .badge-custom {
-            padding: 6px 10px;
-            border-radius: 6px;
-            font-weight: 500;
-        }
-
-        .table-custom th {
-            background-color: #f8f9fa;
-            border-bottom: 2px solid #dee2e6;
-            color: #495057;
-        }
-        .table-custom td {
-            vertical-align: middle;
-        }
-    </style>
+    <!-- سبب التعديل: إضافة ملف التصميم الموحد مع Cache Buster لضمان ظهور التعديلات -->
+    <link rel="stylesheet" href="{{ asset('admincss/css/admin-salla-master.css') }}?v={{ time() }}">
+    <!-- سبب التعديل: تمت إزالة الـ inline styles لتجنب التعارض وتوحيد التصميم مع باقي أقسام الداشبورد -->
 @endsection
 
 @section('app')
-    <div class="container-fluid py-4" dir="rtl">
-        <div class="row mb-4">
+    <div dir="rtl">
+        <div class="row mb-4 px-page-header">
             <div class="col-12 d-flex justify-content-between align-items-center">
-                <div>
-                    <h2 class="fw-bold text-dark"><i class="fas fa-box text-primary me-2"></i> إدارة المنتجات</h2>
-                    <p class="text-muted">مراقبة، إضافة، وتعديل منتجات المتجر</p>
+                <div class="salla-title d-flex align-items-center gap-2">
+                    <!-- سبب التعديل: توحيد شكل العنوان مع باقي لوحة التحكم -->
+                    <i class="fas fa-box text-warning fs-3"></i>
+                    <div>
+                        <h2 class="fw-bold mb-0" style="color: var(--salla-text);">إدارة المنتجات</h2>
+                        <span style="color: var(--salla-text-muted); font-size: 0.9rem;">مراقبة، إضافة، وتعديل منتجات المتجر</span>
+                    </div>
                 </div>
                 <div>
-                    <a href="{{ route('posts.create') }}" class="btn btn-primary px-4 py-2" style="border-radius: 8px;">
+                    <!-- سبب التعديل: تغيير ستايل الزر ليطابق أزرار النظام (btn-salla) -->
+                    <a href="{{ route('posts.create') }}" class="btn-salla px-4 py-2" style="border-radius: 8px;">
                         <i class="fas fa-plus me-1"></i> إضافة منتج جديد
                     </a>
                 </div>
             </div>
         </div>
 
-        <div class="card border-0 shadow-sm" style="border-radius: 15px; overflow:hidden;">
+        <!-- سبب التعديل: تغيير هيكل وحواف الكارد والجدول ليتطابق مع تصميم Salla -->
+        <div class="salla-card border-0 shadow-sm" style="border-radius: 15px; overflow:hidden;">
             <div class="card-body p-0">
-                <div class="table-responsive">
-                    <table class="table table-hover table-custom mb-0" id="datatablesSimple">
+                <div class="salla-table-wrap">
+                    <table class="salla-table text-center mb-0" id="datatablesSimple">
                         <thead>
                             <tr>
                                 <th>#</th>
@@ -214,12 +115,12 @@
                                         </script>
                                     </td>
                                     <td class="text-center">
-                                        <!-- Actions Dropdown -->
+                                        <!-- سبب التعديل: تغيير ستايل الـ dropdown الخاص بالإجراءات ليطابق Salla -->
                                         <div class="dropdown">
-                                            <button class="actions-btn dropdown-toggle" type="button" id="actionsMenu{{ $post->post_id }}" data-bs-toggle="dropdown" aria-expanded="false">
+                                            <button class="btn-salla-sm dropdown-toggle" type="button" id="actionsMenu{{ $post->post_id }}" data-bs-toggle="dropdown" aria-expanded="false">
                                                 <i class="fas fa-ellipsis-v"></i>
                                             </button>
-                                            <ul class="dropdown-menu dropdown-menu-end dropdown-menu-custom text-end" aria-labelledby="actionsMenu{{ $post->post_id }}">
+                                            <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="actionsMenu{{ $post->post_id }}">
                                                 <li>
                                                     <a class="dropdown-item" href="{{ route('posts.edit', $post->post_id) }}">
                                                         <i class="fas fa-edit text-warning ms-2"></i> تعديل بيانات المنتج

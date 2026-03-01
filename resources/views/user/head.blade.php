@@ -164,7 +164,7 @@
                     <li> <a href="{{ route('editmyuser', $user_id) }}"> تعديل الحساب </a> <i class="fa-solid fa-gear"></i>
                     </li>
                 @endif
-                <li><a href="{{ route('logaute_user') }}"> تسجيل خروج </a> <i class="fa-solid fa-right-to-bracket"></i>
+                <li><a href="{{ route('user.logout_custom') }}"> تسجيل خروج </a> <i class="fa-solid fa-right-to-bracket"></i>
                 </li>
             </ul>
 

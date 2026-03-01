@@ -73,39 +73,74 @@ class LikeController extends Controller
         Like::where('like_id', $like_id)->delete();
         return redirect()->back();
     }
-    public function addfavtpost($post_con_id)
+    public function addfavtpost($id)
     {
-        if (session('user_login') == '1') {
-            $user_id = session('user_id');
-        } elseif (session('user_login') == '0') {
-            $session_id = Session::getId();
-            $user_id = $session_id;
+        $user_id = auth()->id() ?? session('user_id');
+        $session_id = Session::getId();
+
+        // Try to identify if $id is post_id or post_con_id
+        $post_con_id = null;
+        $post_id = null;
+
+        $post_con = Post_con::where('post_con_id', $id)->first();
+        if ($post_con) {
+            $post_con_id = $id;
+            $post_id = $post_con->post_id;
+        } else {
+            $post = Post::where('post_id', $id)->first();
+            if ($post) {
+                $post_id = $id;
+                $pc = Post_con::where('post_id', $id)->first();
+                $post_con_id = $pc ? $pc->post_con_id : null;
+            }
         }
-        $fav = new Like();
-        $fav->user_id = $user_id;
-        $fav->post_con_id = $post_con_id;
-        $fav->save();
-        $favs = Like::where('user_id', $user_id)->count();
-        session()->put('countfav', $favs);
+
+        if (!$post_id) {
+            return response()->json(['success' => false, 'message' => 'Product not found']);
+        }
+
+        // Check for duplicates across both identifiers
+        $exists = Like::where('post_id', $post_id)
+            ->where(function ($query) use ($user_id, $session_id) {
+                if ($user_id) $query->where('user_id', $user_id);
+                if ($session_id) $query->orWhere('session_id', $session_id);
+            })->exists();
+
+        if (!$exists) {
+            $fav = new Like();
+            $fav->user_id = $user_id;
+            $fav->session_id = $session_id;
+            $fav->post_id = $post_id;
+            $fav->post_con_id = $post_con_id;
+            $fav->save();
+        }
+
+        $favsCount = Like::where(function ($query) use ($user_id, $session_id) {
+            if ($user_id) $query->where('user_id', $user_id);
+            if ($session_id) $query->orWhere('session_id', $session_id);
+        })->count();
+
+        session()->put('countfav', $favsCount);
+
         return response()->json([
             'success' => true,
             'message' => __('تم إضافة المنتج للمفضلة بنجاح'),
-            'count' => $favs
+            'count' => $favsCount
         ]);
     }
+
     public function view_fav()
     {
-        $user_id = "";
-
-        if (session('user_login') == '1') {
-            $user_id = session('user_id');
-        } elseif (session('user_login') == '0') {
-            $session_id = Session::getId();
-            $user_id = $session_id;
-        }
+        $user_id = auth()->id() ?? session('user_id');
+        $session_id = Session::getId();
+        
         $home_id = Home::where('language_id', session('language_id'))->first();
 
-        $carts = Cart::where('user_id', $user_id)->get();
+        $carts = Cart::where(function($q) use ($user_id, $session_id) {
+            if ($user_id) $q->where('user_id', $user_id);
+            if ($session_id) $q->orWhere('session_id', $session_id);
+        })->get();
+
         $all_langauges = Language::where('is_active', 1)->orderByDesc('id')->get();
         $all_currencys = Currency::where('is_active', 1)->orderByDesc('currencie_id')->get();
         $post_cons = Post_con::get();
@@ -113,9 +148,13 @@ class LikeController extends Controller
         $orders = order::get();
         $homes = Home::where('language_id', session('language_id'))->orderByDesc('updated_at')->get();
 
-        $favs = Like::where('user_id', $user_id)->get();
-        $user_id = User::where('user_id', $user_id)->first();
+        $favs = Like::where(function($query) use ($user_id, $session_id) {
+            if ($user_id) $query->where('user_id', $user_id);
+            if ($session_id) $query->orWhere('session_id', $session_id);
+        })->get();
+        
+        $user_data = $user_id ? User::where('user_id', $user_id)->first() : null;
 
-        return view('home.Ar.view_fav', compact('favs', 'post_cons', 'home_id', 'posts', 'orders', 'all_langauges', 'all_currencys', 'carts', 'user_id', 'homes'));
+        return view('home.Ar.view_fav', compact('favs', 'post_cons', 'home_id', 'posts', 'orders', 'all_langauges', 'all_currencys', 'carts', 'user_data', 'homes'));
     }
 }

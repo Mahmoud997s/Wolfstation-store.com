@@ -17,6 +17,129 @@ use Illuminate\Support\Facades\Session;
 
 class MainCartController extends Controller
 {
+    /**
+     * ✅ ميثود متوافقة مع الـ AJAX القديم لإضافة منتج للسلة (GET)
+     */
+    public function addcartpost(Request $request, $id)
+    {
+        if (!Auth::check()) {
+            return response()->json(['success' => false, 'message' => 'يجب تسجيل الدخول'], 401);
+        }
+
+        $user_id = Auth::id();
+        $post = Post::find($id);
+
+        if (!$post) {
+            return response()->json(['success' => false, 'message' => 'المنتج غير موجود'], 404);
+        }
+
+        // ✅ معالجة الخيارات (نفس منطق store للتوافقية)
+        $options = $request->input('options', []);
+        $optionsExtra = 0;
+        $optionsJson = [];
+        $optionsHash = null;
+
+        if (!empty($options)) {
+            foreach ($options as $key => $values) {
+                $valuesArray = is_array($values) ? $values : [$values];
+                if (strpos($key, 'opt_') === 0) {
+                    $selectedOpts = [];
+                    foreach ($valuesArray as $val) {
+                        $optItem = PostOptionOption::with('postOption')->find($val);
+                        if ($optItem) {
+                            $selectedOpts[] = [
+                                'name' => $optItem->name,
+                                'price' => (float) $optItem->price,
+                                'type' => 'paid'
+                            ];
+                            $optionsExtra += (float) $optItem->price;
+                            $parentName = $optItem->postOption->name;
+                        }
+                    }
+                    if (!empty($selectedOpts) && isset($parentName)) {
+                        $parentName = trim($parentName);
+                        if (!isset($optionsJson[$parentName])) {
+                            $optionsJson[$parentName] = [];
+                        }
+                        $optionsJson[$parentName] = array_merge($optionsJson[$parentName], $selectedOpts);
+                    }
+                } else {
+                    $optionsJson[$key] = count($valuesArray) == 1 ? $valuesArray[0] : $valuesArray;
+                }
+            }
+            ksort($optionsJson);
+            $optionsHash = hash('sha256', json_encode($optionsJson));
+        }
+
+        $existingCart = Cart::where('user_id', $user_id)
+            ->where('post_id', $id)
+            ->where('options_hash', $optionsHash)
+            ->first();
+
+        if ($existingCart) {
+            $existingCart->add += 1;
+            $existingCart->save();
+        } else {
+            $cart = new Cart();
+            $cart->user_id = $user_id;
+            $cart->post_id = $id;
+            $cart->add = 1;
+            // TRY le FIRST, THEN cost, ensuring it's numeric
+            $rawCost = $post->le ?: ($post->cost ?: 0);
+            $cart->cost = is_numeric($rawCost) ? $rawCost : 0;
+            $cart->options_json = $optionsJson;
+            $cart->options_hash = $optionsHash;
+            $cart->options_extra = $optionsExtra;
+            $cart->save();
+        }
+
+        $count = Cart::where('user_id', $user_id)->count();
+        Session::put('countcart', $count);
+
+        $acceptsJson = request()->wantsJson() || request()->header('Accept') === 'application/json';
+        if ($acceptsJson) {
+            return response()->json([
+                'success' => true,
+                'message' => 'تمت إضافة المنتج للسلة',
+                'count'   => $count,
+                'post_id' => (int) $id,
+                'action'  => $existingCart ? 'updated' : 'added',
+            ]);
+        }
+
+        return $count;
+    }
+
+    /**
+     * ✅ ميثود متوافقة لإضافة منتج للمفضلة (GET)
+     */
+    public function addfavtpost($id)
+    {
+        if (!Auth::check()) {
+            return response()->json(['success' => false, 'message' => 'يجب تسجيل الدخول'], 401);
+        }
+
+        $user_id = Auth::id();
+        $post = Post::find($id);
+
+        if (!$post) {
+            return response()->json(['success' => false, 'message' => 'المنتج غير موجود'], 404);
+        }
+
+        $existingLike = Like::where('user_id', $user_id)
+            ->where('post_id', $id)
+            ->first();
+
+        if (!$existingLike) {
+            $like = new Like();
+            $like->user_id = $user_id;
+            $like->post_id = $id;
+            $like->save();
+        }
+
+        $count = Like::where('user_id', $user_id)->count();
+        return $count;
+    }
 
     public function checkCoupon(Request $request)
     {
@@ -176,21 +299,11 @@ class MainCartController extends Controller
                         }
 
                         if (!empty($selectedOpts) && isset($parentName)) {
-                            // التأكد من عدم مسح القيم السابقة إذا كان هناك أكثر من خيار مختار لنفس الأب
+                            $parentName = trim($parentName);
                             if (!isset($optionsJson[$parentName])) {
                                 $optionsJson[$parentName] = [];
-                            } else if (!is_array($optionsJson[$parentName]) || isset($optionsJson[$parentName]['name'])) {
-                                $optionsJson[$parentName] = [$optionsJson[$parentName]];
                             }
-                            
-                            foreach ($selectedOpts as $opt) {
-                                $optionsJson[$parentName][] = $opt;
-                            }
-                            
-                            // تحويل المصفوفة إلى عنصر واحد إذا كان هناك عنصر واحد فقط للتوافقية
-                            if (count($optionsJson[$parentName]) == 1) {
-                                $optionsJson[$parentName] = $optionsJson[$parentName][0];
-                            }
+                            $optionsJson[$parentName] = array_merge($optionsJson[$parentName], $selectedOpts);
                         }
                     } else {
                         // خيارات نصية أو تحديد بدون سعر (قد تكون مصفوفة)
@@ -228,8 +341,9 @@ class MainCartController extends Controller
             $cart->user_id = $user_id;
             $cart->post_id = $postId;
             $cart->add = 1;
-            // ✅ حفظ السعر الأساسي للمنتج لضمان ثباته
-            $cart->cost = $post->le;
+            // ✅ Try le first, then cost, ensuring it's numeric
+            $rawCost = $post->le ?: ($post->cost ?: 0);
+            $cart->cost = is_numeric($rawCost) ? $rawCost : 0;
 
             $cart->options_json = !empty($optionsJson) ? $optionsJson : null;
             $cart->options_hash = $optionsHash;
@@ -298,7 +412,9 @@ class MainCartController extends Controller
             $currencyName = $currency ? $currency->name : 'USD';
 
             $subTotal = $cartItems->sum(function ($item) {
-                return ($item->cost ?: ($item->post->le ?? 0)) * $item->add;
+                // Try le first, then cost
+                $price = (float)($item->cost ?: ($item->post->le ?? ($item->post->cost ?? 0)));
+                return $price * $item->add;
             });
             $totalOptionsExtra = $cartItems->sum(function ($item) {
                 return ($item->options_extra ?? 0) * $item->add;
@@ -398,7 +514,7 @@ class MainCartController extends Controller
                             : number_format($discountValue / $currencyCost, 2, '.', '') . ' ' . $currencyName;
         }
 
-        $lineBasePrice = $cartItem->cost ?: ($cartItem->post->le ?? 0);
+        $lineBasePrice = $cartItem->cost ?: ($cartItem->post->le ?? ($cartItem->post->cost ?? 0));
         $lineTotal = ($lineBasePrice + (float)($cartItem->options_extra ?? 0)) * $cartItem->add;
 
         return response()->json([
@@ -459,8 +575,11 @@ class MainCartController extends Controller
                         }
                         
                         if (!empty($selectedOpts) && isset($parentName)) {
-                            // إذا كان خياراً واحداً نحفظه للوراء بالتوافق، وإذا كان متعدداً نحفظ المصفوفة
-                            $optionsJson[$parentName] = count($selectedOpts) == 1 ? $selectedOpts[0] : $selectedOpts;
+                            $parentName = trim($parentName);
+                            if (!isset($optionsJson[$parentName])) {
+                                $optionsJson[$parentName] = [];
+                            }
+                            $optionsJson[$parentName] = array_merge($optionsJson[$parentName], $selectedOpts);
                         }
                     } else {
                         // خيارات نصية أو تحديد بدون سعر (قد تكون مصفوفة أيضاً بسبب Checkboxes)

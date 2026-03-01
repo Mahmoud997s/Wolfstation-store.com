@@ -7,6 +7,11 @@
             <td><span class="text-white-50 small">#{{ $post->post_id }}</span></td>
             <td class="text-center"><span class="text-white fw-medium">{{ $post->name }}</span></td>
             <td class="text-center">
+                <span class="text-white-50 small" title="{{ $post->ask }}">
+                    {{ Str::limit($post->ask, 30) }}
+                </span>
+            </td>
+            <td class="text-center">
                 @php
                     $cat = $cats
                         ->where('cat_id', $post->bab && $post->bab->category ? $post->bab->category->cat_id : null)
@@ -79,7 +84,7 @@
     @endforeach
 @else
     <tr class="no-results">
-        <td colspan="8" class="text-center py-5">
+        <td colspan="9" class="text-center py-5">
             <i class="fas fa-box-open fa-3x text-gold opacity-25 mb-3"></i>
             <p class="text-white-50">لا توجد منتجات متاحة</p>
         </td>

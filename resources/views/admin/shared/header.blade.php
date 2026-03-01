@@ -78,7 +78,7 @@
                 <li><a class="dropdown-item py-2 px-4 d-flex align-items-center text-white" style="font-size: 0.95rem; gap: 15px; background: transparent;" href="{{ route('chats.index') }}"><i class="fa-regular fa-envelope text-gold fw-bold" style="width: 18px; text-align: center;"></i> <span>الرسائل</span> <span class="badge bg-gold text-dark rounded-pill ms-auto" id="countmsg_dropdown"></span></a></li>
                 <li><a class="dropdown-item py-2 px-4 d-flex align-items-center text-white" style="font-size: 0.95rem; gap: 15px; background: transparent;" href="{{ route('editmyadmin') }}"><i class="fas fa-edit text-gold fw-bold" style="width: 18px; text-align: center;"></i> <span>تعديل الحساب</span></a></li>
                 <li><hr class="dropdown-divider border-light border-opacity-10 my-1"></li>
-                <li><a class="dropdown-item py-2 px-4 d-flex align-items-center text-white" style="font-size: 0.95rem; gap: 15px; background: transparent;" href="{{ route('logaute') }}"><i class="fas fa-sign-out-alt text-gold fw-bold" style="width: 18px; text-align: center;"></i> <span>تسجيل خروج</span></a></li>
+                <li><a class="dropdown-item py-2 px-4 d-flex align-items-center text-white" style="font-size: 0.95rem; gap: 15px; background: transparent;" href="{{ route('admin.logout') }}"><i class="fas fa-sign-out-alt text-gold fw-bold" style="width: 18px; text-align: center;"></i> <span>تسجيل خروج</span></a></li>
             </ul>
         </div>
         

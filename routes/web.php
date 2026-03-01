@@ -1,16 +1,6 @@
 <?php
 
 use Illuminate\Support\Facades\Artisan;
-
-
-Route::get('/clear-all-cache', function() {
-    Artisan::call('view:clear');
-    Artisan::call('route:clear');
-    Artisan::call('config:clear');
-    Artisan::call('cache:clear');
-    return "✅ Cache Cleared Successfully!";
-})->middleware('web');
-
 use App\Http\Controllers\ChatConController;
 
 use App\Http\Controllers\PriceController;
@@ -89,8 +79,8 @@ use App\Http\Controllers\Main\MainProductController;
 |
 */
 
-Route::get('/change-language', [MainLocalizationController::class, 'setLocale'])->name('change.language');
-Route::get('/change-currency', [MainLocalizationController::class, 'setCurrency'])->name('change.currency');
+Route::match(['get', 'post'], '/change-language', [MainLocalizationController::class, 'setLocale'])->name('change.language');
+Route::match(['get', 'post'], '/change-currency', [MainLocalizationController::class, 'setCurrency'])->name('change.currency');
 
 
 // Route::fallback([IndexController::class, 'error404']);
@@ -120,11 +110,16 @@ Route::prefix('user')->name('user.')->group(function () {
 
     // Route::resource('cart', CartController::class);
     // السماح بـ POST لنفس الـ URL لتجنب 405 لأن بعض الاستدعاءات بتستخدم POST
-    Route::post('addcartpost/{id}', [CartController::class, 'addcartpost'])->name('addcartpost');
+    Route::match(['get', 'post'], 'addcartpost/{id}', [MainCartController::class, 'addcartpost'])->name('addcartpost');
+    Route::get('addfavtpost/{id}', [MainCartController::class, 'addfavtpost'])->name('addfavtpost');
+    // مسار تحديث خيارات المنتج من داخل السلة
+    Route::post('cart/{id}/options', [MainCartController::class, 'updateOptions'])->name('cart.update_options');
     // Route::get('view_cart/cart', [CartController::class, 'view_cart'])->name('view_cart');
 });
 Route::resource('cart', MainCartController::class);
 Route::resource('fav', MainFavController::class);
+Route::get('view_fav', [MainFavController::class, 'index'])->name('view_fav');
+
 
 
 
@@ -147,7 +142,7 @@ Route::get('ajaxnew/{id}', [IndexController::class, 'ajaxnew'])->name('ajaxnew')
 
 Route::get('change_setting_home', [IndexController::class, 'change_setting_home'])->name('change_setting_home');
 Route::get('mode', [IndexController::class, 'mode'])->name('mode');
-Route::get('checkout', [IndexController::class, 'checkout'])->name('checkout');
+// Route::get('checkout', [IndexController::class, 'checkout'])->name('checkout');
 Route::get('about', [IndexController::class, 'about'])->name('about');
 Route::get('return', [IndexController::class, 'return'])->name('return');
 Route::get('contact_us', [MainContactUsController::class, 'index'])->name('contact_us');
@@ -161,7 +156,7 @@ Route::get('alfatoora/{id}', [IndexController::class, 'alfatoora'])->name('alfat
 Route::get('manual_pay', [IndexController::class, 'manual_pay'])->name('manual_pay');
 Route::get('upload-proof/{order_id}', [IndexController::class, 'upload_proof'])->name('upload_proof');
 Route::post('store_proof/{order_id}', [OrderConController::class, 'store_proof'])->name('store_proof');
-Route::get('wolf_station_full_final', [IndexController::class, 'wolf_station_full_final'])->name('wolf_station_full_final');
+// Route::get('wolf_station_full_final', [IndexController::class, 'wolf_station_full_final'])->name('wolf_station_full_final');
 Route::get('guest_continue', function () {
     session(['guest_token' => 'active']);
     return redirect()->route('checkout');
@@ -179,6 +174,15 @@ Route::get('currencys/touch/{id}', [CurrencyController::class, 'touch'])->name('
 
 Route::prefix('admin')->name('admin.')->middleware('admin')->group(
     function () {
+        // Secure cache clearing endpoint - restricted to authenticated admins
+        Route::get('/clear-all-cache', function () {
+            Artisan::call('view:clear');
+            Artisan::call('route:clear');
+            Artisan::call('config:clear');
+            Artisan::call('cache:clear');
+            return "✅ Cache Cleared Successfully!";
+        })->name('clear-all-cache');
+
         Route::post('change-status', [AdminCatsController::class, 'changeStatus'])->name('change-status');
         Route::get('/languages/touch/{id}', [AdminLanguagesController::class, 'touch'])->name('languages.touch');
         Route::resource('languages', AdminLanguagesController::class);
@@ -247,19 +251,28 @@ Route::resource('homes', HomeController::class);
 Route::post('homes/update_image/{id}', [HomeController::class, 'img'])->name('homes.update_image');
 Route::get('homes/filter/{id}', [HomeController::class, 'filter'])->name('homes.filter');
 
+/*
+ * =========================================================================
+ * SECURITY WARNING (F-003): DESTRUCTIVE GET ROUTES
+ * The following routes (visible/hidden/touch/in_stock/out_of_stock, etc.) 
+ * for cats, babs, posts, brands, plans, etc. use GET requests to modify state.
+ * They lack CSRF protection and should be refactored to POST/PUT within 
+ * an Admin middleware in a future update.
+ * =========================================================================
+ */
 /*cats*/
 Route::resource('cats', CatController::class);
 Route::get('cats/visible/{id}', [CatController::class, 'visible'])->name('cats.visible');
 Route::get('cats/hidden/{id}', [CatController::class, 'hidden'])->name('cats.hidden');
 Route::get('cats/touch/{id}', [CatController::class, 'touch'])->name('cats.touch');
-Route::post('cats/img/{id}', [CatController::class, 'img'])->name('cats.img');
+Route::post('cats/img/{id}', [CatController::class, 'img'])->name('cats.update_image');
 
 /*babs*/
 Route::resource('babs', BabController::class);
 Route::get('babs/visible/{id}', [BabController::class, 'visible'])->name('babs.visible');
 Route::get('babs/hidden/{id}', [BabController::class, 'hidden'])->name('babs.hidden');
 Route::get('babs/touch/{id}', [BabController::class, 'touch'])->name('babs.touch');
-Route::post('babs/img/{id}', [BabController::class, 'img'])->name('babs.img');
+Route::post('babs/img/{id}', [BabController::class, 'img'])->name('babs.update_image');
 
 
 /*brands*/
@@ -336,8 +349,8 @@ Route::resource('postcons', PostConInController::class);
 Route::get('postcons/show/{id}', [PostConInController::class, 'showpost'])->name('postcons.show');
 Route::resource('postconin', PostConInController::class);
 Route::get('showpost/{id}', [PostConInController::class, 'showpost'])->name('showpost');
-Route::get('addpost/{id}', [PostConInController::class, 'addpost'])->name('addpost');
-Route::post('addpostconin/{id}', [PostConInController::class, 'addpostconin'])->name('addpostconin');
+// Route::get('addpost/{id}', [PostConInController::class, 'addpost'])->name('addpost');
+// Route::post('addpostconin/{id}', [PostConInController::class, 'addpostconin'])->name('addpostconin');
 /*offars*/
 Route::resource('offars', OffarController::class);
 Route::post('offars/update_image/{id}', [OffarController::class, 'update_image'])->name('offars.update_image');
@@ -376,8 +389,7 @@ Route::get('blogseos/touch/{id}', [BlogseoController::class, 'touch'])->name('bl
 /*orders*/
 Route::resource('orders', OrderController::class);
 Route::get('orderuser', [OrderController::class, 'orderuser'])->name('orderuser');
-Route::post('addorder/{id}', [OrderController::class, 'addorder'])->name('addorder');
-Route::get('orders/create_order/{user_id}', [OrderController::class, 'create_order'])->name('orders.create_order');
+// Route::get('orders/create_order/{user_id}', [OrderController::class, 'create_order'])->name('orders.create_order');
 Route::get('orders/visible/{id}', [OrderController::class, 'visible'])->name('orders.visible');
 Route::get('orders/hidden/{id}', [OrderController::class, 'hidden'])->name('orders.hidden');
 Route::get('orders/in_stock/{id}', [OrderController::class, 'in_stock'])->name('orders.in_stock');
@@ -415,7 +427,7 @@ Route::resource('admins', AdminController::class);
 //         Route::resource('admin',AdminController::class);
 Route::post('admins/update_image/{id}', [AdminController::class, 'img'])->name('admins.update_image');
 
-Route::get('logaute', [AdminController::class, 'logaute'])->name('logaute');
+Route::get('logout', [AdminController::class, 'logout'])->name('admin.logout');
 Route::get('editmyadmin', [AdminController::class, 'editmyadmin'])->name('editmyadmin');
 Route::post('updatemyadmin', [AdminController::class, 'updatemyadmin'])->name('admins.updatemyadmin');
 Route::get('offline', [AdminController::class, 'offline'])->name('offline');
@@ -429,7 +441,7 @@ Route::resource('sellers', SellerController::class);
 Route::resource('users', UserController::class);
 Route::post('users/update_image/{id}', [UserController::class, 'img'])->name('users.update_image');
 Route::post('logingo_user', [UserController::class, 'logingo_user'])->name('logingo_user');
-Route::get('logaute_user', [UserController::class, 'logaute_user'])->name('logaute_user');
+Route::get('logout_user', [UserController::class, 'logout_user'])->name('user.logout_custom');
 Route::get('editmyuser/{id}', [UserController::class, 'editmyuser'])->name('editmyuser');
 Route::post('updatemyuser', [UserController::class, 'updatemyuser'])->name('updatemyuser');
 Route::post('updatedcoupon', [UserController::class, 'updatedcoupon'])->name('updatedcoupon');
@@ -452,9 +464,9 @@ Route::get('coupons/touch/{id}', [CouponController::class, 'touch'])->name('coup
 //cart
 
 //cartcon
-Route::post('addcartcon/{id}', [CartConController::class, 'addcartcon'])->name('addcartcon');
-Route::post('addcartconc/{id}', [CartConController::class, 'addcartconc'])->name('addcartconc');
-Route::get('/ajaw', [CartConController::class, 'ajaw']);
+// Route::post('addcartcon/{id}', [CartConController::class, 'addcartcon'])->name('addcartcon');
+// Route::post('addcartconc/{id}', [CartConController::class, 'addcartconc'])->name('addcartconc');
+// Route::get('/ajaw', [CartConController::class, 'ajaw']);
 
 
 
@@ -486,3 +498,4 @@ Route::get('promotions/hidden/{id}', [PromotionController::class, 'hidden'])->na
 
 Route::get('addnewimg/{id}', [ImgpostController::class, 'addnewimg'])->name('addnewimg');
 Route::post('addImage/{id}', [ImgpostController::class, 'addImage'])->name('addImage');
+Route::delete('deleteImage/{imgpost}', [ImgpostController::class, 'destroy'])->name('deleteImage');

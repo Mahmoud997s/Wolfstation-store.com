@@ -6,6 +6,8 @@ use App\Http\Controllers\Controller;
 use App\Models\Post;
 use App\Models\Cat;
 use App\Models\Bab;
+use App\Models\Currency;
+use App\Models\Price;
 use Illuminate\Http\Request;
 use App\Http\Requests\StorePostRequest;
 use App\Http\Requests\UpdatePostRequest;
@@ -68,10 +70,14 @@ class AdminPostsController extends Controller
             $post->name = $validated['name'];
             $post->url = $validated['url'];
             $post->text = $validated['text'];
-            $post->is_active = 1;
+            $post->is_active = $request->has('is_active') ? 1 : 0;
+            $post->is_best_seller = $request->has('is_best_seller') ? 1 : 0;
+            $post->le = $validated['le'];
+            $post->old_price = $validated['old_price'] ?? null;
             $post->iframe = $validated['iframe'] ?? null;
             $post->iframe2 = $validated['iframe2'] ?? null;
-            $post->sales_count = $request->input('sales_count', 0);
+            $post->ask = $validated['ask'] ?? null;
+            $post->sales_count = (int)$request->input('sales_count', 0);
             
             if ($request->hasFile('img')) {
                 $image = $request->file('img');
@@ -87,9 +93,21 @@ class AdminPostsController extends Controller
             }
             
             $post->save();
+
+            // تسعير فوري بالدولار وتوليد الأسعار بالعملات الأخرى
+            $currencies = Currency::where('is_active', 1)->get();
+            foreach ($currencies as $currency) {
+                $priceRecord = Price::firstOrNew([
+                    'post_id' => $post->post_id,
+                    'currencie_id' => $currency->currencie_id
+                ]);
+                $priceRecord->cost = round($post->le / ($currency->cost > 0 ? $currency->cost : 1), 2);
+                $priceRecord->is_active = 1;
+                $priceRecord->save();
+            }
+
             return redirect()->route('admin.posts.index')
-                ->with('success', 'تم إضافة المنشور بنجاح')
-                ->with('next_step_route', route('admin.prices.create', ['post_id' => $post->post_id]));
+                ->with('success', 'تم إضافة المنشور بنجاح وتسعيره تلقائياً');
         } catch (\Exception $e) {
             return redirect()->back()
                 ->withInput()
@@ -122,9 +140,14 @@ class AdminPostsController extends Controller
             $post->name = $validated['name'];
             $post->url = $validated['url'];
             $post->text = $validated['text'];
+            $post->le = $validated['le'];
+            $post->old_price = $validated['old_price'] ?? null;
             $post->iframe = $validated['iframe'] ?? null;
             $post->iframe2 = $validated['iframe2'] ?? null;
+            $post->ask = $validated['ask'] ?? null;
             $post->sales_count = $request->input('sales_count', 0);
+            $post->is_active = $request->has('is_active') ? 1 : 0;
+            $post->is_best_seller = $request->has('is_best_seller') ? 1 : 0;
 
             // حذف الصورة الرئيسية بدون استبدال
             if ($request->has('delete_img') && $request->delete_img == '1' && !$request->hasFile('img')) {
@@ -165,8 +188,20 @@ class AdminPostsController extends Controller
 
             $post->save();
 
+            // تحديث الأسعار بمختلف العملات بناءً على السعر الأساسي الجديد
+            $currencies = Currency::where('is_active', 1)->get();
+            foreach ($currencies as $currency) {
+                $priceRecord = Price::firstOrNew([
+                    'post_id' => $post->post_id,
+                    'currencie_id' => $currency->currencie_id
+                ]);
+                $priceRecord->cost = round($post->le / ($currency->cost > 0 ? $currency->cost : 1), 2);
+                $priceRecord->is_active = 1;
+                $priceRecord->save();
+            }
+
             return redirect()->route('admin.posts.index')
-                ->with('success', 'تم تحديث المنشور بنجاح');
+                ->with('success', 'تم تحديث المنتج والأسعار بنجاح');
         } catch (\Exception $e) {
             return redirect()->back()
                 ->withInput()

@@ -99,12 +99,10 @@
         @endif
 
         <div class="salla-toolbar mb-4">
-            <div class="row g-3 align-items-center">
-                <div class="col-md-5">
-                    <div class="position-relative">
-                        <input type="text" id="tableSearch" class="salla-input w-100 ps-5" placeholder="ابحث في فلاتر الأسعار...">
-                        <i class="fas fa-search position-absolute text-gold" style="right: 15px; top: 50%; transform: translateY(-50%);"></i>
-                    </div>
+            <div class="search-box">
+                <div class="position-relative">
+                    <input type="text" id="tableSearch" class="salla-input w-100 ps-5" placeholder="ابحث في فلاتر الأسعار...">
+                    <i class="fas fa-search position-absolute text-gold" style="right: 15px; top: 50%; transform: translateY(-50%);"></i>
                 </div>
             </div>
         </div>
@@ -113,10 +111,11 @@
             @include('admin.pages.post_filter.partial.table')
         </div>
 
-        <div id="pagination-container" class="salla-pagination-container mt-4">
+        <div id="pagination-container" class="mt-4">
             @include('admin.pages.post_filter.partial.table_footer')
         </div>
     </div>
+@endsection
 
 @section('scripts')
     <script src="{{ asset('js/shared/search.js') }}?v={{ time() }}"></script>

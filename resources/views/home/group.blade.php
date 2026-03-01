@@ -9,31 +9,40 @@
 @section('content')
     <section class="py-5">
         <div class="container">
-            <div class="route_card d-flex align-items-center p-4 rounded-4">
-                <img class="me-4 rounded-3" src="{{ url('imgs/babs', $bab->img) }}" alt="{{ $bab->name }}"
-                    style="width: 120px; height: 120px; object-fit: cover;">
-                <div>
-                    <h1 class="mb-3 fw-bold text-dark mx-5">{{ $bab->name }}</h1>
-                    <ul class="d-flex align-items-center gap-3 list-unstyled mb-0">
-                        <li class="d-inline-flex"><a class="text-decoration-none fw-medium px-3 py-1 rounded-2"
-                                href="{{ url('/') }}">{{ __('group.home') }}</a></li>
-                        <li>&gt;&gt;</li>
-                        @foreach ($all_cats as $all_cat)
-                            @if ($all_cat->cat_id == $bab->cat_id)
-                                @php
-                                    $amrwaae = ['%20', ' '];
-                                    $titel = $all_cat->name;
-                                    $urlcat = str_replace($amrwaae, '-', $titel);
-                                    $urlcat = $urlcat . '.html';
-                                @endphp
-                                <li class="d-inline-flex"><a class="text-decoration-none fw-medium px-3 py-1 rounded-2"
-                                        href="{{ route('category', $urlcat) }}">{{ $all_cat->name }}</a></li>
-                                <li>&gt;&gt;</li>
-                            @endif
-                        @endforeach
-                        <li class="d-inline-flex"><a class="text-decoration-none fw-medium px-3 py-1 rounded-2"
-                                href="#">{{ $bab->name }}</a></li>
-                    </ul>
+            <!-- تعليق عربي: استخدام الحاوية الزجاجية (Glassmorphism) لضمان اتساق التصميم وسهولة القراءة -->
+            <div class="glass-panel d-flex align-items-center p-4 mb-5 mx-auto" style="max-width: 900px; border-radius: 20px; border: 1px solid rgba(212, 175, 55, 0.3); background: rgba(0, 0, 0, 0.4); box-shadow: 0 10px 30px rgba(0,0,0,0.5); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);">
+                <!-- البرواز الزجاجي للصورة -->
+                <div class="glass-panel p-2" style="border-radius: 15px; border: 1px solid rgba(212, 175, 55, 0.3); background: rgba(20, 20, 20, 0.6); box-shadow: 0 5px 15px rgba(0,0,0,0.3); backdrop-filter: blur(5px); -webkit-backdrop-filter: blur(5px);">
+                    <img class="rounded-3" src="{{ url('imgs/babs', $bab->img) }}" alt="{{ $bab->name }}"
+                        style="width: 120px; height: 120px; object-fit: cover;">
+                </div>
+                
+                <!-- مسافة 3 بكسل تماماً بين برواز الصورة والكلام -->
+                <div class="flex-grow-1" style="margin-inline-start: 3px; padding-right: 15px;">
+                    <h1 class="mb-3 fw-bold text-white">{{ $bab->name }}</h1>
+                    <nav aria-label="breadcrumb">
+                        <ul class="d-flex align-items-center gap-3 list-unstyled mb-0 breadcrumb">
+                            <li class="breadcrumb-item"><a class="text-decoration-none fw-medium"
+                                    href="{{ url('/') }}">{{ __('group.home') }}</a></li>
+                            <li class="text-white opacity-50">></li>
+                            @foreach ($all_cats as $all_cat)
+                                @if ($all_cat->cat_id == $bab->cat_id)
+                                    @php
+                                        $amrwaae = ['%20', ' '];
+                                        $titel = $all_cat->name;
+                                        $urlcat = str_replace($amrwaae, '-', $titel);
+                                        $urlcat = $urlcat . '.html';
+                                    @endphp
+                                    <li class="breadcrumb-item"><a class="text-decoration-none fw-medium"
+                                            href="{{ route('category', $urlcat) }}">{{ $all_cat->name }}</a></li>
+                                    <li class="text-white opacity-50">></li>
+                                @endif
+                            @endforeach
+                            <li class="breadcrumb-item active text-gold" aria-current="page">
+                                {{ $bab->name }}
+                            </li>
+                        </ul>
+                    </nav>
                 </div>
             </div>
         </div>
@@ -41,15 +50,19 @@
 
     <section class="products S4_home">
         <div class="container">
-            <div class="row mb-4">
-                <div class="products-search-bar">
+            <div class="row mb-5 justify-content-center">
+                <!-- سيرش زجاجي طاير بدون خلفية للكونتينر الأساسي -->
+                <div class="products-search-bar w-100" style="background: transparent; box-shadow: none; border: none; padding: 0; justify-content: center; gap: 15px;">
                     <input type="text" class="products-search-input"
-                        placeholder="{{ __('sort_by.search_placeholder') }}">
-                    <select class="products-sort-select" aria-label="Default select example">
-                        <option selected>{{ __('sort_by.sort_by') }}</option>
-                        <option value="1">{{ __('sort_by.sort_options.price') }}</option>
-                        <option value="2">{{ __('sort_by.sort_options.best_selling') }}</option>
-                        <option value="3">{{ __('sort_by.sort_options.top_rated') }}</option>
+                        placeholder="{{ __('sort_by.search_placeholder') }}"
+                        style="max-width: 500px; padding: 15px 25px; border-radius: 50px; border: 1px solid rgba(212, 175, 55, 0.4); background: rgba(20, 20, 20, 0.7); box-shadow: 0 10px 30px rgba(0,0,0,0.4); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); color: #fff;">
+                    
+                    <select class="products-sort-select text-gold" aria-label="Default select example"
+                        style="width: auto; min-width: 200px; padding: 15px 25px; border-radius: 50px; border: 1px solid rgba(212, 175, 55, 0.4); background: rgba(20, 20, 20, 0.7); box-shadow: 0 10px 30px rgba(0,0,0,0.4); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); font-weight: 600; cursor: pointer;">
+                        <option selected style="background: #111; color: #fff;">{{ __('sort_by.sort_by') }}</option>
+                        <option value="1" style="background: #111; color: #fff;">{{ __('sort_by.sort_options.price') }}</option>
+                        <option value="2" style="background: #111; color: #fff;">{{ __('sort_by.sort_options.best_selling') }}</option>
+                        <option value="3" style="background: #111; color: #fff;">{{ __('sort_by.sort_options.top_rated') }}</option>
                     </select>
                 </div>
             </div>
@@ -77,9 +90,23 @@
                             <div class="product-img-wrapper position-relative d-block overflow-hidden">
                                 <a href="{{ route('product', $urlpost) }}" class="d-block w-100 h-100">
                                     <img src="{{ url('imgs/posts', $all_post->img) }}" alt="{{ $all_post->name }}"
-                                        loading="lazy" class="product-img w-100 h-100 object-fit-cover"
+                                        loading="lazy" class="product-img w-100 h-100"
                                         data-product-id="{{ $all_post->post_id }}">
                                 </a>
+
+                                <!-- Quick Actions -->
+                                <div class="quick-actions">
+                                    <button class="quick-action-btn {{ $all_post->is_like ? 'active' : '' }}" 
+                                            onclick="addToFav('{{ route('user.addfavtpost', $all_post->post_id) }}', {{ $all_post->post_id }})"
+                                            title="إضافة للمفضلة">
+                                        <i class="{{ $all_post->is_like ? 'fa-solid' : 'fa-regular' }} fa-heart"></i>
+                                    </button>
+                                    <button class="quick-action-btn" 
+                                            onclick="addToCart('{{ route('user.addcartpost', $all_post->post_id) }}', {{ $all_post->post_id }})"
+                                            title="أضف للسلة">
+                                        <i class="fa-solid fa-cart-plus"></i>
+                                    </button>
+                                </div>
 
                                 <!-- Badges & Overlays -->
                                 @if ($all_post->is_active != 1)
@@ -87,40 +114,11 @@
                                         {{ __('home.sold_out') }}
                                     </div>
                                 @endif
-
-                                <!-- Favorite Button Overlay -->
-                                <div class="position-absolute top-0 end-0 m-2 z-2">
-                                    @auth
-                                        <button data-post-id="{{ $all_post->post_id }}"
-                                            data-is-liked="{{ $all_post->is_like ? 'true' : 'false' }}"
-                                            class="btn btn-sm btn-light rounded-circle shadow-sm favorite-btn heart @if ($all_post->is_like) active @endif"
-                                            title="{{ $all_post->is_like ? 'إزالة من المفضلة' : 'إضافة إلى المفضلة' }}"
-                                            style="width: 32px; height: 32px; display: flex; align-items: center; justify-content: center;">
-                                            @if ($all_post->is_like)
-                                                <i class="fas fa-heart text-danger"></i>
-                                            @else
-                                                <i class="fa-regular fa-heart text-dark"></i>
-                                            @endif
-                                        </button>
-                                    @else
-                                        <button onclick="window.location.href='{{ route('user.login') }}'"
-                                            class="btn btn-sm btn-light rounded-circle shadow-sm"
-                                            title="تسجيل الدخول لإضافة المفضلة"
-                                            style="width: 32px; height: 32px; display: flex; align-items: center; justify-content: center;">
-                                            <i class="fa-regular fa-heart text-dark"></i>
-                                        </button>
-                                    @endauth
-                                </div>
                             </div>
 
                             <!-- Content -->
-                            <div class="product-content p-4 d-flex flex-column flex-grow-1">
-                                <!-- Category -->
-                                @if ($all_post->category)
-                                    <div class="text-muted small mb-1 text-center">
-                                        {{ $all_post->category->name }}
-                                    </div>
-                                @endif
+                            <div class="product-content p-3 d-flex flex-column flex-grow-1">
+
 
                                 <!-- Title -->
                                 <h3 class="product-title mb-2 text-center">
@@ -129,7 +127,13 @@
                                     </a>
                                 </h3>
 
-                                <!-- Sales Count (Optional - Kept from original) -->
+                                @if(!empty($all_post->ask))
+                                    <div class="product-subtitle text-center">
+                                        {{ $all_post->ask }}
+                                    </div>
+                                @endif
+
+                                <!-- Sales Count -->
                                 @if ($all_post->sales_count > 0)
                                     <div class="text-center mb-2" style="font-size: 11px; color: #FFA500; font-weight: bold;">
                                         <i class="fa-solid fa-fire me-1"></i>
@@ -138,9 +142,12 @@
                                 @endif
 
                                 <!-- Price -->
-                                <div class="price-tag text-center mb-4">
-                                    {{ $all_post->converted_price }}
-                                    <span class="currency">{{ session('currencie_name') }}</span>
+                                <div class="price-tag d-flex align-items-center justify-content-center gap-1" dir="ltr">
+                                    <span class="price-amount">{{ $all_post->converted_price }}</span>
+                                    <span class="currency" style="font-size: 0.8em;">{{ session('currencie_name') }}</span>
+                                    @if($all_post->old_price)
+                                        <span class="old-price ms-2">{{ $all_post->converted_old_price }} {{ session('currencie_name') }}</span>
+                                    @endif
                                 </div>
 
                                 <!-- Actions -->

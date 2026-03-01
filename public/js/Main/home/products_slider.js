@@ -19,7 +19,7 @@ document.addEventListener("DOMContentLoaded", function () {
             },
             breakpoints: {
                 0: {
-                    slidesPerView: 2, /* [تعليق عربي] عرض منتجين بدلاً من منتج ضخم واحد على الموبايل */
+                    slidesPerView: 2, 
                     spaceBetween: 10,
                 },
                 576: {
@@ -27,11 +27,11 @@ document.addEventListener("DOMContentLoaded", function () {
                     spaceBetween: 15,
                 },
                 992: {
-                    slidesPerView: 4,
+                    slidesPerView: 3,
                     spaceBetween: 20,
                 },
                 1200: {
-                    slidesPerView: 4,
+                    slidesPerView: 4, 
                     spaceBetween: 25,
                 }
             },
